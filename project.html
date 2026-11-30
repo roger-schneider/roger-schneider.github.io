@@ -40,24 +40,9 @@
             <a class="button" href="portfolio/">View my coding challenges &rarr;</a>
         </div>
 
-        <section id="aims">
-            <h2>1. Aims</h2>
-            <p><!-- The goal of your project --></p>
-        </section>
-
-        <section id="data">
-            <h2>2. Data</h2>
-            <p><!-- Sources, how you accessed them, notes on automation / replication --></p>
-        </section>
-
-        <section id="tools">
-            <h2>3. Tools</h2>
-            <p><!-- Data cleaning / analysis approach, tools used, challenges and how you overcame them --></p>
-        </section>
-
         <!-- Charts: add one <figure> per chart (5-8 in total), placed wherever they fit the text. -->
         <!-- The id must match an entry in the "charts" list in the script at the bottom. -->
-        <section id="results">
+        <section id="charts">
             <h2>Results</h2>
             <figure id="chart1"><div class="placeholder">Chart 1</div></figure>
             <p class="chart-source">
@@ -66,12 +51,13 @@
                 river from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.
                 Geodata prepared in <a href="https://github.com/roger-schneider/roger-schneider.github.io/blob/main/project/rhine.ipynb">project/rhine.ipynb</a> (section 2).
             </p>
+            <div id="chart2_controls" class="chart-controls"></div>
             <figure id="chart2"><div class="placeholder">Chart 2</div></figure>
-        </section>
-
-        <section id="conclusions">
-            <h2>4. Conclusions</h2>
-            <p><!-- What you take from all of this --></p>
+            <p class="chart-source">
+                Source: daily means of 15-minute water levels from <a href="https://pegelonline.wsv.de/gast/pegeltabelle">PEGELONLINE</a> (WSV), 1 Jan 2000 to the download date;
+                low-water marks (GlW) from the <a href="https://www.pegelonline.wsv.de/webservice/dokuRestapi">PEGELONLINE REST API</a>.
+                Cleaned in <a href="https://github.com/roger-schneider/roger-schneider.github.io/blob/main/project/rhine.ipynb">project/rhine.ipynb</a> (sections 1 and 3).
+            </p>
         </section>
 
         <footer>
@@ -85,14 +71,15 @@
         // refreshMinutes (optional): redraw the chart on a timer, so charts with live API data reload their data.
         const charts = [
             { id: "#chart1", spec: "charts/chart1_gauge_map.json", refreshMinutes: 15 },  // live gauge map (PEGELONLINE API)
-            { id: "#chart2", spec: null },
+            { id: "#chart2", spec: "charts/chart2_yearly_levels.json", options: { bind: "#chart2_controls" } },  // dropdown goes above the chart
         ];
 
         for (const chart of charts) {
             if (chart.spec) {
-                vegaEmbed(chart.id, chart.spec, { actions: false });
+                const options = { actions: false, ...chart.options };   // options are optional, e.g. { bind: "#id" }
+                vegaEmbed(chart.id, chart.spec, options);
                 if (chart.refreshMinutes) {
-                    setInterval(() => vegaEmbed(chart.id, chart.spec, { actions: false }),
+                    setInterval(() => vegaEmbed(chart.id, chart.spec, options),
                                 chart.refreshMinutes * 60 * 1000);
                 }
             }

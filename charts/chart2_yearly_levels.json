@@ -1,0 +1,345 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Chart 2: daily mean water level at a selected Rhine gauge, one line per year since 2000. 2018, 2022 and 2026 are highlighted; the dashed line is the gauge's low-water mark (GlW). Data: PEGELONLINE (WSV), cleaned in project/rhine.ipynb.",
+  "params": [
+    {
+      "name": "gauge",
+      "value": "Kaub",
+      "bind": {
+        "input": "select",
+        "options": [
+          "Maxau",
+          "Oestrich",
+          "Kaub",
+          "Köln",
+          "Duisburg-Ruhrort",
+          "Emmerich"
+        ],
+        "name": "Gauge: "
+      }
+    }
+  ],
+  "title": {
+    "text": {
+      "expr": "'Water level at ' + gauge + ' through the year, 2000–2026'"
+    },
+    "subtitle": [
+      "Daily mean water level. Grey lines: all other years since 2000. Hover for the values in 2018, 2022 and 2026.",
+      "Levels are measured against each gauge's own zero point, so they cannot be compared between gauges."
+    ],
+    "anchor": "start",
+    "fontSize": 14,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#555555"
+  },
+  "width": "container",
+  "height": 380,
+  "data": {
+    "url": "project/project_data/clean/chart2_daily_levels.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "date": "date",
+        "level_cm": "number"
+      }
+    }
+  },
+  "encoding": {
+    "x": {
+      "field": "day",
+      "type": "temporal",
+      "scale": {
+        "type": "utc"
+      },
+      "axis": {
+        "format": "%b",
+        "title": null,
+        "grid": false,
+        "tickCount": 12
+      }
+    },
+    "y": {
+      "field": "level_cm",
+      "type": "quantitative",
+      "scale": {
+        "zero": false
+      },
+      "axis": {
+        "title": "Water level (cm)",
+        "gridColor": "#eeeeee"
+      }
+    }
+  },
+  "layer": [
+    {
+      "transform": [
+        {
+          "filter": "datum.gauge === gauge"
+        },
+        {
+          "calculate": "utcyear(datum.date)",
+          "as": "year"
+        },
+        {
+          "timeUnit": "utcmonthdate",
+          "field": "date",
+          "as": "day"
+        },
+        {
+          "calculate": "indexof([2018, 2022, 2026], datum.year) >= 0 ? '' + datum.year : 'Other years'",
+          "as": "year_label"
+        }
+      ],
+      "layer": [
+        {
+          "transform": [
+            {
+              "filter": "datum.year_label === 'Other years'"
+            }
+          ],
+          "mark": {
+            "type": "line",
+            "strokeWidth": 1,
+            "color": "#cccccc",
+            "opacity": 0.7
+          },
+          "encoding": {
+            "detail": {
+              "field": "year",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.year_label !== 'Other years'"
+            }
+          ],
+          "mark": {
+            "type": "line",
+            "strokeWidth": 2,
+            "strokeCap": "round"
+          },
+          "encoding": {
+            "color": {
+              "field": "year_label",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": [
+                  "2018",
+                  "2022",
+                  "2026"
+                ],
+                "range": [
+                  "#257de0",
+                  "#f47230",
+                  "#00b894"
+                ]
+              },
+              "legend": {
+                "orient": "top",
+                "direction": "horizontal",
+                "symbolType": "stroke",
+                "symbolStrokeWidth": 2
+              }
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.year_label !== 'Other years'"
+            },
+            {
+              "joinaggregate": [
+                {
+                  "op": "max",
+                  "field": "day",
+                  "as": "last_day"
+                }
+              ],
+              "groupby": [
+                "year_label"
+              ]
+            },
+            {
+              "filter": "+datum.day === +datum.last_day"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 6,
+            "fontSize": 11,
+            "fontWeight": "bold",
+            "color": "#333333"
+          },
+          "encoding": {
+            "text": {
+              "field": "year_label"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.year_label !== 'Other years'"
+            },
+            {
+              "pivot": "year_label",
+              "value": "level_cm",
+              "groupby": [
+                "day"
+              ]
+            }
+          ],
+          "mark": {
+            "type": "rule",
+            "color": "#888888",
+            "strokeWidth": 1
+          },
+          "encoding": {
+            "y": null,
+            "opacity": {
+              "condition": {
+                "param": "hover",
+                "empty": false,
+                "value": 1
+              },
+              "value": 0
+            },
+            "tooltip": [
+              {
+                "field": "day",
+                "type": "temporal",
+                "timeUnit": "utcmonthdate",
+                "title": "Date",
+                "format": "%d %B"
+              },
+              {
+                "field": "2018",
+                "type": "quantitative",
+                "title": "2018 (cm)"
+              },
+              {
+                "field": "2022",
+                "type": "quantitative",
+                "title": "2022 (cm)"
+              },
+              {
+                "field": "2026",
+                "type": "quantitative",
+                "title": "2026 (cm)"
+              }
+            ]
+          },
+          "params": [
+            {
+              "name": "hover",
+              "select": {
+                "type": "point",
+                "fields": [
+                  "day"
+                ],
+                "nearest": true,
+                "on": "pointerover",
+                "clear": "pointerout"
+              }
+            }
+          ]
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.year_label !== 'Other years'"
+            },
+            {
+              "filter": {
+                "param": "hover",
+                "empty": false
+              }
+            }
+          ],
+          "mark": {
+            "type": "point",
+            "filled": true,
+            "size": 60,
+            "stroke": "#ffffff",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          "encoding": {
+            "color": {
+              "field": "year_label",
+              "type": "nominal",
+              "legend": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "data": {
+        "url": "project/project_data/clean/map_gauges.csv"
+      },
+      "transform": [
+        {
+          "filter": "datum.name === gauge"
+        },
+        {
+          "calculate": "'Low-water mark (GlW): ' + format(datum.glw_cm, '.0f') + ' cm'",
+          "as": "glw_label"
+        }
+      ],
+      "encoding": {
+        "y": {
+          "field": "glw_cm",
+          "type": "quantitative"
+        },
+        "x": null
+      },
+      "layer": [
+        {
+          "mark": {
+            "type": "rule",
+            "color": "#333333",
+            "strokeWidth": 1.5,
+            "strokeDash": [
+              6,
+              4
+            ]
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "bottom",
+            "x": 4,
+            "dy": -4,
+            "fontSize": 11,
+            "color": "#333333"
+          },
+          "encoding": {
+            "text": {
+              "field": "glw_label"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#555555",
+      "titleColor": "#555555",
+      "domainColor": "#999999",
+      "tickColor": "#999999"
+    }
+  }
+}
