@@ -2,37 +2,12 @@
 /* Change a value here and it changes everywhere. */
 
 :root {
-  /* "Heatwave" palette: Rhine blue against drought tones (same colours as charts/theme.js) */
-  --text: #2a2520;
-  --muted: #6b6259;
-  --accent: #0276cb;        /* Rhine blue, used for links and buttons */
-  --accent-hover: #015ea3;
-  --accent-text: #ffffff;   /* text on accent-coloured buttons */
-  --accent-tint: #eaf3fb;   /* hover background of secondary buttons */
-  --accent-ring: rgba(2, 118, 203, 0.18);
-  --border: #e6ded4;
-  --border-strong: #cfc5b9;
-  --bg: #fdf9f6;
-  --surface: #ffffff;       /* dropdowns and framed images */
-  color-scheme: light;      /* light scrollbars and form controls, even if the system is dark */
-}
-
-/* Dark mode: only on pages whose charts are themed (<html class="dark-ready">, e.g. project.html),
-   so pages with fixed-colour charts (the portfolio) stay light.
-   charts/theme.js sets data-theme="dark" from the toggle button or the system setting. */
-:root.dark-ready[data-theme="dark"] {
-  --text: #ece6dc;
-  --muted: #a59d92;
-  --accent: #459dff;
-  --accent-hover: #77b6ff;
-  --accent-text: #101214;
-  --accent-tint: #142335;
-  --accent-ring: rgba(69, 157, 255, 0.25);
-  --border: #2a2e33;
-  --border-strong: #41464c;
-  --bg: #101214;
-  --surface: #181b1e;
-  color-scheme: dark;   /* dark scrollbars and form controls */
+  --text: #333;
+  --muted: #666;
+  --accent: #065f46;      /* dark green, used for links and buttons */
+  --accent-hover: #04402f;
+  --border: #e5e5e5;
+  --bg: #fff;
 }
 
 body {
@@ -78,22 +53,6 @@ body {
   color: var(--accent);
   font-weight: 600;
 }
-
-/* Light/dark toggle button in the navigation bar (project page) */
-.theme-toggle {
-  margin-left: 16px;
-  padding: 2px 10px;
-  font: inherit;
-  font-size: 0.9em;
-  color: var(--muted);
-  background: transparent;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  cursor: pointer;
-}
-
-.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
-.theme-toggle:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-ring); }
 
 /* ---------- Main content column ---------- */
 main {
@@ -168,7 +127,7 @@ figure {
   aspect-ratio: 4 / 5;
   border: 1px solid var(--border);
   box-sizing: border-box;
-  background: var(--surface);
+  background: #fff;
 }
 
 /* Images fill their frame without distortion */
@@ -236,7 +195,7 @@ figure.frame .chart-wrapper svg {   /* only the chart, not the small "..." menu 
   -webkit-appearance: none;
   font: inherit;
   color: var(--text);
-  background-color: var(--surface);
+  background-color: #fff;
   /* small chevron drawn with two gradients, so no image file is needed */
   background-image:
     linear-gradient(45deg, transparent 50%, var(--muted) 50%),
@@ -244,7 +203,7 @@ figure.frame .chart-wrapper svg {   /* only the chart, not the small "..." menu 
   background-position: calc(100% - 16px) 52%, calc(100% - 11px) 52%;
   background-size: 5px 5px, 5px 5px;
   background-repeat: no-repeat;
-  border: 1px solid var(--border-strong);
+  border: 1px solid #d0d0d0;
   border-radius: 8px;
   padding: 7px 34px 7px 12px;
   cursor: pointer;
@@ -257,7 +216,7 @@ figure.frame .chart-wrapper svg {   /* only the chart, not the small "..." menu 
 .chart-controls select:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-ring);
+  box-shadow: 0 0 0 3px rgba(6, 95, 70, 0.15);
 }
 
 /* Placeholder box shown where a chart will go */
@@ -275,7 +234,7 @@ figure.frame .chart-wrapper svg {   /* only the chart, not the small "..." menu 
   padding: 10px 20px;
   border-radius: 6px;
   background: var(--accent);
-  color: var(--accent-text);
+  color: #fff;
   font-weight: 600;
 }
 
@@ -291,7 +250,7 @@ figure.frame .chart-wrapper svg {   /* only the chart, not the small "..." menu 
 }
 
 .button.secondary:hover {
-  background: var(--accent-tint);
+  background: #f0f7f4;
 }
 
 .cta {

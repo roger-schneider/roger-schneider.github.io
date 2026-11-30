@@ -10,7 +10,7 @@
     "anchor": "start",
     "fontSize": 14,
     "subtitleFontSize": 12,
-    "subtitleColor": "#6b6259"
+    "subtitleColor": "#555555"
   },
   "width": "container",
   "height": 560,
@@ -28,8 +28,8 @@
       },
       "mark": {
         "type": "geoshape",
-        "fill": "#f1ebe4",
-        "stroke": "#fdf9f6",
+        "fill": "#eeeeee",
+        "stroke": "#ffffff",
         "strokeWidth": 1.5
       },
       "encoding": {
@@ -53,7 +53,7 @@
       "mark": {
         "type": "geoshape",
         "filled": false,
-        "stroke": "#0276cb",
+        "stroke": "#4a90c2",
         "strokeWidth": 2,
         "strokeCap": "round"
       },
@@ -132,7 +132,7 @@
             "type": "point",
             "filled": true,
             "size": 150,
-            "stroke": "#fdf9f6",
+            "stroke": "#ffffff",
             "strokeWidth": 1.5,
             "opacity": 1
           },
@@ -150,11 +150,11 @@
                   "No current reading"
                 ],
                 "range": [
-                  "#d2371a",
-                  "#ce8308",
-                  "#0276cb",
-                  "#a8a29a",
-                  "#d6d0c8"
+                  "#dc3c3d",
+                  "#fbb315",
+                  "#0aac23",
+                  "#9e9e9e",
+                  "#d9d9d9"
                 ]
               },
               "legend": {
@@ -245,7 +245,7 @@
           "mark": {
             "type": "text",
             "fontSize": 11,
-            "color": "#2a2520",
+            "color": "#333333",
             "align": "left",
             "dx": 10,
             "dy": 1
@@ -266,7 +266,7 @@
           "mark": {
             "type": "text",
             "fontSize": 11,
-            "color": "#2a2520",
+            "color": "#333333",
             "align": "right",
             "dx": -10,
             "dy": 1
@@ -287,7 +287,7 @@
           "mark": {
             "type": "text",
             "fontSize": 11,
-            "color": "#2a2520",
+            "color": "#333333",
             "align": "center",
             "dy": -14
           },
@@ -300,5 +300,10 @@
         }
       ]
     }
-  ]
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
 }

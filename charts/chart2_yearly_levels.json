@@ -30,7 +30,7 @@
     "anchor": "start",
     "fontSize": 14,
     "subtitleFontSize": 12,
-    "subtitleColor": "#6b6259"
+    "subtitleColor": "#555555"
   },
   "width": "container",
   "height": 380,
@@ -66,7 +66,7 @@
       },
       "axis": {
         "title": "Water level (cm)",
-        "gridColor": "#ece5dc"
+        "gridColor": "#eeeeee"
       }
     }
   },
@@ -100,7 +100,7 @@
           "mark": {
             "type": "line",
             "strokeWidth": 1,
-            "color": "#d8d1c8",
+            "color": "#cccccc",
             "opacity": 0.7
           },
           "encoding": {
@@ -133,9 +133,9 @@
                   "2026"
                 ],
                 "range": [
-                  "#ce8308",
-                  "#d2371a",
-                  "#0276cb"
+                  "#257de0",
+                  "#f47230",
+                  "#00b894"
                 ]
               },
               "legend": {
@@ -174,7 +174,7 @@
             "dx": 6,
             "fontSize": 11,
             "fontWeight": "bold",
-            "color": "#2a2520"
+            "color": "#333333"
           },
           "encoding": {
             "text": {
@@ -197,7 +197,7 @@
           ],
           "mark": {
             "type": "rule",
-            "color": "#6b6259",
+            "color": "#888888",
             "strokeWidth": 1
           },
           "encoding": {
@@ -266,7 +266,7 @@
             "type": "point",
             "filled": true,
             "size": 60,
-            "stroke": "#fdf9f6",
+            "stroke": "#ffffff",
             "strokeWidth": 2,
             "opacity": 1
           },
@@ -304,7 +304,7 @@
         {
           "mark": {
             "type": "rule",
-            "color": "#2a2520",
+            "color": "#333333",
             "strokeWidth": 1.5,
             "strokeDash": [
               6,
@@ -320,7 +320,7 @@
             "x": 4,
             "dy": -4,
             "fontSize": 11,
-            "color": "#2a2520"
+            "color": "#333333"
           },
           "encoding": {
             "text": {
@@ -330,5 +330,16 @@
         }
       ]
     }
-  ]
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#555555",
+      "titleColor": "#555555",
+      "domainColor": "#999999",
+      "tickColor": "#999999"
+    }
+  }
 }
