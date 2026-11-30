@@ -2,10 +2,11 @@
 <!-- PROJECT PAGE (80% of the grade) -->
 <!-- Course rules: 5-8 charts/visualisations, max 800 words of text, covering Aims, Data, Tools, Conclusions. -->
 <!-- This is the first page visitors see: index.html redirects here. -->
-<html lang="en">
+<html lang="en" class="dark-ready">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
     <title>Project | Roger Schneider</title>
     <link rel="stylesheet" href="style.css">
 
@@ -13,6 +14,7 @@
     <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
+    <script src="charts/theme.js"></script>
 </head>
 
 <body>
@@ -74,14 +76,29 @@
             { id: "#chart2", spec: "charts/chart2_yearly_levels.json", options: { bind: "#chart2_controls" } },  // dropdown goes above the chart
         ];
 
+        // Draw every chart in the Heatwave theme (charts/theme.js), in light or dark mode
+        // to match the visitor's system setting, and redraw when that setting changes.
+        async function drawChart(chart) {
+            const spec = await (await fetch(chart.spec)).json();
+            const mode = currentMode();
+            const options = { actions: false, config: vegaConfig(mode), ...chart.options };   // options are optional, e.g. { bind: "#id" }
+            if (chart.options && chart.options.bind) {
+                document.querySelector(chart.options.bind).innerHTML = "";   // remove the old dropdown before redrawing
+            }
+            vegaEmbed(chart.id, themedSpec(spec, mode), options);
+        }
+
+        function drawAll() {
+            for (const chart of charts) {
+                if (chart.spec) drawChart(chart);
+            }
+        }
+
+        drawAll();
+        darkQuery.addEventListener("change", drawAll);
         for (const chart of charts) {
-            if (chart.spec) {
-                const options = { actions: false, ...chart.options };   // options are optional, e.g. { bind: "#id" }
-                vegaEmbed(chart.id, chart.spec, options);
-                if (chart.refreshMinutes) {
-                    setInterval(() => vegaEmbed(chart.id, chart.spec, options),
-                                chart.refreshMinutes * 60 * 1000);
-                }
+            if (chart.spec && chart.refreshMinutes) {
+                setInterval(() => drawChart(chart), chart.refreshMinutes * 60 * 1000);
             }
         }
     </script>
