@@ -24,6 +24,7 @@
             <span class="links">
                 <a href="project.html" class="active">Project</a>
                 <a href="portfolio/">Coding challenges</a>
+                <button id="theme-toggle" class="theme-toggle" type="button"></button>
             </span>
         </div>
     </nav>
@@ -94,8 +95,20 @@
             }
         }
 
+        // Toggle button: shows the mode you can switch to
+        const toggle = document.querySelector("#theme-toggle");
+        function updateToggle() {
+            const dark = currentMode() === "dark";
+            toggle.textContent = dark ? "☀ Light" : "☾ Dark";
+            toggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        }
+        toggle.addEventListener("click", () => { toggleMode(); updateToggle(); drawAll(); });
+
+        // System setting changed (only matters if the visitor has not used the toggle)
+        darkQuery.addEventListener("change", () => { applyMode(); updateToggle(); drawAll(); });
+
+        updateToggle();
         drawAll();
-        darkQuery.addEventListener("change", drawAll);
         for (const chart of charts) {
             if (chart.spec && chart.refreshMinutes) {
                 setInterval(() => drawChart(chart), chart.refreshMinutes * 60 * 1000);

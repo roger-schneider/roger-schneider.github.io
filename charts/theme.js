@@ -22,11 +22,30 @@ const HEATWAVE = {
   nodata2:   ["#d6d0c8", "#3d3833"],   // map: no current reading
 };
 
-// Is the visitor's system set to dark mode?
+// Light or dark mode: the visitor's choice from the toggle button (saved in their browser),
+// otherwise their system setting.
 const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
-function currentMode() {
-  return darkQuery.matches ? "dark" : "light";
+
+function savedMode() {
+  try { return localStorage.getItem("theme"); } catch (e) { return null; }   // storage can be blocked
 }
+
+function currentMode() {
+  return savedMode() || (darkQuery.matches ? "dark" : "light");
+}
+
+// <html data-theme="dark"> switches the CSS colours (see style.css)
+function applyMode() {
+  document.documentElement.dataset.theme = currentMode();
+}
+
+function toggleMode() {
+  const next = currentMode() === "dark" ? "light" : "dark";
+  try { localStorage.setItem("theme", next); } catch (e) {}
+  applyMode();
+}
+
+applyMode();   // theme.js loads in <head>, so the page never flashes in the wrong mode
 
 // Vega-Lite config: everything that is not set inside a spec.
 function vegaConfig(mode) {

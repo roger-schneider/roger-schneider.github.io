@@ -14,24 +14,25 @@
   --border-strong: #cfc5b9;
   --bg: #fdf9f6;
   --surface: #ffffff;       /* dropdowns and framed images */
+  color-scheme: light;      /* light scrollbars and form controls, even if the system is dark */
 }
 
 /* Dark mode: only on pages whose charts are themed (<html class="dark-ready">, e.g. project.html),
-   so pages with fixed-colour charts (the portfolio) stay light. */
-@media (prefers-color-scheme: dark) {
-  :root.dark-ready {
-    --text: #ece6dc;
-    --muted: #a59d92;
-    --accent: #459dff;
-    --accent-hover: #77b6ff;
-    --accent-text: #101214;
-    --accent-tint: #142335;
-    --accent-ring: rgba(69, 157, 255, 0.25);
-    --border: #2a2e33;
-    --border-strong: #41464c;
-    --bg: #101214;
-    --surface: #181b1e;
-  }
+   so pages with fixed-colour charts (the portfolio) stay light.
+   charts/theme.js sets data-theme="dark" from the toggle button or the system setting. */
+:root.dark-ready[data-theme="dark"] {
+  --text: #ece6dc;
+  --muted: #a59d92;
+  --accent: #459dff;
+  --accent-hover: #77b6ff;
+  --accent-text: #101214;
+  --accent-tint: #142335;
+  --accent-ring: rgba(69, 157, 255, 0.25);
+  --border: #2a2e33;
+  --border-strong: #41464c;
+  --bg: #101214;
+  --surface: #181b1e;
+  color-scheme: dark;   /* dark scrollbars and form controls */
 }
 
 body {
@@ -77,6 +78,22 @@ body {
   color: var(--accent);
   font-weight: 600;
 }
+
+/* Light/dark toggle button in the navigation bar (project page) */
+.theme-toggle {
+  margin-left: 16px;
+  padding: 2px 10px;
+  font: inherit;
+  font-size: 0.9em;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+.theme-toggle:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-ring); }
 
 /* ---------- Main content column ---------- */
 main {
