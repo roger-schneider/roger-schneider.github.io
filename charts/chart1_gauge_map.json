@@ -1,0 +1,309 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Chart 1: live map of key Rhine gauges. Country outlines (Eurostat GISCO) and the Rhine (Natural Earth) are static files; the current water levels are fetched live from the PEGELONLINE REST API each time the chart loads. Each gauge is coloured by its latest reading relative to its low-water mark (GlW).",
+  "title": {
+    "text": "Rhine water levels right now",
+    "subtitle": [
+      "Latest reading at each gauge compared with its low-water mark (GlW). Hover over a gauge for details.",
+      "Live data: PEGELONLINE (WSV), updated every 15 minutes"
+    ],
+    "anchor": "start",
+    "fontSize": 14,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#555555"
+  },
+  "width": "container",
+  "height": 560,
+  "projection": {
+    "type": "mercator"
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "project/project_data/clean/map_countries.geojson",
+        "format": {
+          "type": "json",
+          "property": "features"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": "#eeeeee",
+        "stroke": "#ffffff",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "properties.NAME_ENGL",
+            "type": "nominal",
+            "title": "Country"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "project/project_data/clean/map_rhine.geojson",
+        "format": {
+          "type": "json",
+          "property": "features"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "filled": false,
+        "stroke": "#4a90c2",
+        "strokeWidth": 2,
+        "strokeCap": "round"
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "properties.name",
+            "type": "nominal",
+            "title": "River section"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations.json?ids=94f6eff1-4f3f-4850-82e0-a086198e9ffd,b6c6d5c8-e2d5-4469-8dd8-fa972ef7eaea,665be0fe-5e38-43f6-8b04-02a93bdbeeb4,1d26e504-7f9e-480a-b52c-5932be6549ab,a6ee8177-107b-47dd-bcfd-30960ccc6e9c,c0f51e35-d0e8-4318-afaf-c5fcbc29f4c1,9598e4cb-0849-401e-bba0-689234b27644,efe13a3d-f239-4655-9c13-4ac56dfa4478,3046493f-971f-4d22-9f29-7ef8e3b645a4&includeTimeseries=true&includeCurrentMeasurement=true&timeseries=W",
+        "format": {
+          "type": "json"
+        }
+      },
+      "transform": [
+        {
+          "calculate": "length(datum.timeseries) > 0 && isValid(datum.timeseries[0].currentMeasurement) ? datum.timeseries[0].currentMeasurement.value : null",
+          "as": "level_cm"
+        },
+        {
+          "calculate": "length(datum.timeseries) > 0 && isValid(datum.timeseries[0].currentMeasurement) ? toDate(datum.timeseries[0].currentMeasurement.timestamp) : null",
+          "as": "reading_time"
+        },
+        {
+          "lookup": "uuid",
+          "from": {
+            "data": {
+              "url": "project/project_data/clean/map_gauges.csv"
+            },
+            "key": "uuid",
+            "fields": [
+              "name",
+              "country",
+              "river_km",
+              "glw_cm",
+              "label"
+            ]
+          }
+        },
+        {
+          "calculate": "toNumber(datum.glw_cm)",
+          "as": "glw_cm"
+        },
+        {
+          "calculate": "toNumber(datum.river_km)",
+          "as": "river_km"
+        },
+        {
+          "calculate": "isValid(datum.level_cm) && isValid(datum.glw_cm) ? datum.level_cm - datum.glw_cm : null",
+          "as": "above_glw_cm"
+        },
+        {
+          "calculate": "!isValid(datum.level_cm) ? 'No current reading' : !isValid(datum.glw_cm) ? 'No low-water mark set' : datum.above_glw_cm < 0 ? 'Below low-water mark' : datum.above_glw_cm < 50 ? 'Less than 50 cm above' : '50 cm or more above'",
+          "as": "status"
+        }
+      ],
+      "encoding": {
+        "longitude": {
+          "field": "longitude",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "latitude",
+          "type": "quantitative"
+        }
+      },
+      "layer": [
+        {
+          "mark": {
+            "type": "point",
+            "filled": true,
+            "size": 150,
+            "stroke": "#ffffff",
+            "strokeWidth": 1.5,
+            "opacity": 1
+          },
+          "encoding": {
+            "color": {
+              "field": "status",
+              "type": "nominal",
+              "title": "Current level vs low-water mark",
+              "scale": {
+                "domain": [
+                  "Below low-water mark",
+                  "Less than 50 cm above",
+                  "50 cm or more above",
+                  "No low-water mark set",
+                  "No current reading"
+                ],
+                "range": [
+                  "#dc3c3d",
+                  "#fbb315",
+                  "#0aac23",
+                  "#9e9e9e",
+                  "#d9d9d9"
+                ]
+              },
+              "legend": {
+                "orient": "bottom-left",
+                "padding": 8,
+                "labelFontSize": 11,
+                "titleFontSize": 11,
+                "labelLimit": 0,
+                "titleLimit": 0
+              }
+            },
+            "shape": {
+              "field": "status",
+              "type": "nominal",
+              "scale": {
+                "domain": [
+                  "Below low-water mark",
+                  "Less than 50 cm above",
+                  "50 cm or more above",
+                  "No low-water mark set",
+                  "No current reading"
+                ],
+                "range": [
+                  "triangle-down",
+                  "diamond",
+                  "circle",
+                  "square",
+                  "cross"
+                ]
+              },
+              "title": "Current level vs low-water mark"
+            },
+            "tooltip": [
+              {
+                "field": "name",
+                "type": "nominal",
+                "title": "Gauge"
+              },
+              {
+                "field": "country",
+                "type": "nominal",
+                "title": "Country"
+              },
+              {
+                "field": "river_km",
+                "type": "quantitative",
+                "title": "Rhine km",
+                "format": ".1f"
+              },
+              {
+                "field": "level_cm",
+                "type": "quantitative",
+                "title": "Water level (cm)",
+                "format": ".0f"
+              },
+              {
+                "field": "glw_cm",
+                "type": "quantitative",
+                "title": "Low-water mark GlW (cm)",
+                "format": ".0f"
+              },
+              {
+                "field": "above_glw_cm",
+                "type": "quantitative",
+                "title": "Above low-water mark (cm)",
+                "format": "+.0f"
+              },
+              {
+                "field": "status",
+                "type": "nominal",
+                "title": "Status"
+              },
+              {
+                "field": "reading_time",
+                "type": "temporal",
+                "title": "Reading at",
+                "format": "%d %b %Y, %H:%M"
+              }
+            ]
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.label === 'right'"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "fontSize": 11,
+            "color": "#333333",
+            "align": "left",
+            "dx": 10,
+            "dy": 1
+          },
+          "encoding": {
+            "text": {
+              "field": "name",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.label === 'left'"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "fontSize": 11,
+            "color": "#333333",
+            "align": "right",
+            "dx": -10,
+            "dy": 1
+          },
+          "encoding": {
+            "text": {
+              "field": "name",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.label === 'top'"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "fontSize": 11,
+            "color": "#333333",
+            "align": "center",
+            "dy": -14
+          },
+          "encoding": {
+            "text": {
+              "field": "name",
+              "type": "nominal"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}

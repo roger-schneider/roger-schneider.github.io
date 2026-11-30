@@ -60,6 +60,12 @@
         <section id="results">
             <h2>Results</h2>
             <figure id="chart1"><div class="placeholder">Chart 1</div></figure>
+            <p class="chart-source">
+                Sources: water levels live from the <a href="https://www.pegelonline.wsv.de/webservice/dokuRestapi">PEGELONLINE REST API</a> (WSV);
+                low-water marks (GlW) from the same API; country outlines from <a href="https://gisco-services.ec.europa.eu/distribution/v2/countries/">Eurostat GISCO</a> (© EuroGeographics);
+                river from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.
+                Geodata prepared in <a href="https://github.com/roger-schneider/roger-schneider.github.io/blob/main/project/rhine.ipynb">project/rhine.ipynb</a> (section 2).
+            </p>
             <figure id="chart2"><div class="placeholder">Chart 2</div></figure>
         </section>
 
@@ -76,14 +82,19 @@
     <script>
         // List of charts: each entry pairs a <figure> id with a Vega-Lite spec (a .json file in the repo or a URL).
         // Fill in "spec" when a chart is ready; entries with spec: null keep their placeholder.
+        // refreshMinutes (optional): redraw the chart on a timer, so charts with live API data reload their data.
         const charts = [
-            { id: "#chart1", spec: null },   // e.g. "charts/project/chart1.json"
+            { id: "#chart1", spec: "charts/chart1_gauge_map.json", refreshMinutes: 15 },  // live gauge map (PEGELONLINE API)
             { id: "#chart2", spec: null },
         ];
 
         for (const chart of charts) {
             if (chart.spec) {
                 vegaEmbed(chart.id, chart.spec, { actions: false });
+                if (chart.refreshMinutes) {
+                    setInterval(() => vegaEmbed(chart.id, chart.spec, { actions: false }),
+                                chart.refreshMinutes * 60 * 1000);
+                }
             }
         }
     </script>

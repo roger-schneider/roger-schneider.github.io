@@ -292,3 +292,10 @@ main.wide { max-width: 1200px; }
 }
 
 .dashboard-grid figure { margin: 0; }
+
+/* Source line under a project chart */
+.chart-source {
+  font-size: 0.85em;
+  color: var(--muted);
+  margin-top: -0.5em;
+}
