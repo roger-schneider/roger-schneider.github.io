@@ -47,7 +47,7 @@
       "expr": "'Water level at ' + gauge + ' through the year, 2000–2026'"
     },
     "subtitle": [
-      "Daily mean water level. Tick 2018, 2022 or 2026 above the chart to colour them; grey lines are the other years since 2000. Hover for values.",
+      "Daily mean water level. Grey: all other years since 2000. Choose years above the chart to colour them.",
       "Levels are measured against each gauge's own zero point, so they cannot be compared between gauges."
     ],
     "anchor": "start",
@@ -207,14 +207,19 @@
         {
           "transform": [
             {
-              "filter": "datum.year_label !== 'Other years'"
+              "filter": "datum.coloured"
             },
             {
               "pivot": "year_label",
               "value": "level_cm",
               "groupby": [
                 "day"
-              ]
+              ],
+              "op": "max"
+            },
+            {
+              "calculate": "split(slice((isValid(datum['2018']) ? '2018: ' + datum['2018'] + ' cm|' : '') + (isValid(datum['2022']) ? '2022: ' + datum['2022'] + ' cm|' : '') + (isValid(datum['2026']) ? '2026: ' + datum['2026'] + ' cm|' : ''), 0, -1), '|')",
+              "as": "levels"
             }
           ],
           "mark": {
@@ -241,19 +246,9 @@
                 "format": "%d %B"
               },
               {
-                "field": "2018",
-                "type": "quantitative",
-                "title": "2018 (cm)"
-              },
-              {
-                "field": "2022",
-                "type": "quantitative",
-                "title": "2022 (cm)"
-              },
-              {
-                "field": "2026",
-                "type": "quantitative",
-                "title": "2026 (cm)"
+                "field": "levels",
+                "type": "nominal",
+                "title": "Water level"
               }
             ]
           },
@@ -337,10 +332,12 @@
         {
           "mark": {
             "type": "text",
-            "align": "left",
-            "baseline": "bottom",
-            "x": 4,
-            "dy": -4,
+            "align": "right",
+            "baseline": "top",
+            "x": {
+              "expr": "width - 4"
+            },
+            "dy": 5,
             "fontSize": 11,
             "color": "#2a2520"
           },
@@ -371,5 +368,11 @@
       "labelColor": "#2a2520",
       "titleColor": "#2a2520"
     }
+  },
+  "padding": {
+    "left": 5,
+    "top": 5,
+    "bottom": 5,
+    "right": 45
   }
 }

@@ -215,18 +215,51 @@ figure.frame .chart-wrapper svg {   /* only the chart, not the small "..." menu 
   gap: 8px 16px;
 }
 
-/* Checkboxes: box first, then its name (e.g. "2018") */
+/* Checkboxes as toggle pills that match the dropdown: box first, then its name (e.g. "2018") */
 .chart-controls .vega-bind:has(input[type="checkbox"]) label {
   flex-direction: row-reverse;
-  gap: 6px;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.chart-controls .vega-bind:has(input[type="checkbox"]) label:hover { border-color: var(--accent); }
+
+.chart-controls .vega-bind:has(input:checked) label {
+  border-color: var(--on, var(--accent));
+  color: var(--text);
+}
+
+/* The box itself: an empty rounded square that fills with the line colour when switched on */
+.chart-controls input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 3px;
   cursor: pointer;
 }
 
-.chart-controls input[type="checkbox"] {
-  margin: 0;
-  accent-color: var(--accent);
-  cursor: pointer;
+.chart-controls input[type="checkbox"]:checked {
+  background: var(--on, var(--accent));
+  border-color: var(--on, var(--accent));
 }
+
+.chart-controls input[type="checkbox"]:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-ring); }
+
+/* Chart 2: each year's pill uses its line colour (order: dropdown, 2018, 2022, 2026) */
+#chart2_controls .vega-bind:nth-child(2) { --on: #ce8308; }
+#chart2_controls .vega-bind:nth-child(3) { --on: #d2371a; }
+#chart2_controls .vega-bind:nth-child(4) { --on: #0276cb; }
 
 .chart-controls select {
   appearance: none;

@@ -5,7 +5,7 @@
     "text": "Freight on German waterways drops when the Rhine runs low",
     "subtitle": [
       "Top: goods carried per month, million tonnes. Shading: low-water months at Kaub (darker = more low-water days).",
-      "Bottom: days per month with the daily mean water level at Kaub below the low-water mark (77 cm). Drag across it to zoom."
+      "Bottom: days per month with the daily mean at Kaub below the low-water mark (77 cm). Drag across it to zoom."
     ],
     "anchor": "start",
     "fontSize": 14,
@@ -30,12 +30,16 @@
     {
       "calculate": "utc(utcyear(datum.date), utcmonth(datum.date) + 1, 1)",
       "as": "month_end"
+    },
+    {
+      "calculate": "utcFormat(datum.date, '%B %Y')",
+      "as": "month_label"
     }
   ],
   "spacing": 12,
   "vconcat": [
     {
-      "width": 690,
+      "width": 723,
       "height": 280,
       "encoding": {
         "x": {
@@ -93,7 +97,7 @@
         {
           "mark": {
             "type": "line",
-            "color": "#0276cb",
+            "color": "#9d034d",
             "strokeWidth": 1.5,
             "clip": true
           },
@@ -134,7 +138,7 @@
                 "type": "point",
                 "filled": true,
                 "size": 50,
-                "color": "#0276cb",
+                "color": "#9d034d",
                 "stroke": "#fdf9f6",
                 "strokeWidth": 1.5,
                 "clip": true
@@ -182,11 +186,9 @@
             },
             "tooltip": [
               {
-                "field": "date",
-                "type": "temporal",
-                "title": "Month",
-                "format": "%B %Y",
-                "formatType": "utc"
+                "field": "month_label",
+                "type": "nominal",
+                "title": "Month"
               },
               {
                 "field": "freight_mt",
@@ -219,7 +221,7 @@
       ]
     },
     {
-      "width": 690,
+      "width": 723,
       "height": 90,
       "mark": {
         "type": "rect",
@@ -280,11 +282,9 @@
         },
         "tooltip": [
           {
-            "field": "date",
-            "type": "temporal",
-            "title": "Month",
-            "format": "%B %Y",
-            "formatType": "utc"
+            "field": "month_label",
+            "type": "nominal",
+            "title": "Month"
           },
           {
             "field": "low_water_days",
