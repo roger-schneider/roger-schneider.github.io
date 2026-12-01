@@ -1,0 +1,1617 @@
+date,traffic,million_tonnes
+1993-01-01,International dispatch,3.138
+1993-01-01,International receipt,6.767
+1993-01-01,Transit transport,1.324
+1993-01-01,Transport within Germany,4.58
+1993-02-01,International dispatch,3.409
+1993-02-01,International receipt,6.504
+1993-02-01,Transit transport,1.231
+1993-02-01,Transport within Germany,5.265
+1993-03-01,International dispatch,3.738
+1993-03-01,International receipt,7.504
+1993-03-01,Transit transport,1.375
+1993-03-01,Transport within Germany,6.156
+1993-04-01,International dispatch,3.691
+1993-04-01,International receipt,7.89
+1993-04-01,Transit transport,1.542
+1993-04-01,Transport within Germany,6.046
+1993-05-01,International dispatch,3.706
+1993-05-01,International receipt,7.342
+1993-05-01,Transit transport,1.304
+1993-05-01,Transport within Germany,5.696
+1993-06-01,International dispatch,4.05
+1993-06-01,International receipt,7.844
+1993-06-01,Transit transport,1.456
+1993-06-01,Transport within Germany,5.861
+1993-07-01,International dispatch,3.778
+1993-07-01,International receipt,8.12
+1993-07-01,Transit transport,1.6
+1993-07-01,Transport within Germany,5.623
+1993-08-01,International dispatch,3.649
+1993-08-01,International receipt,8.014
+1993-08-01,Transit transport,1.412
+1993-08-01,Transport within Germany,5.488
+1993-09-01,International dispatch,4.393
+1993-09-01,International receipt,8.154
+1993-09-01,Transit transport,1.557
+1993-09-01,Transport within Germany,5.549
+1993-10-01,International dispatch,4.246
+1993-10-01,International receipt,8.083
+1993-10-01,Transit transport,1.406
+1993-10-01,Transport within Germany,5.63
+1993-11-01,International dispatch,4.024
+1993-11-01,International receipt,7.601
+1993-11-01,Transit transport,1.467
+1993-11-01,Transport within Germany,5.651
+1993-12-01,International dispatch,3.377
+1993-12-01,International receipt,6.652
+1993-12-01,Transit transport,1.138
+1993-12-01,Transport within Germany,5.176
+1994-01-01,International dispatch,3.679
+1994-01-01,International receipt,7.337
+1994-01-01,Transit transport,1.41
+1994-01-01,Transport within Germany,4.982
+1994-02-01,International dispatch,3.571
+1994-02-01,International receipt,7.387
+1994-02-01,Transit transport,1.377
+1994-02-01,Transport within Germany,5.159
+1994-03-01,International dispatch,4.314
+1994-03-01,International receipt,8.388
+1994-03-01,Transit transport,1.559
+1994-03-01,Transport within Germany,6.423
+1994-04-01,International dispatch,3.816
+1994-04-01,International receipt,7.691
+1994-04-01,Transit transport,1.49
+1994-04-01,Transport within Germany,5.945
+1994-05-01,International dispatch,4.039
+1994-05-01,International receipt,8.409
+1994-05-01,Transit transport,1.471
+1994-05-01,Transport within Germany,6.461
+1994-06-01,International dispatch,4.442
+1994-06-01,International receipt,8.659
+1994-06-01,Transit transport,1.596
+1994-06-01,Transport within Germany,5.872
+1994-07-01,International dispatch,3.725
+1994-07-01,International receipt,8.632
+1994-07-01,Transit transport,1.705
+1994-07-01,Transport within Germany,5.905
+1994-08-01,International dispatch,3.83
+1994-08-01,International receipt,8.447
+1994-08-01,Transit transport,1.458
+1994-08-01,Transport within Germany,6.129
+1994-09-01,International dispatch,4.537
+1994-09-01,International receipt,8.469
+1994-09-01,Transit transport,1.558
+1994-09-01,Transport within Germany,6.291
+1994-10-01,International dispatch,4.197
+1994-10-01,International receipt,8.091
+1994-10-01,Transit transport,1.627
+1994-10-01,Transport within Germany,5.975
+1994-11-01,International dispatch,4.124
+1994-11-01,International receipt,8.855
+1994-11-01,Transit transport,1.46
+1994-11-01,Transport within Germany,6.444
+1994-12-01,International dispatch,3.615
+1994-12-01,International receipt,8.117
+1994-12-01,Transit transport,1.468
+1994-12-01,Transport within Germany,6.19
+1995-01-01,International dispatch,3.144
+1995-01-01,International receipt,7.095
+1995-01-01,Transit transport,1.342
+1995-01-01,Transport within Germany,4.925
+1995-02-01,International dispatch,3.458
+1995-02-01,International receipt,7.58
+1995-02-01,Transit transport,1.224
+1995-02-01,Transport within Germany,5.74
+1995-03-01,International dispatch,4.09
+1995-03-01,International receipt,9.782
+1995-03-01,Transit transport,1.745
+1995-03-01,Transport within Germany,6.636
+1995-04-01,International dispatch,3.493
+1995-04-01,International receipt,9.005
+1995-04-01,Transit transport,1.89
+1995-04-01,Transport within Germany,6.024
+1995-05-01,International dispatch,3.989
+1995-05-01,International receipt,9.136
+1995-05-01,Transit transport,1.515
+1995-05-01,Transport within Germany,6.498
+1995-06-01,International dispatch,3.959
+1995-06-01,International receipt,8.563
+1995-06-01,Transit transport,1.819
+1995-06-01,Transport within Germany,6.033
+1995-07-01,International dispatch,3.487
+1995-07-01,International receipt,8.685
+1995-07-01,Transit transport,2.044
+1995-07-01,Transport within Germany,6.206
+1995-08-01,International dispatch,3.867
+1995-08-01,International receipt,8.3
+1995-08-01,Transit transport,1.777
+1995-08-01,Transport within Germany,6.268
+1995-09-01,International dispatch,4.362
+1995-09-01,International receipt,8.404
+1995-09-01,Transit transport,1.624
+1995-09-01,Transport within Germany,6.344
+1995-10-01,International dispatch,3.944
+1995-10-01,International receipt,8.916
+1995-10-01,Transit transport,1.606
+1995-10-01,Transport within Germany,6.012
+1995-11-01,International dispatch,4.028
+1995-11-01,International receipt,8.458
+1995-11-01,Transit transport,1.457
+1995-11-01,Transport within Germany,6.268
+1995-12-01,International dispatch,3.133
+1995-12-01,International receipt,7.554
+1995-12-01,Transit transport,1.18
+1995-12-01,Transport within Germany,5.385
+1996-01-01,International dispatch,2.996
+1996-01-01,International receipt,7.858
+1996-01-01,Transit transport,1.75
+1996-01-01,Transport within Germany,3.676
+1996-02-01,International dispatch,2.385
+1996-02-01,International receipt,6.243
+1996-02-01,Transit transport,1.091
+1996-02-01,Transport within Germany,3.099
+1996-03-01,International dispatch,3.945
+1996-03-01,International receipt,8.031
+1996-03-01,Transit transport,1.258
+1996-03-01,Transport within Germany,5.559
+1996-04-01,International dispatch,3.954
+1996-04-01,International receipt,8.126
+1996-04-01,Transit transport,1.529
+1996-04-01,Transport within Germany,6.07
+1996-05-01,International dispatch,3.942
+1996-05-01,International receipt,8.365
+1996-05-01,Transit transport,1.701
+1996-05-01,Transport within Germany,6.143
+1996-06-01,International dispatch,3.884
+1996-06-01,International receipt,8.315
+1996-06-01,Transit transport,1.711
+1996-06-01,Transport within Germany,5.969
+1996-07-01,International dispatch,3.693
+1996-07-01,International receipt,9.186
+1996-07-01,Transit transport,1.583
+1996-07-01,Transport within Germany,6.372
+1996-08-01,International dispatch,3.682
+1996-08-01,International receipt,8.145
+1996-08-01,Transit transport,1.7
+1996-08-01,Transport within Germany,5.898
+1996-09-01,International dispatch,3.798
+1996-09-01,International receipt,7.887
+1996-09-01,Transit transport,1.295
+1996-09-01,Transport within Germany,5.966
+1996-10-01,International dispatch,4.182
+1996-10-01,International receipt,8.973
+1996-10-01,Transit transport,1.409
+1996-10-01,Transport within Germany,6.074
+1996-11-01,International dispatch,4.031
+1996-11-01,International receipt,8.995
+1996-11-01,Transit transport,1.815
+1996-11-01,Transport within Germany,6.312
+1996-12-01,International dispatch,3.268
+1996-12-01,International receipt,8.146
+1996-12-01,Transit transport,1.48
+1996-12-01,Transport within Germany,5.548
+1997-01-01,International dispatch,2.254
+1997-01-01,International receipt,6.739
+1997-01-01,Transit transport,0.94
+1997-01-01,Transport within Germany,2.491
+1997-02-01,International dispatch,3.397
+1997-02-01,International receipt,7.942
+1997-02-01,Transit transport,1.573
+1997-02-01,Transport within Germany,4.805
+1997-03-01,International dispatch,3.882
+1997-03-01,International receipt,8.977
+1997-03-01,Transit transport,1.635
+1997-03-01,Transport within Germany,5.853
+1997-04-01,International dispatch,4.325
+1997-04-01,International receipt,9.004
+1997-04-01,Transit transport,1.776
+1997-04-01,Transport within Germany,6.551
+1997-05-01,International dispatch,3.914
+1997-05-01,International receipt,9.589
+1997-05-01,Transit transport,1.988
+1997-05-01,Transport within Germany,5.523
+1997-06-01,International dispatch,4.175
+1997-06-01,International receipt,9.485
+1997-06-01,Transit transport,1.718
+1997-06-01,Transport within Germany,5.922
+1997-07-01,International dispatch,3.802
+1997-07-01,International receipt,10.198
+1997-07-01,Transit transport,2.087
+1997-07-01,Transport within Germany,5.532
+1997-08-01,International dispatch,3.922
+1997-08-01,International receipt,8.624
+1997-08-01,Transit transport,2.058
+1997-08-01,Transport within Germany,5.535
+1997-09-01,International dispatch,4.145
+1997-09-01,International receipt,8.709
+1997-09-01,Transit transport,1.723
+1997-09-01,Transport within Germany,5.936
+1997-10-01,International dispatch,3.978
+1997-10-01,International receipt,8.504
+1997-10-01,Transit transport,1.324
+1997-10-01,Transport within Germany,5.965
+1997-11-01,International dispatch,3.571
+1997-11-01,International receipt,8.178
+1997-11-01,Transit transport,1.243
+1997-11-01,Transport within Germany,5.652
+1997-12-01,International dispatch,3.337
+1997-12-01,International receipt,8.485
+1997-12-01,Transit transport,1.259
+1997-12-01,Transport within Germany,5.259
+1998-01-01,International dispatch,3.686
+1998-01-01,International receipt,9.459
+1998-01-01,Transit transport,1.944
+1998-01-01,Transport within Germany,4.981
+1998-02-01,International dispatch,3.321
+1998-02-01,International receipt,8.061
+1998-02-01,Transit transport,1.574
+1998-02-01,Transport within Germany,4.833
+1998-03-01,International dispatch,3.815
+1998-03-01,International receipt,9.724
+1998-03-01,Transit transport,2.004
+1998-03-01,Transport within Germany,5.81
+1998-04-01,International dispatch,3.767
+1998-04-01,International receipt,9.725
+1998-04-01,Transit transport,1.756
+1998-04-01,Transport within Germany,5.318
+1998-05-01,International dispatch,3.661
+1998-05-01,International receipt,9.093
+1998-05-01,Transit transport,2.094
+1998-05-01,Transport within Germany,5.039
+1998-06-01,International dispatch,3.773
+1998-06-01,International receipt,9.419
+1998-06-01,Transit transport,1.629
+1998-06-01,Transport within Germany,5.253
+1998-07-01,International dispatch,3.648
+1998-07-01,International receipt,9.652
+1998-07-01,Transit transport,1.945
+1998-07-01,Transport within Germany,5.588
+1998-08-01,International dispatch,3.206
+1998-08-01,International receipt,8.382
+1998-08-01,Transit transport,1.468
+1998-08-01,Transport within Germany,5.178
+1998-09-01,International dispatch,3.864
+1998-09-01,International receipt,9.023
+1998-09-01,Transit transport,1.612
+1998-09-01,Transport within Germany,5.66
+1998-10-01,International dispatch,3.887
+1998-10-01,International receipt,8.98
+1998-10-01,Transit transport,1.806
+1998-10-01,Transport within Germany,5.776
+1998-11-01,International dispatch,3.291
+1998-11-01,International receipt,8.676
+1998-11-01,Transit transport,1.492
+1998-11-01,Transport within Germany,5.344
+1998-12-01,International dispatch,2.88
+1998-12-01,International receipt,8.606
+1998-12-01,Transit transport,1.7
+1998-12-01,Transport within Germany,5.113
+1999-01-01,International dispatch,3.079
+1999-01-01,International receipt,8.022
+1999-01-01,Transit transport,1.814
+1999-01-01,Transport within Germany,4.478
+1999-02-01,International dispatch,2.892
+1999-02-01,International receipt,7.351
+1999-02-01,Transit transport,1.568
+1999-02-01,Transport within Germany,4.478
+1999-03-01,International dispatch,3.946
+1999-03-01,International receipt,10.095
+1999-03-01,Transit transport,1.683
+1999-03-01,Transport within Germany,5.792
+1999-04-01,International dispatch,3.626
+1999-04-01,International receipt,8.686
+1999-04-01,Transit transport,1.906
+1999-04-01,Transport within Germany,5.048
+1999-05-01,International dispatch,3.199
+1999-05-01,International receipt,8.02
+1999-05-01,Transit transport,1.377
+1999-05-01,Transport within Germany,4.449
+1999-06-01,International dispatch,4.076
+1999-06-01,International receipt,8.357
+1999-06-01,Transit transport,2.225
+1999-06-01,Transport within Germany,5.395
+1999-07-01,International dispatch,3.985
+1999-07-01,International receipt,8.211
+1999-07-01,Transit transport,1.961
+1999-07-01,Transport within Germany,5.524
+1999-08-01,International dispatch,3.778
+1999-08-01,International receipt,7.954
+1999-08-01,Transit transport,1.963
+1999-08-01,Transport within Germany,5.538
+1999-09-01,International dispatch,4.043
+1999-09-01,International receipt,7.973
+1999-09-01,Transit transport,1.683
+1999-09-01,Transport within Germany,5.558
+1999-10-01,International dispatch,4.187
+1999-10-01,International receipt,8.747
+1999-10-01,Transit transport,1.683
+1999-10-01,Transport within Germany,5.596
+1999-11-01,International dispatch,4.164
+1999-11-01,International receipt,8.773
+1999-11-01,Transit transport,1.686
+1999-11-01,Transport within Germany,5.731
+1999-12-01,International dispatch,3.727
+1999-12-01,International receipt,8.32
+1999-12-01,Transit transport,1.566
+1999-12-01,Transport within Germany,5.128
+2000-01-01,International dispatch,3.708
+2000-01-01,International receipt,8.489
+2000-01-01,Transit transport,1.663
+2000-01-01,Transport within Germany,4.355
+2000-02-01,International dispatch,4.11
+2000-02-01,International receipt,8.409
+2000-02-01,Transit transport,1.757
+2000-02-01,Transport within Germany,5.1
+2000-03-01,International dispatch,4.621
+2000-03-01,International receipt,8.793
+2000-03-01,Transit transport,1.869
+2000-03-01,Transport within Germany,5.379
+2000-04-01,International dispatch,3.822
+2000-04-01,International receipt,8.992
+2000-04-01,Transit transport,2.018
+2000-04-01,Transport within Germany,4.845
+2000-05-01,International dispatch,4.392
+2000-05-01,International receipt,9.584
+2000-05-01,Transit transport,2.0
+2000-05-01,Transport within Germany,5.48
+2000-06-01,International dispatch,3.833
+2000-06-01,International receipt,8.75
+2000-06-01,Transit transport,2.204
+2000-06-01,Transport within Germany,5.027
+2000-07-01,International dispatch,3.762
+2000-07-01,International receipt,9.4
+2000-07-01,Transit transport,1.972
+2000-07-01,Transport within Germany,5.157
+2000-08-01,International dispatch,4.024
+2000-08-01,International receipt,9.911
+2000-08-01,Transit transport,1.993
+2000-08-01,Transport within Germany,5.343
+2000-09-01,International dispatch,4.223
+2000-09-01,International receipt,9.196
+2000-09-01,Transit transport,1.899
+2000-09-01,Transport within Germany,5.044
+2000-10-01,International dispatch,4.384
+2000-10-01,International receipt,9.594
+2000-10-01,Transit transport,2.128
+2000-10-01,Transport within Germany,5.315
+2000-11-01,International dispatch,4.396
+2000-11-01,International receipt,9.545
+2000-11-01,Transit transport,1.946
+2000-11-01,Transport within Germany,5.228
+2000-12-01,International dispatch,3.465
+2000-12-01,International receipt,8.686
+2000-12-01,Transit transport,1.82
+2000-12-01,Transport within Germany,4.589
+2001-01-01,International dispatch,3.865
+2001-01-01,International receipt,9.35
+2001-01-01,Transit transport,2.064
+2001-01-01,Transport within Germany,4.41
+2001-02-01,International dispatch,3.822
+2001-02-01,International receipt,8.388
+2001-02-01,Transit transport,2.016
+2001-02-01,Transport within Germany,4.259
+2001-03-01,International dispatch,3.85
+2001-03-01,International receipt,8.657
+2001-03-01,Transit transport,1.944
+2001-03-01,Transport within Germany,4.529
+2001-04-01,International dispatch,4.098
+2001-04-01,International receipt,9.245
+2001-04-01,Transit transport,2.16
+2001-04-01,Transport within Germany,4.833
+2001-05-01,International dispatch,4.549
+2001-05-01,International receipt,9.406
+2001-05-01,Transit transport,2.276
+2001-05-01,Transport within Germany,5.177
+2001-06-01,International dispatch,4.31
+2001-06-01,International receipt,7.923
+2001-06-01,Transit transport,2.153
+2001-06-01,Transport within Germany,4.799
+2001-07-01,International dispatch,3.956
+2001-07-01,International receipt,9.076
+2001-07-01,Transit transport,2.237
+2001-07-01,Transport within Germany,4.874
+2001-08-01,International dispatch,4.136
+2001-08-01,International receipt,9.129
+2001-08-01,Transit transport,1.906
+2001-08-01,Transport within Germany,5.226
+2001-09-01,International dispatch,4.229
+2001-09-01,International receipt,8.427
+2001-09-01,Transit transport,2.002
+2001-09-01,Transport within Germany,4.701
+2001-10-01,International dispatch,4.476
+2001-10-01,International receipt,9.323
+2001-10-01,Transit transport,2.049
+2001-10-01,Transport within Germany,4.989
+2001-11-01,International dispatch,4.352
+2001-11-01,International receipt,8.783
+2001-11-01,Transit transport,2.004
+2001-11-01,Transport within Germany,4.956
+2001-12-01,International dispatch,3.36
+2001-12-01,International receipt,7.665
+2001-12-01,Transit transport,1.886
+2001-12-01,Transport within Germany,4.263
+2002-01-01,International dispatch,3.699
+2002-01-01,International receipt,7.674
+2002-01-01,Transit transport,1.615
+2002-01-01,Transport within Germany,3.97
+2002-02-01,International dispatch,3.852
+2002-02-01,International receipt,7.922
+2002-02-01,Transit transport,2.117
+2002-02-01,Transport within Germany,4.11
+2002-03-01,International dispatch,4.231
+2002-03-01,International receipt,8.299
+2002-03-01,Transit transport,1.883
+2002-03-01,Transport within Germany,4.458
+2002-04-01,International dispatch,4.527
+2002-04-01,International receipt,8.776
+2002-04-01,Transit transport,2.337
+2002-04-01,Transport within Germany,4.98
+2002-05-01,International dispatch,4.269
+2002-05-01,International receipt,8.756
+2002-05-01,Transit transport,2.429
+2002-05-01,Transport within Germany,4.882
+2002-06-01,International dispatch,4.136
+2002-06-01,International receipt,8.501
+2002-06-01,Transit transport,2.028
+2002-06-01,Transport within Germany,4.599
+2002-07-01,International dispatch,3.87
+2002-07-01,International receipt,9.142
+2002-07-01,Transit transport,2.385
+2002-07-01,Transport within Germany,4.707
+2002-08-01,International dispatch,4.022
+2002-08-01,International receipt,8.816
+2002-08-01,Transit transport,2.088
+2002-08-01,Transport within Germany,4.739
+2002-09-01,International dispatch,4.24
+2002-09-01,International receipt,8.387
+2002-09-01,Transit transport,2.058
+2002-09-01,Transport within Germany,5.09
+2002-10-01,International dispatch,4.766
+2002-10-01,International receipt,9.223
+2002-10-01,Transit transport,2.173
+2002-10-01,Transport within Germany,5.297
+2002-11-01,International dispatch,4.143
+2002-11-01,International receipt,8.271
+2002-11-01,Transit transport,1.957
+2002-11-01,Transport within Germany,4.887
+2002-12-01,International dispatch,3.322
+2002-12-01,International receipt,8.065
+2002-12-01,Transit transport,1.907
+2002-12-01,Transport within Germany,4.124
+2003-01-01,International dispatch,3.748
+2003-01-01,International receipt,7.811
+2003-01-01,Transit transport,1.922
+2003-01-01,Transport within Germany,3.694
+2003-02-01,International dispatch,4.06
+2003-02-01,International receipt,8.151
+2003-02-01,Transit transport,1.949
+2003-02-01,Transport within Germany,4.297
+2003-03-01,International dispatch,4.364
+2003-03-01,International receipt,9.15
+2003-03-01,Transit transport,2.171
+2003-03-01,Transport within Germany,4.772
+2003-04-01,International dispatch,4.207
+2003-04-01,International receipt,8.617
+2003-04-01,Transit transport,2.121
+2003-04-01,Transport within Germany,4.771
+2003-05-01,International dispatch,4.394
+2003-05-01,International receipt,9.574
+2003-05-01,Transit transport,2.338
+2003-05-01,Transport within Germany,4.831
+2003-06-01,International dispatch,3.894
+2003-06-01,International receipt,8.731
+2003-06-01,Transit transport,1.911
+2003-06-01,Transport within Germany,4.372
+2003-07-01,International dispatch,3.745
+2003-07-01,International receipt,8.179
+2003-07-01,Transit transport,2.108
+2003-07-01,Transport within Germany,4.855
+2003-08-01,International dispatch,3.208
+2003-08-01,International receipt,7.088
+2003-08-01,Transit transport,1.38
+2003-08-01,Transport within Germany,4.223
+2003-09-01,International dispatch,3.336
+2003-09-01,International receipt,6.906
+2003-09-01,Transit transport,1.115
+2003-09-01,Transport within Germany,4.055
+2003-10-01,International dispatch,3.921
+2003-10-01,International receipt,8.606
+2003-10-01,Transit transport,1.595
+2003-10-01,Transport within Germany,4.791
+2003-11-01,International dispatch,3.799
+2003-11-01,International receipt,7.97
+2003-11-01,Transit transport,1.509
+2003-11-01,Transport within Germany,4.629
+2003-12-01,International dispatch,3.437
+2003-12-01,International receipt,8.201
+2003-12-01,Transit transport,1.344
+2003-12-01,Transport within Germany,4.127
+2004-01-01,International dispatch,3.963
+2004-01-01,International receipt,8.701
+2004-01-01,Transit transport,1.737
+2004-01-01,Transport within Germany,4.124
+2004-02-01,International dispatch,4.092
+2004-02-01,International receipt,8.625
+2004-02-01,Transit transport,2.336
+2004-02-01,Transport within Germany,4.169
+2004-03-01,International dispatch,4.696
+2004-03-01,International receipt,9.005
+2004-03-01,Transit transport,1.848
+2004-03-01,Transport within Germany,4.708
+2004-04-01,International dispatch,4.335
+2004-04-01,International receipt,8.327
+2004-04-01,Transit transport,2.162
+2004-04-01,Transport within Germany,4.694
+2004-05-01,International dispatch,4.39
+2004-05-01,International receipt,8.437
+2004-05-01,Transit transport,2.085
+2004-05-01,Transport within Germany,4.413
+2004-06-01,International dispatch,4.523
+2004-06-01,International receipt,8.906
+2004-06-01,Transit transport,1.976
+2004-06-01,Transport within Germany,4.659
+2004-07-01,International dispatch,4.228
+2004-07-01,International receipt,8.801
+2004-07-01,Transit transport,2.212
+2004-07-01,Transport within Germany,4.389
+2004-08-01,International dispatch,3.939
+2004-08-01,International receipt,9.018
+2004-08-01,Transit transport,1.987
+2004-08-01,Transport within Germany,4.774
+2004-09-01,International dispatch,4.428
+2004-09-01,International receipt,8.767
+2004-09-01,Transit transport,1.985
+2004-09-01,Transport within Germany,4.586
+2004-10-01,International dispatch,4.512
+2004-10-01,International receipt,9.075
+2004-10-01,Transit transport,1.991
+2004-10-01,Transport within Germany,5.032
+2004-11-01,International dispatch,4.495
+2004-11-01,International receipt,9.169
+2004-11-01,Transit transport,2.072
+2004-11-01,Transport within Germany,5.053
+2004-12-01,International dispatch,3.755
+2004-12-01,International receipt,8.266
+2004-12-01,Transit transport,1.795
+2004-12-01,Transport within Germany,4.609
+2005-01-01,International dispatch,3.994
+2005-01-01,International receipt,9.147
+2005-01-01,Transit transport,2.243
+2005-01-01,Transport within Germany,4.415
+2005-02-01,International dispatch,4.09
+2005-02-01,International receipt,8.197
+2005-02-01,Transit transport,2.175
+2005-02-01,Transport within Germany,4.267
+2005-03-01,International dispatch,4.358
+2005-03-01,International receipt,9.156
+2005-03-01,Transit transport,2.22
+2005-03-01,Transport within Germany,4.596
+2005-04-01,International dispatch,4.738
+2005-04-01,International receipt,8.562
+2005-04-01,Transit transport,2.396
+2005-04-01,Transport within Germany,5.005
+2005-05-01,International dispatch,4.583
+2005-05-01,International receipt,8.872
+2005-05-01,Transit transport,2.112
+2005-05-01,Transport within Germany,5.11
+2005-06-01,International dispatch,5.152
+2005-06-01,International receipt,8.642
+2005-06-01,Transit transport,2.012
+2005-06-01,Transport within Germany,4.91
+2005-07-01,International dispatch,4.677
+2005-07-01,International receipt,8.472
+2005-07-01,Transit transport,2.042
+2005-07-01,Transport within Germany,4.825
+2005-08-01,International dispatch,4.491
+2005-08-01,International receipt,8.944
+2005-08-01,Transit transport,1.998
+2005-08-01,Transport within Germany,5.049
+2005-09-01,International dispatch,5.036
+2005-09-01,International receipt,8.948
+2005-09-01,Transit transport,2.142
+2005-09-01,Transport within Germany,4.881
+2005-10-01,International dispatch,4.455
+2005-10-01,International receipt,8.393
+2005-10-01,Transit transport,1.752
+2005-10-01,Transport within Germany,4.694
+2005-11-01,International dispatch,3.888
+2005-11-01,International receipt,7.696
+2005-11-01,Transit transport,1.233
+2005-11-01,Transport within Germany,4.579
+2005-12-01,International dispatch,3.883
+2005-12-01,International receipt,8.141
+2005-12-01,Transit transport,1.229
+2005-12-01,Transport within Germany,4.332
+2006-01-01,International dispatch,4.066
+2006-01-01,International receipt,8.142
+2006-01-01,Transit transport,1.607
+2006-01-01,Transport within Germany,3.991
+2006-02-01,International dispatch,3.765
+2006-02-01,International receipt,7.913
+2006-02-01,Transit transport,1.524
+2006-02-01,Transport within Germany,3.313
+2006-03-01,International dispatch,5.091
+2006-03-01,International receipt,9.985
+2006-03-01,Transit transport,2.215
+2006-03-01,Transport within Germany,4.78
+2006-04-01,International dispatch,4.663
+2006-04-01,International receipt,8.805
+2006-04-01,Transit transport,2.141
+2006-04-01,Transport within Germany,4.428
+2006-05-01,International dispatch,5.252
+2006-05-01,International receipt,9.268
+2006-05-01,Transit transport,2.305
+2006-05-01,Transport within Germany,5.592
+2006-06-01,International dispatch,4.939
+2006-06-01,International receipt,9.014
+2006-06-01,Transit transport,1.999
+2006-06-01,Transport within Germany,5.163
+2006-07-01,International dispatch,4.403
+2006-07-01,International receipt,8.603
+2006-07-01,Transit transport,2.134
+2006-07-01,Transport within Germany,5.105
+2006-08-01,International dispatch,4.676
+2006-08-01,International receipt,9.04
+2006-08-01,Transit transport,2.06
+2006-08-01,Transport within Germany,5.139
+2006-09-01,International dispatch,4.855
+2006-09-01,International receipt,9.562
+2006-09-01,Transit transport,2.054
+2006-09-01,Transport within Germany,4.714
+2006-10-01,International dispatch,5.017
+2006-10-01,International receipt,9.735
+2006-10-01,Transit transport,1.976
+2006-10-01,Transport within Germany,5.167
+2006-11-01,International dispatch,4.756
+2006-11-01,International receipt,8.575
+2006-11-01,Transit transport,1.896
+2006-11-01,Transport within Germany,5.226
+2006-12-01,International dispatch,4.275
+2006-12-01,International receipt,8.243
+2006-12-01,Transit transport,1.771
+2006-12-01,Transport within Germany,4.539
+2007-01-01,International dispatch,4.713
+2007-01-01,International receipt,9.154
+2007-01-01,Transit transport,2.064
+2007-01-01,Transport within Germany,4.587
+2007-02-01,International dispatch,4.695
+2007-02-01,International receipt,8.478
+2007-02-01,Transit transport,1.879
+2007-02-01,Transport within Germany,4.351
+2007-03-01,International dispatch,5.294
+2007-03-01,International receipt,8.913
+2007-03-01,Transit transport,1.882
+2007-03-01,Transport within Germany,4.968
+2007-04-01,International dispatch,4.985
+2007-04-01,International receipt,8.721
+2007-04-01,Transit transport,1.885
+2007-04-01,Transport within Germany,4.656
+2007-05-01,International dispatch,5.368
+2007-05-01,International receipt,9.02
+2007-05-01,Transit transport,1.829
+2007-05-01,Transport within Germany,5.072
+2007-06-01,International dispatch,5.402
+2007-06-01,International receipt,8.865
+2007-06-01,Transit transport,2.038
+2007-06-01,Transport within Germany,4.927
+2007-07-01,International dispatch,4.971
+2007-07-01,International receipt,9.309
+2007-07-01,Transit transport,2.286
+2007-07-01,Transport within Germany,5.3
+2007-08-01,International dispatch,4.964
+2007-08-01,International receipt,9.19
+2007-08-01,Transit transport,1.841
+2007-08-01,Transport within Germany,5.189
+2007-09-01,International dispatch,4.798
+2007-09-01,International receipt,8.579
+2007-09-01,Transit transport,1.752
+2007-09-01,Transport within Germany,4.971
+2007-10-01,International dispatch,5.101
+2007-10-01,International receipt,9.317
+2007-10-01,Transit transport,1.808
+2007-10-01,Transport within Germany,5.2
+2007-11-01,International dispatch,5.055
+2007-11-01,International receipt,9.125
+2007-11-01,Transit transport,1.763
+2007-11-01,Transport within Germany,5.22
+2007-12-01,International dispatch,4.151
+2007-12-01,International receipt,8.753
+2007-12-01,Transit transport,1.867
+2007-12-01,Transport within Germany,4.711
+2008-01-01,International dispatch,5.012
+2008-01-01,International receipt,9.452
+2008-01-01,Transit transport,1.883
+2008-01-01,Transport within Germany,4.819
+2008-02-01,International dispatch,4.908
+2008-02-01,International receipt,8.682
+2008-02-01,Transit transport,1.82
+2008-02-01,Transport within Germany,4.698
+2008-03-01,International dispatch,5.153
+2008-03-01,International receipt,8.836
+2008-03-01,Transit transport,1.846
+2008-03-01,Transport within Germany,4.966
+2008-04-01,International dispatch,5.383
+2008-04-01,International receipt,9.127
+2008-04-01,Transit transport,1.827
+2008-04-01,Transport within Germany,5.346
+2008-05-01,International dispatch,5.076
+2008-05-01,International receipt,8.83
+2008-05-01,Transit transport,1.871
+2008-05-01,Transport within Germany,5.011
+2008-06-01,International dispatch,4.969
+2008-06-01,International receipt,8.934
+2008-06-01,Transit transport,1.76
+2008-06-01,Transport within Germany,4.858
+2008-07-01,International dispatch,4.806
+2008-07-01,International receipt,9.063
+2008-07-01,Transit transport,2.292
+2008-07-01,Transport within Germany,4.806
+2008-08-01,International dispatch,4.423
+2008-08-01,International receipt,8.912
+2008-08-01,Transit transport,2.073
+2008-08-01,Transport within Germany,4.735
+2008-09-01,International dispatch,4.851
+2008-09-01,International receipt,9.286
+2008-09-01,Transit transport,1.879
+2008-09-01,Transport within Germany,4.569
+2008-10-01,International dispatch,5.009
+2008-10-01,International receipt,9.662
+2008-10-01,Transit transport,1.97
+2008-10-01,Transport within Germany,4.763
+2008-11-01,International dispatch,4.514
+2008-11-01,International receipt,8.909
+2008-11-01,Transit transport,1.856
+2008-11-01,Transport within Germany,4.681
+2008-12-01,International dispatch,3.749
+2008-12-01,International receipt,7.833
+2008-12-01,Transit transport,1.661
+2008-12-01,Transport within Germany,4.303
+2009-01-01,International dispatch,3.418
+2009-01-01,International receipt,7.151
+2009-01-01,Transit transport,1.305
+2009-01-01,Transport within Germany,3.001
+2009-02-01,International dispatch,3.963
+2009-02-01,International receipt,7.325
+2009-02-01,Transit transport,1.526
+2009-02-01,Transport within Germany,3.852
+2009-03-01,International dispatch,4.636
+2009-03-01,International receipt,7.148
+2009-03-01,Transit transport,1.947
+2009-03-01,Transport within Germany,4.693
+2009-04-01,International dispatch,4.3
+2009-04-01,International receipt,6.139
+2009-04-01,Transit transport,1.758
+2009-04-01,Transport within Germany,4.315
+2009-05-01,International dispatch,4.387
+2009-05-01,International receipt,5.855
+2009-05-01,Transit transport,1.673
+2009-05-01,Transport within Germany,4.453
+2009-06-01,International dispatch,4.436
+2009-06-01,International receipt,6.29
+2009-06-01,Transit transport,1.619
+2009-06-01,Transport within Germany,4.55
+2009-07-01,International dispatch,4.07
+2009-07-01,International receipt,6.979
+2009-07-01,Transit transport,1.879
+2009-07-01,Transport within Germany,4.658
+2009-08-01,International dispatch,3.767
+2009-08-01,International receipt,6.987
+2009-08-01,Transit transport,1.632
+2009-08-01,Transport within Germany,4.652
+2009-09-01,International dispatch,3.966
+2009-09-01,International receipt,6.987
+2009-09-01,Transit transport,1.42
+2009-09-01,Transport within Germany,4.617
+2009-10-01,International dispatch,4.038
+2009-10-01,International receipt,7.174
+2009-10-01,Transit transport,1.228
+2009-10-01,Transport within Germany,4.425
+2009-11-01,International dispatch,4.269
+2009-11-01,International receipt,7.883
+2009-11-01,Transit transport,1.615
+2009-11-01,Transport within Germany,4.572
+2009-12-01,International dispatch,3.838
+2009-12-01,International receipt,7.766
+2009-12-01,Transit transport,1.672
+2009-12-01,Transport within Germany,4.031
+2010-01-01,International dispatch,3.171
+2010-01-01,International receipt,7.798
+2010-01-01,Transit transport,1.635
+2010-01-01,Transport within Germany,2.866
+2010-02-01,International dispatch,3.356
+2010-02-01,International receipt,7.433
+2010-02-01,Transit transport,1.424
+2010-02-01,Transport within Germany,2.755
+2010-03-01,International dispatch,5.085
+2010-03-01,International receipt,9.301
+2010-03-01,Transit transport,1.796
+2010-03-01,Transport within Germany,4.754
+2010-04-01,International dispatch,4.558
+2010-04-01,International receipt,8.524
+2010-04-01,Transit transport,1.928
+2010-04-01,Transport within Germany,4.652
+2010-05-01,International dispatch,4.515
+2010-05-01,International receipt,8.835
+2010-05-01,Transit transport,1.921
+2010-05-01,Transport within Germany,4.936
+2010-06-01,International dispatch,4.662
+2010-06-01,International receipt,8.564
+2010-06-01,Transit transport,2.061
+2010-06-01,Transport within Germany,4.86
+2010-07-01,International dispatch,4.268
+2010-07-01,International receipt,8.714
+2010-07-01,Transit transport,2.142
+2010-07-01,Transport within Germany,4.792
+2010-08-01,International dispatch,4.017
+2010-08-01,International receipt,8.668
+2010-08-01,Transit transport,1.957
+2010-08-01,Transport within Germany,5.062
+2010-09-01,International dispatch,4.526
+2010-09-01,International receipt,9.111
+2010-09-01,Transit transport,1.88
+2010-09-01,Transport within Germany,4.797
+2010-10-01,International dispatch,4.488
+2010-10-01,International receipt,9.018
+2010-10-01,Transit transport,1.9
+2010-10-01,Transport within Germany,4.776
+2010-11-01,International dispatch,4.33
+2010-11-01,International receipt,9.147
+2010-11-01,Transit transport,2.0
+2010-11-01,Transport within Germany,5.113
+2010-12-01,International dispatch,3.631
+2010-12-01,International receipt,8.421
+2010-12-01,Transit transport,1.767
+2010-12-01,Transport within Germany,3.692
+2011-01-01,International dispatch,3.138
+2011-01-01,International receipt,7.684
+2011-01-01,Transit transport,1.279
+2011-01-01,Transport within Germany,3.23
+2011-02-01,International dispatch,4.125
+2011-02-01,International receipt,7.895
+2011-02-01,Transit transport,1.572
+2011-02-01,Transport within Germany,4.216
+2011-03-01,International dispatch,4.715
+2011-03-01,International receipt,9.268
+2011-03-01,Transit transport,1.859
+2011-03-01,Transport within Germany,4.717
+2011-04-01,International dispatch,3.944
+2011-04-01,International receipt,8.238
+2011-04-01,Transit transport,1.56
+2011-04-01,Transport within Germany,4.455
+2011-05-01,International dispatch,3.687
+2011-05-01,International receipt,8.86
+2011-05-01,Transit transport,1.243
+2011-05-01,Transport within Germany,4.822
+2011-06-01,International dispatch,4.226
+2011-06-01,International receipt,8.788
+2011-06-01,Transit transport,1.677
+2011-06-01,Transport within Germany,4.643
+2011-07-01,International dispatch,4.266
+2011-07-01,International receipt,9.061
+2011-07-01,Transit transport,1.933
+2011-07-01,Transport within Germany,5.005
+2011-08-01,International dispatch,3.876
+2011-08-01,International receipt,8.976
+2011-08-01,Transit transport,1.872
+2011-08-01,Transport within Germany,4.945
+2011-09-01,International dispatch,4.248
+2011-09-01,International receipt,8.605
+2011-09-01,Transit transport,1.677
+2011-09-01,Transport within Germany,4.785
+2011-10-01,International dispatch,3.971
+2011-10-01,International receipt,8.768
+2011-10-01,Transit transport,1.661
+2011-10-01,Transport within Germany,4.901
+2011-11-01,International dispatch,3.058
+2011-11-01,International receipt,7.325
+2011-11-01,Transit transport,1.002
+2011-11-01,Transport within Germany,4.654
+2011-12-01,International dispatch,3.627
+2011-12-01,International receipt,8.155
+2011-12-01,Transit transport,1.362
+2011-12-01,Transport within Germany,4.392
+2012-01-01,International dispatch,3.768
+2012-01-01,International receipt,8.215
+2012-01-01,Transit transport,1.618
+2012-01-01,Transport within Germany,4.039
+2012-02-01,International dispatch,3.109
+2012-02-01,International receipt,7.9
+2012-02-01,Transit transport,1.518
+2012-02-01,Transport within Germany,2.813
+2012-03-01,International dispatch,4.364
+2012-03-01,International receipt,9.111
+2012-03-01,Transit transport,2.0
+2012-03-01,Transport within Germany,5.172
+2012-04-01,International dispatch,3.819
+2012-04-01,International receipt,8.185
+2012-04-01,Transit transport,1.684
+2012-04-01,Transport within Germany,4.496
+2012-05-01,International dispatch,4.226
+2012-05-01,International receipt,8.613
+2012-05-01,Transit transport,1.733
+2012-05-01,Transport within Germany,4.83
+2012-06-01,International dispatch,4.149
+2012-06-01,International receipt,8.291
+2012-06-01,Transit transport,1.697
+2012-06-01,Transport within Germany,4.737
+2012-07-01,International dispatch,4.16
+2012-07-01,International receipt,8.638
+2012-07-01,Transit transport,1.942
+2012-07-01,Transport within Germany,4.922
+2012-08-01,International dispatch,3.961
+2012-08-01,International receipt,7.736
+2012-08-01,Transit transport,1.416
+2012-08-01,Transport within Germany,4.814
+2012-09-01,International dispatch,4.234
+2012-09-01,International receipt,7.867
+2012-09-01,Transit transport,1.554
+2012-09-01,Transport within Germany,4.448
+2012-10-01,International dispatch,4.448
+2012-10-01,International receipt,9.086
+2012-10-01,Transit transport,1.919
+2012-10-01,Transport within Germany,4.989
+2012-11-01,International dispatch,4.256
+2012-11-01,International receipt,8.53
+2012-11-01,Transit transport,1.82
+2012-11-01,Transport within Germany,5.246
+2012-12-01,International dispatch,3.755
+2012-12-01,International receipt,7.87
+2012-12-01,Transit transport,1.412
+2012-12-01,Transport within Germany,4.063
+2013-01-01,International dispatch,3.566
+2013-01-01,International receipt,8.309
+2013-01-01,Transit transport,1.66
+2013-01-01,Transport within Germany,3.813
+2013-02-01,International dispatch,3.601
+2013-02-01,International receipt,8.276
+2013-02-01,Transit transport,1.488
+2013-02-01,Transport within Germany,3.856
+2013-03-01,International dispatch,4.224
+2013-03-01,International receipt,8.929
+2013-03-01,Transit transport,1.724
+2013-03-01,Transport within Germany,4.475
+2013-04-01,International dispatch,4.062
+2013-04-01,International receipt,9.004
+2013-04-01,Transit transport,1.712
+2013-04-01,Transport within Germany,4.811
+2013-05-01,International dispatch,4.224
+2013-05-01,International receipt,9.174
+2013-05-01,Transit transport,1.72
+2013-05-01,Transport within Germany,4.799
+2013-06-01,International dispatch,3.864
+2013-06-01,International receipt,8.317
+2013-06-01,Transit transport,1.606
+2013-06-01,Transport within Germany,4.299
+2013-07-01,International dispatch,4.043
+2013-07-01,International receipt,8.482
+2013-07-01,Transit transport,1.687
+2013-07-01,Transport within Germany,4.76
+2013-08-01,International dispatch,4.282
+2013-08-01,International receipt,8.012
+2013-08-01,Transit transport,1.392
+2013-08-01,Transport within Germany,4.837
+2013-09-01,International dispatch,3.914
+2013-09-01,International receipt,8.674
+2013-09-01,Transit transport,1.467
+2013-09-01,Transport within Germany,4.68
+2013-10-01,International dispatch,4.29
+2013-10-01,International receipt,9.512
+2013-10-01,Transit transport,1.949
+2013-10-01,Transport within Germany,5.14
+2013-11-01,International dispatch,4.045
+2013-11-01,International receipt,9.078
+2013-11-01,Transit transport,1.978
+2013-11-01,Transport within Germany,5.021
+2013-12-01,International dispatch,3.729
+2013-12-01,International receipt,8.782
+2013-12-01,Transit transport,1.39
+2013-12-01,Transport within Germany,4.206
+2014-01-01,International dispatch,4.054
+2014-01-01,International receipt,9.208
+2014-01-01,Transit transport,1.619
+2014-01-01,Transport within Germany,4.36
+2014-02-01,International dispatch,3.955
+2014-02-01,International receipt,8.473
+2014-02-01,Transit transport,1.509
+2014-02-01,Transport within Germany,4.217
+2014-03-01,International dispatch,4.25
+2014-03-01,International receipt,9.091
+2014-03-01,Transit transport,1.487
+2014-03-01,Transport within Germany,4.727
+2014-04-01,International dispatch,3.923
+2014-04-01,International receipt,8.215
+2014-04-01,Transit transport,1.243
+2014-04-01,Transport within Germany,4.425
+2014-05-01,International dispatch,4.544
+2014-05-01,International receipt,9.242
+2014-05-01,Transit transport,1.675
+2014-05-01,Transport within Germany,4.827
+2014-06-01,International dispatch,3.82
+2014-06-01,International receipt,7.948
+2014-06-01,Transit transport,1.467
+2014-06-01,Transport within Germany,4.507
+2014-07-01,International dispatch,4.413
+2014-07-01,International receipt,9.064
+2014-07-01,Transit transport,1.681
+2014-07-01,Transport within Germany,4.814
+2014-08-01,International dispatch,4.334
+2014-08-01,International receipt,8.175
+2014-08-01,Transit transport,1.5
+2014-08-01,Transport within Germany,4.74
+2014-09-01,International dispatch,4.506
+2014-09-01,International receipt,8.271
+2014-09-01,Transit transport,1.723
+2014-09-01,Transport within Germany,4.673
+2014-10-01,International dispatch,4.426
+2014-10-01,International receipt,8.961
+2014-10-01,Transit transport,1.611
+2014-10-01,Transport within Germany,4.989
+2014-11-01,International dispatch,4.296
+2014-11-01,International receipt,8.928
+2014-11-01,Transit transport,1.674
+2014-11-01,Transport within Germany,4.873
+2014-12-01,International dispatch,4.034
+2014-12-01,International receipt,8.318
+2014-12-01,Transit transport,1.229
+2014-12-01,Transport within Germany,4.469
+2015-01-01,International dispatch,4.284
+2015-01-01,International receipt,9.165
+2015-01-01,Transit transport,1.576
+2015-01-01,Transport within Germany,4.259
+2015-02-01,International dispatch,4.194
+2015-02-01,International receipt,8.495
+2015-02-01,Transit transport,1.516
+2015-02-01,Transport within Germany,4.375
+2015-03-01,International dispatch,4.759
+2015-03-01,International receipt,9.563
+2015-03-01,Transit transport,1.619
+2015-03-01,Transport within Germany,5.185
+2015-04-01,International dispatch,4.493
+2015-04-01,International receipt,8.714
+2015-04-01,Transit transport,1.498
+2015-04-01,Transport within Germany,4.864
+2015-05-01,International dispatch,4.259
+2015-05-01,International receipt,8.031
+2015-05-01,Transit transport,1.633
+2015-05-01,Transport within Germany,4.731
+2015-06-01,International dispatch,4.585
+2015-06-01,International receipt,8.14
+2015-06-01,Transit transport,1.634
+2015-06-01,Transport within Germany,4.881
+2015-07-01,International dispatch,4.411
+2015-07-01,International receipt,8.544
+2015-07-01,Transit transport,1.31
+2015-07-01,Transport within Germany,4.877
+2015-08-01,International dispatch,3.577
+2015-08-01,International receipt,8.089
+2015-08-01,Transit transport,0.957
+2015-08-01,Transport within Germany,4.317
+2015-09-01,International dispatch,3.535
+2015-09-01,International receipt,8.008
+2015-09-01,Transit transport,0.962
+2015-09-01,Transport within Germany,4.334
+2015-10-01,International dispatch,3.648
+2015-10-01,International receipt,8.604
+2015-10-01,Transit transport,0.937
+2015-10-01,Transport within Germany,4.374
+2015-11-01,International dispatch,3.438
+2015-11-01,International receipt,8.529
+2015-11-01,Transit transport,0.789
+2015-11-01,Transport within Germany,4.222
+2015-12-01,International dispatch,3.658
+2015-12-01,International receipt,8.578
+2015-12-01,Transit transport,1.073
+2015-12-01,Transport within Germany,4.145
+2016-01-01,International dispatch,3.91
+2016-01-01,International receipt,9.072
+2016-01-01,Transit transport,1.362
+2016-01-01,Transport within Germany,3.781
+2016-02-01,International dispatch,4.133
+2016-02-01,International receipt,8.984
+2016-02-01,Transit transport,1.338
+2016-02-01,Transport within Germany,4.471
+2016-03-01,International dispatch,4.243
+2016-03-01,International receipt,9.426
+2016-03-01,Transit transport,1.397
+2016-03-01,Transport within Germany,4.903
+2016-04-01,International dispatch,4.277
+2016-04-01,International receipt,8.477
+2016-04-01,Transit transport,1.455
+2016-04-01,Transport within Germany,4.19
+2016-05-01,International dispatch,4.194
+2016-05-01,International receipt,8.833
+2016-05-01,Transit transport,1.43
+2016-05-01,Transport within Germany,4.366
+2016-06-01,International dispatch,4.301
+2016-06-01,International receipt,8.354
+2016-06-01,Transit transport,1.193
+2016-06-01,Transport within Germany,4.336
+2016-07-01,International dispatch,4.458
+2016-07-01,International receipt,8.595
+2016-07-01,Transit transport,1.331
+2016-07-01,Transport within Germany,4.38
+2016-08-01,International dispatch,4.039
+2016-08-01,International receipt,8.932
+2016-08-01,Transit transport,1.116
+2016-08-01,Transport within Germany,5.115
+2016-09-01,International dispatch,4.158
+2016-09-01,International receipt,8.208
+2016-09-01,Transit transport,1.023
+2016-09-01,Transport within Germany,4.552
+2016-10-01,International dispatch,3.681
+2016-10-01,International receipt,7.794
+2016-10-01,Transit transport,0.818
+2016-10-01,Transport within Germany,4.457
+2016-11-01,International dispatch,4.308
+2016-11-01,International receipt,8.698
+2016-11-01,Transit transport,1.161
+2016-11-01,Transport within Germany,4.848
+2016-12-01,International dispatch,3.47
+2016-12-01,International receipt,7.189
+2016-12-01,Transit transport,0.8
+2016-12-01,Transport within Germany,4.15
+2017-01-01,International dispatch,3.454
+2017-01-01,International receipt,7.404
+2017-01-01,Transit transport,0.477
+2017-01-01,Transport within Germany,3.603
+2017-02-01,International dispatch,4.387
+2017-02-01,International receipt,8.478
+2017-02-01,Transit transport,0.899
+2017-02-01,Transport within Germany,4.129
+2017-03-01,International dispatch,4.911
+2017-03-01,International receipt,9.502
+2017-03-01,Transit transport,1.524
+2017-03-01,Transport within Germany,5.046
+2017-04-01,International dispatch,4.001
+2017-04-01,International receipt,8.157
+2017-04-01,Transit transport,1.112
+2017-04-01,Transport within Germany,4.599
+2017-05-01,International dispatch,4.537
+2017-05-01,International receipt,9.362
+2017-05-01,Transit transport,1.574
+2017-05-01,Transport within Germany,4.844
+2017-06-01,International dispatch,4.257
+2017-06-01,International receipt,8.583
+2017-06-01,Transit transport,1.399
+2017-06-01,Transport within Germany,4.658
+2017-07-01,International dispatch,4.275
+2017-07-01,International receipt,8.388
+2017-07-01,Transit transport,1.296
+2017-07-01,Transport within Germany,4.939
+2017-08-01,International dispatch,4.254
+2017-08-01,International receipt,8.233
+2017-08-01,Transit transport,1.403
+2017-08-01,Transport within Germany,4.856
+2017-09-01,International dispatch,4.369
+2017-09-01,International receipt,8.039
+2017-09-01,Transit transport,1.314
+2017-09-01,Transport within Germany,4.59
+2017-10-01,International dispatch,4.259
+2017-10-01,International receipt,8.372
+2017-10-01,Transit transport,1.15
+2017-10-01,Transport within Germany,4.871
+2017-11-01,International dispatch,4.555
+2017-11-01,International receipt,8.762
+2017-11-01,Transit transport,1.239
+2017-11-01,Transport within Germany,5.104
+2017-12-01,International dispatch,3.918
+2017-12-01,International receipt,8.187
+2017-12-01,Transit transport,1.285
+2017-12-01,Transport within Germany,4.172
+2018-01-01,International dispatch,3.936
+2018-01-01,International receipt,7.82
+2018-01-01,Transit transport,1.007
+2018-01-01,Transport within Germany,3.76
+2018-02-01,International dispatch,4.198
+2018-02-01,International receipt,7.943
+2018-02-01,Transit transport,1.234
+2018-02-01,Transport within Germany,4.382
+2018-03-01,International dispatch,4.612
+2018-03-01,International receipt,9.009
+2018-03-01,Transit transport,1.289
+2018-03-01,Transport within Germany,4.653
+2018-04-01,International dispatch,4.334
+2018-04-01,International receipt,8.279
+2018-04-01,Transit transport,1.43
+2018-04-01,Transport within Germany,4.56
+2018-05-01,International dispatch,4.311
+2018-05-01,International receipt,8.158
+2018-05-01,Transit transport,1.372
+2018-05-01,Transport within Germany,4.95
+2018-06-01,International dispatch,4.527
+2018-06-01,International receipt,7.589
+2018-06-01,Transit transport,1.377
+2018-06-01,Transport within Germany,4.947
+2018-07-01,International dispatch,4.019
+2018-07-01,International receipt,7.639
+2018-07-01,Transit transport,1.109
+2018-07-01,Transport within Germany,4.997
+2018-08-01,International dispatch,3.022
+2018-08-01,International receipt,6.791
+2018-08-01,Transit transport,0.552
+2018-08-01,Transport within Germany,4.423
+2018-09-01,International dispatch,3.054
+2018-09-01,International receipt,6.84
+2018-09-01,Transit transport,0.619
+2018-09-01,Transport within Germany,3.992
+2018-10-01,International dispatch,2.619
+2018-10-01,International receipt,6.281
+2018-10-01,Transit transport,0.378
+2018-10-01,Transport within Germany,3.987
+2018-11-01,International dispatch,2.406
+2018-11-01,International receipt,6.126
+2018-11-01,Transit transport,0.244
+2018-11-01,Transport within Germany,3.831
+2018-12-01,International dispatch,3.224
+2018-12-01,International receipt,7.7
+2018-12-01,Transit transport,0.77
+2018-12-01,Transport within Germany,3.683
+2019-01-01,International dispatch,4.122
+2019-01-01,International receipt,9.006
+2019-01-01,Transit transport,1.182
+2019-01-01,Transport within Germany,4.246
+2019-02-01,International dispatch,4.106
+2019-02-01,International receipt,8.212
+2019-02-01,Transit transport,1.144
+2019-02-01,Transport within Germany,4.096
+2019-03-01,International dispatch,4.317
+2019-03-01,International receipt,8.01
+2019-03-01,Transit transport,1.198
+2019-03-01,Transport within Germany,4.476
+2019-04-01,International dispatch,3.935
+2019-04-01,International receipt,7.245
+2019-04-01,Transit transport,1.098
+2019-04-01,Transport within Germany,4.536
+2019-05-01,International dispatch,4.452
+2019-05-01,International receipt,7.871
+2019-05-01,Transit transport,1.22
+2019-05-01,Transport within Germany,4.703
+2019-06-01,International dispatch,4.154
+2019-06-01,International receipt,7.499
+2019-06-01,Transit transport,1.216
+2019-06-01,Transport within Germany,4.227
+2019-07-01,International dispatch,4.119
+2019-07-01,International receipt,7.331
+2019-07-01,Transit transport,1.188
+2019-07-01,Transport within Germany,4.63
+2019-08-01,International dispatch,3.944
+2019-08-01,International receipt,7.313
+2019-08-01,Transit transport,1.0
+2019-08-01,Transport within Germany,4.431
+2019-09-01,International dispatch,3.793
+2019-09-01,International receipt,6.731
+2019-09-01,Transit transport,0.792
+2019-09-01,Transport within Germany,4.448
+2019-10-01,International dispatch,4.303
+2019-10-01,International receipt,7.225
+2019-10-01,Transit transport,0.925
+2019-10-01,Transport within Germany,4.56
+2019-11-01,International dispatch,3.879
+2019-11-01,International receipt,6.949
+2019-11-01,Transit transport,0.932
+2019-11-01,Transport within Germany,4.554
+2019-12-01,International dispatch,3.754
+2019-12-01,International receipt,7.08
+2019-12-01,Transit transport,0.894
+2019-12-01,Transport within Germany,4.066
+2020-01-01,International dispatch,4.024
+2020-01-01,International receipt,6.837
+2020-01-01,Transit transport,0.792
+2020-01-01,Transport within Germany,4.288
+2020-02-01,International dispatch,4.248
+2020-02-01,International receipt,6.485
+2020-02-01,Transit transport,1.054
+2020-02-01,Transport within Germany,4.19
+2020-03-01,International dispatch,4.163
+2020-03-01,International receipt,7.354
+2020-03-01,Transit transport,1.063
+2020-03-01,Transport within Germany,4.795
+2020-04-01,International dispatch,3.814
+2020-04-01,International receipt,6.391
+2020-04-01,Transit transport,0.841
+2020-04-01,Transport within Germany,4.119
+2020-05-01,International dispatch,3.967
+2020-05-01,International receipt,6.206
+2020-05-01,Transit transport,1.008
+2020-05-01,Transport within Germany,4.107
+2020-06-01,International dispatch,4.006
+2020-06-01,International receipt,6.014
+2020-06-01,Transit transport,0.924
+2020-06-01,Transport within Germany,4.089
+2020-07-01,International dispatch,4.216
+2020-07-01,International receipt,6.166
+2020-07-01,Transit transport,0.944
+2020-07-01,Transport within Germany,4.175
+2020-08-01,International dispatch,3.595
+2020-08-01,International receipt,5.836
+2020-08-01,Transit transport,0.807
+2020-08-01,Transport within Germany,3.966
+2020-09-01,International dispatch,3.946
+2020-09-01,International receipt,6.128
+2020-09-01,Transit transport,0.696
+2020-09-01,Transport within Germany,3.912
+2020-10-01,International dispatch,4.701
+2020-10-01,International receipt,7.453
+2020-10-01,Transit transport,0.941
+2020-10-01,Transport within Germany,4.399
+2020-11-01,International dispatch,4.285
+2020-11-01,International receipt,6.833
+2020-11-01,Transit transport,0.818
+2020-11-01,Transport within Germany,4.31
+2020-12-01,International dispatch,4.009
+2020-12-01,International receipt,6.831
+2020-12-01,Transit transport,0.64
+2020-12-01,Transport within Germany,3.635
+2021-01-01,International dispatch,4.362
+2021-01-01,International receipt,7.304
+2021-01-01,Transit transport,0.888
+2021-01-01,Transport within Germany,3.627
+2021-02-01,International dispatch,3.828
+2021-02-01,International receipt,6.231
+2021-02-01,Transit transport,0.648
+2021-02-01,Transport within Germany,3.222
+2021-03-01,International dispatch,5.0
+2021-03-01,International receipt,8.091
+2021-03-01,Transit transport,0.988
+2021-03-01,Transport within Germany,4.65
+2021-04-01,International dispatch,4.12
+2021-04-01,International receipt,7.018
+2021-04-01,Transit transport,0.89
+2021-04-01,Transport within Germany,3.873
+2021-05-01,International dispatch,4.448
+2021-05-01,International receipt,7.79
+2021-05-01,Transit transport,1.151
+2021-05-01,Transport within Germany,3.987
+2021-06-01,International dispatch,4.426
+2021-06-01,International receipt,7.342
+2021-06-01,Transit transport,1.04
+2021-06-01,Transport within Germany,4.08
+2021-07-01,International dispatch,4.165
+2021-07-01,International receipt,7.037
+2021-07-01,Transit transport,0.836
+2021-07-01,Transport within Germany,3.891
+2021-08-01,International dispatch,4.104
+2021-08-01,International receipt,6.788
+2021-08-01,Transit transport,1.012
+2021-08-01,Transport within Germany,4.139
+2021-09-01,International dispatch,3.987
+2021-09-01,International receipt,7.025
+2021-09-01,Transit transport,0.887
+2021-09-01,Transport within Germany,3.729
+2021-10-01,International dispatch,3.696
+2021-10-01,International receipt,7.686
+2021-10-01,Transit transport,0.724
+2021-10-01,Transport within Germany,3.863
+2021-11-01,International dispatch,3.658
+2021-11-01,International receipt,7.637
+2021-11-01,Transit transport,0.694
+2021-11-01,Transport within Germany,3.774
+2021-12-01,International dispatch,3.989
+2021-12-01,International receipt,8.265
+2021-12-01,Transit transport,0.872
+2021-12-01,Transport within Germany,3.559
+2022-01-01,International dispatch,4.193
+2022-01-01,International receipt,8.486
+2022-01-01,Transit transport,0.87
+2022-01-01,Transport within Germany,3.522
+2022-02-01,International dispatch,4.236
+2022-02-01,International receipt,7.252
+2022-02-01,Transit transport,0.845
+2022-02-01,Transport within Germany,3.701
+2022-03-01,International dispatch,4.098
+2022-03-01,International receipt,7.603
+2022-03-01,Transit transport,0.79
+2022-03-01,Transport within Germany,4.169
+2022-04-01,International dispatch,4.02
+2022-04-01,International receipt,7.727
+2022-04-01,Transit transport,0.819
+2022-04-01,Transport within Germany,3.785
+2022-05-01,International dispatch,4.077
+2022-05-01,International receipt,7.495
+2022-05-01,Transit transport,0.856
+2022-05-01,Transport within Germany,3.88
+2022-06-01,International dispatch,3.841
+2022-06-01,International receipt,6.878
+2022-06-01,Transit transport,0.945
+2022-06-01,Transport within Germany,3.842
+2022-07-01,International dispatch,3.164
+2022-07-01,International receipt,6.338
+2022-07-01,Transit transport,0.651
+2022-07-01,Transport within Germany,3.725
+2022-08-01,International dispatch,2.337
+2022-08-01,International receipt,5.588
+2022-08-01,Transit transport,0.296
+2022-08-01,Transport within Germany,3.515
+2022-09-01,International dispatch,3.106
+2022-09-01,International receipt,6.588
+2022-09-01,Transit transport,0.583
+2022-09-01,Transport within Germany,3.651
+2022-10-01,International dispatch,3.849
+2022-10-01,International receipt,7.298
+2022-10-01,Transit transport,0.99
+2022-10-01,Transport within Germany,3.869
+2022-11-01,International dispatch,3.626
+2022-11-01,International receipt,6.967
+2022-11-01,Transit transport,0.829
+2022-11-01,Transport within Germany,3.846
+2022-12-01,International dispatch,3.201
+2022-12-01,International receipt,6.665
+2022-12-01,Transit transport,0.718
+2022-12-01,Transport within Germany,3.115
+2023-01-01,International dispatch,3.536
+2023-01-01,International receipt,7.655
+2023-01-01,Transit transport,1.002
+2023-01-01,Transport within Germany,3.42
+2023-02-01,International dispatch,3.445
+2023-02-01,International receipt,6.577
+2023-02-01,Transit transport,0.771
+2023-02-01,Transport within Germany,3.518
+2023-03-01,International dispatch,4.061
+2023-03-01,International receipt,7.094
+2023-03-01,Transit transport,0.902
+2023-03-01,Transport within Germany,4.063
+2023-04-01,International dispatch,3.591
+2023-04-01,International receipt,6.681
+2023-04-01,Transit transport,0.983
+2023-04-01,Transport within Germany,3.69
+2023-05-01,International dispatch,3.548
+2023-05-01,International receipt,7.075
+2023-05-01,Transit transport,1.116
+2023-05-01,Transport within Germany,3.7
+2023-06-01,International dispatch,3.498
+2023-06-01,International receipt,6.148
+2023-06-01,Transit transport,0.811
+2023-06-01,Transport within Germany,3.554
+2023-07-01,International dispatch,3.22
+2023-07-01,International receipt,5.738
+2023-07-01,Transit transport,0.738
+2023-07-01,Transport within Germany,3.423
+2023-08-01,International dispatch,3.514
+2023-08-01,International receipt,5.821
+2023-08-01,Transit transport,0.734
+2023-08-01,Transport within Germany,3.564
+2023-09-01,International dispatch,3.49
+2023-09-01,International receipt,5.617
+2023-09-01,Transit transport,0.718
+2023-09-01,Transport within Germany,3.459
+2023-10-01,International dispatch,3.186
+2023-10-01,International receipt,5.801
+2023-10-01,Transit transport,0.625
+2023-10-01,Transport within Germany,3.256
+2023-11-01,International dispatch,3.726
+2023-11-01,International receipt,6.611
+2023-11-01,Transit transport,0.851
+2023-11-01,Transport within Germany,3.847
+2023-12-01,International dispatch,3.177
+2023-12-01,International receipt,6.441
+2023-12-01,Transit transport,0.724
+2023-12-01,Transport within Germany,2.97
+2024-01-01,International dispatch,3.587
+2024-01-01,International receipt,6.409
+2024-01-01,Transit transport,0.895
+2024-01-01,Transport within Germany,3.149
+2024-02-01,International dispatch,3.746
+2024-02-01,International receipt,6.124
+2024-02-01,Transit transport,0.871
+2024-02-01,Transport within Germany,3.494
+2024-03-01,International dispatch,3.962
+2024-03-01,International receipt,6.615
+2024-03-01,Transit transport,0.992
+2024-03-01,Transport within Germany,3.729
+2024-04-01,International dispatch,3.69
+2024-04-01,International receipt,6.429
+2024-04-01,Transit transport,0.968
+2024-04-01,Transport within Germany,3.645
+2024-05-01,International dispatch,3.791
+2024-05-01,International receipt,6.315
+2024-05-01,Transit transport,1.137
+2024-05-01,Transport within Germany,3.55
+2024-06-01,International dispatch,3.507
+2024-06-01,International receipt,6.225
+2024-06-01,Transit transport,0.933
+2024-06-01,Transport within Germany,3.368
+2024-07-01,International dispatch,3.793
+2024-07-01,International receipt,6.61
+2024-07-01,Transit transport,0.994
+2024-07-01,Transport within Germany,3.977
+2024-08-01,International dispatch,3.48
+2024-08-01,International receipt,6.247
+2024-08-01,Transit transport,0.922
+2024-08-01,Transport within Germany,3.863
+2024-09-01,International dispatch,3.259
+2024-09-01,International receipt,6.314
+2024-09-01,Transit transport,0.846
+2024-09-01,Transport within Germany,3.481
+2024-10-01,International dispatch,3.659
+2024-10-01,International receipt,7.03
+2024-10-01,Transit transport,1.032
+2024-10-01,Transport within Germany,3.738
+2024-11-01,International dispatch,3.463
+2024-11-01,International receipt,6.167
+2024-11-01,Transit transport,0.891
+2024-11-01,Transport within Germany,3.624
+2024-12-01,International dispatch,3.234
+2024-12-01,International receipt,6.07
+2024-12-01,Transit transport,0.813
+2024-12-01,Transport within Germany,3.137
+2025-01-01,International dispatch,3.876
+2025-01-01,International receipt,6.398
+2025-01-01,Transit transport,0.683
+2025-01-01,Transport within Germany,3.485
+2025-02-01,International dispatch,3.499
+2025-02-01,International receipt,6.096
+2025-02-01,Transit transport,0.915
+2025-02-01,Transport within Germany,3.401
+2025-03-01,International dispatch,3.572
+2025-03-01,International receipt,6.787
+2025-03-01,Transit transport,0.784
+2025-03-01,Transport within Germany,3.62
+2025-04-01,International dispatch,3.152
+2025-04-01,International receipt,6.13
+2025-04-01,Transit transport,0.702
+2025-04-01,Transport within Germany,3.469
+2025-05-01,International dispatch,3.281
+2025-05-01,International receipt,6.502
+2025-05-01,Transit transport,0.91
+2025-05-01,Transport within Germany,3.799
+2025-06-01,International dispatch,3.35
+2025-06-01,International receipt,6.193
+2025-06-01,Transit transport,0.984
+2025-06-01,Transport within Germany,3.689
+2025-07-01,International dispatch,3.225
+2025-07-01,International receipt,6.027
+2025-07-01,Transit transport,0.868
+2025-07-01,Transport within Germany,3.785
+2025-08-01,International dispatch,3.421
+2025-08-01,International receipt,6.421
+2025-08-01,Transit transport,0.923
+2025-08-01,Transport within Germany,3.677
+2025-09-01,International dispatch,3.69
+2025-09-01,International receipt,6.615
+2025-09-01,Transit transport,0.966
+2025-09-01,Transport within Germany,3.657
+2025-10-01,International dispatch,3.413
+2025-10-01,International receipt,6.499
+2025-10-01,Transit transport,1.081
+2025-10-01,Transport within Germany,3.457
+2025-11-01,International dispatch,3.463
+2025-11-01,International receipt,6.965
+2025-11-01,Transit transport,1.047
+2025-11-01,Transport within Germany,3.531
+2025-12-01,International dispatch,3.151
+2025-12-01,International receipt,6.362
+2025-12-01,Transit transport,0.819
+2025-12-01,Transport within Germany,3.252
+2026-01-01,International dispatch,3.278
+2026-01-01,International receipt,6.727
+2026-01-01,Transit transport,0.782
+2026-01-01,Transport within Germany,2.742
+2026-02-01,International dispatch,3.547
+2026-02-01,International receipt,6.638
+2026-02-01,Transit transport,0.886
+2026-02-01,Transport within Germany,2.692
+2026-03-01,International dispatch,3.797
+2026-03-01,International receipt,7.226
+2026-03-01,Transit transport,0.995
+2026-03-01,Transport within Germany,3.92
+2026-04-01,International dispatch,3.669
+2026-04-01,International receipt,6.546
+2026-04-01,Transit transport,0.873
+2026-04-01,Transport within Germany,3.766
+2026-05-01,International dispatch,3.412
+2026-05-01,International receipt,6.084
+2026-05-01,Transit transport,0.841
+2026-05-01,Transport within Germany,3.582
+2026-06-01,International dispatch,3.295
+2026-06-01,International receipt,5.696
+2026-06-01,Transit transport,0.713
+2026-06-01,Transport within Germany,3.793
+2026-07-01,International dispatch,2.392
+2026-07-01,International receipt,5.054
+2026-07-01,Transit transport,0.399
+2026-07-01,Transport within Germany,3.426
+2026-08-01,International dispatch,1.576
+2026-08-01,International receipt,3.925
+2026-08-01,Transit transport,0.133
+2026-08-01,Transport within Germany,3.052
