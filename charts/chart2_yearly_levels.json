@@ -9,13 +9,36 @@
         "input": "select",
         "options": [
           "Maxau",
-          "Oestrich",
           "Kaub",
           "Köln",
           "Duisburg-Ruhrort",
           "Emmerich"
         ],
         "name": "Gauge: "
+      }
+    },
+    {
+      "name": "show2018",
+      "value": false,
+      "bind": {
+        "input": "checkbox",
+        "name": "2018"
+      }
+    },
+    {
+      "name": "show2022",
+      "value": false,
+      "bind": {
+        "input": "checkbox",
+        "name": "2022"
+      }
+    },
+    {
+      "name": "show2026",
+      "value": true,
+      "bind": {
+        "input": "checkbox",
+        "name": "2026"
       }
     }
   ],
@@ -24,13 +47,13 @@
       "expr": "'Water level at ' + gauge + ' through the year, 2000–2026'"
     },
     "subtitle": [
-      "Daily mean water level. Grey lines: all other years since 2000. Hover for the values in 2018, 2022 and 2026.",
+      "Daily mean water level. Tick 2018, 2022 or 2026 above the chart to colour them; grey lines are the other years since 2000. Hover for values.",
       "Levels are measured against each gauge's own zero point, so they cannot be compared between gauges."
     ],
     "anchor": "start",
     "fontSize": 14,
     "subtitleFontSize": 12,
-    "subtitleColor": "#555555"
+    "subtitleColor": "#6b6259"
   },
   "width": "container",
   "height": 380,
@@ -66,7 +89,7 @@
       },
       "axis": {
         "title": "Water level (cm)",
-        "gridColor": "#eeeeee"
+        "gridColor": "#ece5dc"
       }
     }
   },
@@ -88,19 +111,23 @@
         {
           "calculate": "indexof([2018, 2022, 2026], datum.year) >= 0 ? '' + datum.year : 'Other years'",
           "as": "year_label"
+        },
+        {
+          "calculate": "(datum.year === 2018 && show2018) || (datum.year === 2022 && show2022) || (datum.year === 2026 && show2026)",
+          "as": "coloured"
         }
       ],
       "layer": [
         {
           "transform": [
             {
-              "filter": "datum.year_label === 'Other years'"
+              "filter": "!datum.coloured"
             }
           ],
           "mark": {
             "type": "line",
             "strokeWidth": 1,
-            "color": "#cccccc",
+            "color": "#d8d1c8",
             "opacity": 0.7
           },
           "encoding": {
@@ -113,7 +140,7 @@
         {
           "transform": [
             {
-              "filter": "datum.year_label !== 'Other years'"
+              "filter": "datum.coloured"
             }
           ],
           "mark": {
@@ -133,24 +160,19 @@
                   "2026"
                 ],
                 "range": [
-                  "#257de0",
-                  "#f47230",
-                  "#00b894"
+                  "#ce8308",
+                  "#d2371a",
+                  "#0276cb"
                 ]
               },
-              "legend": {
-                "orient": "top",
-                "direction": "horizontal",
-                "symbolType": "stroke",
-                "symbolStrokeWidth": 2
-              }
+              "legend": null
             }
           }
         },
         {
           "transform": [
             {
-              "filter": "datum.year_label !== 'Other years'"
+              "filter": "datum.coloured"
             },
             {
               "joinaggregate": [
@@ -174,7 +196,7 @@
             "dx": 6,
             "fontSize": 11,
             "fontWeight": "bold",
-            "color": "#333333"
+            "color": "#2a2520"
           },
           "encoding": {
             "text": {
@@ -197,7 +219,7 @@
           ],
           "mark": {
             "type": "rule",
-            "color": "#888888",
+            "color": "#6b6259",
             "strokeWidth": 1
           },
           "encoding": {
@@ -253,7 +275,7 @@
         {
           "transform": [
             {
-              "filter": "datum.year_label !== 'Other years'"
+              "filter": "datum.coloured"
             },
             {
               "filter": {
@@ -266,7 +288,7 @@
             "type": "point",
             "filled": true,
             "size": 60,
-            "stroke": "#ffffff",
+            "stroke": "#fdf9f6",
             "strokeWidth": 2,
             "opacity": 1
           },
@@ -304,7 +326,7 @@
         {
           "mark": {
             "type": "rule",
-            "color": "#333333",
+            "color": "#2a2520",
             "strokeWidth": 1.5,
             "strokeDash": [
               6,
@@ -320,7 +342,7 @@
             "x": 4,
             "dy": -4,
             "fontSize": 11,
-            "color": "#333333"
+            "color": "#2a2520"
           },
           "encoding": {
             "text": {
@@ -336,10 +358,18 @@
       "stroke": null
     },
     "axis": {
-      "labelColor": "#555555",
-      "titleColor": "#555555",
-      "domainColor": "#999999",
-      "tickColor": "#999999"
+      "labelColor": "#6b6259",
+      "titleColor": "#6b6259",
+      "domainColor": "#b5ab9f",
+      "tickColor": "#b5ab9f"
+    },
+    "background": "#fdf9f6",
+    "title": {
+      "color": "#2a2520"
+    },
+    "legend": {
+      "labelColor": "#2a2520",
+      "titleColor": "#2a2520"
     }
   }
 }

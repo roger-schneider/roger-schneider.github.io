@@ -1,0 +1,320 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Chart 4: monthly freight carried on German inland waterways (Destatis table 46321-0002, top) and low-water days per month at the Rhine gauge Kaub (PEGELONLINE, bottom), January 2016 to the latest month. Drag across the bottom panel to zoom the top panel.",
+  "title": {
+    "text": "Freight on German waterways drops when the Rhine runs low",
+    "subtitle": [
+      "Top: goods carried per month, million tonnes. Shading: low-water months at Kaub (darker = more low-water days).",
+      "Bottom: days per month with the daily mean water level at Kaub below the low-water mark (77 cm). Drag across it to zoom."
+    ],
+    "anchor": "start",
+    "fontSize": 14,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#6b6259"
+  },
+  "data": {
+    "url": "project/project_data/clean/chart4_freight_lowwater.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "date": "date",
+        "freight_mt": "number",
+        "low_water_days": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "filter": "utcyear(datum.date) >= 2016"
+    },
+    {
+      "calculate": "utc(utcyear(datum.date), utcmonth(datum.date) + 1, 1)",
+      "as": "month_end"
+    }
+  ],
+  "spacing": 12,
+  "vconcat": [
+    {
+      "width": 690,
+      "height": 280,
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal",
+          "scale": {
+            "type": "utc",
+            "domain": {
+              "param": "brush"
+            }
+          },
+          "axis": {
+            "title": null,
+            "grid": false,
+            "format": "%Y",
+            "domainColor": "#b5ab9f",
+            "tickColor": "#b5ab9f",
+            "labelColor": "#6b6259"
+          }
+        }
+      },
+      "layer": [
+        {
+          "transform": [
+            {
+              "filter": "datum.low_water_days > 0"
+            }
+          ],
+          "mark": {
+            "type": "rect",
+            "color": "#d2371a",
+            "clip": true
+          },
+          "encoding": {
+            "x2": {
+              "field": "month_end"
+            },
+            "opacity": {
+              "field": "low_water_days",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  31
+                ],
+                "range": [
+                  0.05,
+                  0.45
+                ]
+              },
+              "legend": null
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "line",
+            "color": "#0276cb",
+            "strokeWidth": 1.5,
+            "clip": true
+          },
+          "encoding": {
+            "y": {
+              "field": "freight_mt",
+              "type": "quantitative",
+              "scale": {
+                "zero": false,
+                "domain": {
+                  "unionWith": [
+                    8,
+                    22
+                  ]
+                },
+                "nice": true
+              },
+              "axis": {
+                "title": "Goods carried (million tonnes)",
+                "gridColor": "#ece5dc",
+                "domain": false,
+                "ticks": false,
+                "labelColor": "#6b6259",
+                "titleColor": "#6b6259"
+              }
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.label !== ''"
+            }
+          ],
+          "layer": [
+            {
+              "mark": {
+                "type": "point",
+                "filled": true,
+                "size": 50,
+                "color": "#0276cb",
+                "stroke": "#fdf9f6",
+                "strokeWidth": 1.5,
+                "clip": true
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "align": "right",
+                "baseline": "middle",
+                "fontSize": 11,
+                "fontWeight": "bold",
+                "color": "#2a2520",
+                "clip": true,
+                "dx": -9
+              },
+              "encoding": {
+                "text": {
+                  "field": "label"
+                }
+              }
+            }
+          ],
+          "encoding": {
+            "y": {
+              "field": "freight_mt",
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "rule",
+            "color": "#6b6259",
+            "strokeWidth": 1
+          },
+          "encoding": {
+            "opacity": {
+              "condition": {
+                "param": "hover",
+                "empty": false,
+                "value": 1
+              },
+              "value": 0
+            },
+            "tooltip": [
+              {
+                "field": "date",
+                "type": "temporal",
+                "title": "Month",
+                "format": "%B %Y",
+                "formatType": "utc"
+              },
+              {
+                "field": "freight_mt",
+                "type": "quantitative",
+                "title": "Goods carried (million tonnes)",
+                "format": ".1f"
+              },
+              {
+                "field": "low_water_days",
+                "type": "quantitative",
+                "title": "Low-water days at Kaub"
+              }
+            ]
+          },
+          "params": [
+            {
+              "name": "hover",
+              "select": {
+                "type": "point",
+                "fields": [
+                  "date"
+                ],
+                "nearest": true,
+                "on": "pointerover",
+                "clear": "pointerout"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 690,
+      "height": 90,
+      "mark": {
+        "type": "rect",
+        "color": "#d2371a"
+      },
+      "params": [
+        {
+          "name": "brush",
+          "select": {
+            "type": "interval",
+            "encodings": [
+              "x"
+            ]
+          }
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal",
+          "scale": {
+            "type": "utc"
+          },
+          "axis": {
+            "title": null,
+            "grid": false,
+            "format": "%Y",
+            "domainColor": "#b5ab9f",
+            "tickColor": "#b5ab9f",
+            "labelColor": "#6b6259"
+          }
+        },
+        "x2": {
+          "field": "month_end"
+        },
+        "y": {
+          "field": "low_water_days",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              31
+            ]
+          },
+          "axis": {
+            "title": "Low-water days",
+            "values": [
+              0,
+              15,
+              30
+            ],
+            "gridColor": "#ece5dc",
+            "domain": false,
+            "ticks": false,
+            "labelColor": "#6b6259",
+            "titleColor": "#6b6259"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "date",
+            "type": "temporal",
+            "title": "Month",
+            "format": "%B %Y",
+            "formatType": "utc"
+          },
+          {
+            "field": "low_water_days",
+            "type": "quantitative",
+            "title": "Low-water days at Kaub"
+          },
+          {
+            "field": "freight_mt",
+            "type": "quantitative",
+            "title": "Goods carried (million tonnes)",
+            "format": ".1f"
+          }
+        ],
+        "y2": {
+          "datum": 0
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "background": "#fdf9f6",
+    "title": {
+      "color": "#2a2520"
+    },
+    "legend": {
+      "labelColor": "#2a2520",
+      "titleColor": "#2a2520"
+    }
+  }
+}

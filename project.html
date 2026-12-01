@@ -15,7 +15,7 @@
     <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
 </head>
 
-<body>
+<body class="heatwave">
     <nav class="site-nav">
         <div class="inner">
             <span class="name">Roger Schneider</span>
@@ -58,6 +58,19 @@
                 low-water marks (GlW) from the <a href="https://www.pegelonline.wsv.de/webservice/dokuRestapi">PEGELONLINE REST API</a>.
                 Cleaned in <a href="https://github.com/roger-schneider/roger-schneider.github.io/blob/main/project/rhine.ipynb">project/rhine.ipynb</a> (sections 1 and 3).
             </p>
+            <figure id="chart3"><div class="placeholder">Chart 3</div></figure>
+            <p class="chart-source">
+                Source: <a href="https://inland-navigation-market.org/statistischer-anhang/?lang=de">CCNR Market Observation, statistical annex</a>, Table 1
+                (CCNR analysis based on Destatis and Rijkswaterstaat); container volumes are the weight of the cargo inside the containers.
+                Scraped in <a href="https://github.com/roger-schneider/roger-schneider.github.io/blob/main/project/rhine.ipynb">project/rhine.ipynb</a> (section 4).
+            </p>
+            <figure id="chart4" class="scroll-x"><div class="placeholder">Chart 4</div></figure>
+            <p class="chart-source">
+                Sources: goods carried on all German inland waterways from Destatis, <a href="https://www-genesis.destatis.de/datenbank/online">GENESIS-Online</a> table 46321-0002
+                (Data licence Germany – attribution – 2.0), via the GENESIS API; low-water days from daily mean water levels at Kaub
+                (<a href="https://pegelonline.wsv.de/gast/pegeltabelle">PEGELONLINE</a>, WSV) below the current low-water mark (GlW, 77 cm).
+                Prepared in <a href="https://github.com/roger-schneider/roger-schneider.github.io/blob/main/project/rhine.ipynb">project/rhine.ipynb</a> (sections 5 and 6).
+            </p>
         </section>
 
         <footer>
@@ -72,6 +85,8 @@
         const charts = [
             { id: "#chart1", spec: "charts/chart1_gauge_map.json", refreshMinutes: 15 },  // live gauge map (PEGELONLINE API)
             { id: "#chart2", spec: "charts/chart2_yearly_levels.json", options: { bind: "#chart2_controls" } },  // dropdown goes above the chart
+            { id: "#chart3", spec: "charts/chart3_freight_by_goods.json" },  // freight by goods segment (CCNR, scraped)
+            { id: "#chart4", spec: "charts/chart4_freight_lowwater.json" },  // monthly freight vs low-water days (Destatis API + PEGELONLINE)
         ];
 
         for (const chart of charts) {

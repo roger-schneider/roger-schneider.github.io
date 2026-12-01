@@ -7,7 +7,24 @@
   --accent: #065f46;      /* dark green, used for links and buttons */
   --accent-hover: #04402f;
   --border: #e5e5e5;
+  --border-strong: #d0d0d0;               /* dropdown outline */
+  --accent-ring: rgba(6, 95, 70, 0.15);   /* focus ring around the dropdown */
+  --accent-tint: #f0f7f4;                 /* hover background of secondary buttons */
   --bg: #fff;
+}
+
+/* "Heatwave" palette (light): Rhine blue against drought tones. Used by the project page only:
+   <body class="heatwave"> replaces the colours above. Chart colours: #0276cb, #ce8308, #d2371a, #9d034d. */
+.heatwave {
+  --text: #2a2520;
+  --muted: #6b6259;
+  --accent: #0276cb;        /* Rhine blue: links and buttons */
+  --accent-hover: #015ea3;
+  --border: #e6ded4;
+  --border-strong: #cfc5b9;
+  --accent-ring: rgba(2, 118, 203, 0.18);
+  --accent-tint: #eaf3fb;
+  --bg: #fdf9f6;
 }
 
 body {
@@ -186,8 +203,29 @@ figure.frame .chart-wrapper svg {   /* only the chart, not the small "..." menu 
 }
 
 /* Hide the text label next to the dropdown, show only the menu itself */
-.chart-controls .vega-bind-name {
+.chart-controls .vega-bind:has(select) .vega-bind-name {
   display: none;
+}
+
+/* Several controls (e.g. Chart 2's dropdown and year checkboxes) sit in one row */
+.chart-controls .vega-bindings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+/* Checkboxes: box first, then its name (e.g. "2018") */
+.chart-controls .vega-bind:has(input[type="checkbox"]) label {
+  flex-direction: row-reverse;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.chart-controls input[type="checkbox"] {
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
 }
 
 .chart-controls select {
@@ -203,7 +241,7 @@ figure.frame .chart-wrapper svg {   /* only the chart, not the small "..." menu 
   background-position: calc(100% - 16px) 52%, calc(100% - 11px) 52%;
   background-size: 5px 5px, 5px 5px;
   background-repeat: no-repeat;
-  border: 1px solid #d0d0d0;
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
   padding: 7px 34px 7px 12px;
   cursor: pointer;
@@ -216,7 +254,7 @@ figure.frame .chart-wrapper svg {   /* only the chart, not the small "..." menu 
 .chart-controls select:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(6, 95, 70, 0.15);
+  box-shadow: 0 0 0 3px var(--accent-ring);
 }
 
 /* Placeholder box shown where a chart will go */
@@ -250,7 +288,7 @@ figure.frame .chart-wrapper svg {   /* only the chart, not the small "..." menu 
 }
 
 .button.secondary:hover {
-  background: #f0f7f4;
+  background: var(--accent-tint);
 }
 
 .cta {
@@ -299,3 +337,6 @@ main.wide { max-width: 1200px; }
   color: var(--muted);
   margin-top: -0.5em;
 }
+
+/* Wide charts with a fixed width (e.g. two stacked panels): scroll sideways on narrow screens instead of overflowing */
+figure.scroll-x { overflow-x: auto; }

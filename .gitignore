@@ -3,3 +3,6 @@
 .venv
 *.ipynb_checkpoints/
 __pycache__/
+
+# Personal Destatis GENESIS API token: never commit it (see project/rhine.ipynb, section 5)
+project/destatis_token.txt

@@ -1,0 +1,202 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Chart 3: yearly freight volume on the Rhine by main goods segment (million tonnes), stacked, 2016 to latest year. Data: CCNR statistical annex, Table 1 (scraped in project/rhine.ipynb, section 4).",
+  "title": {
+    "text": "Freight on the Rhine by goods segment since 2016",
+    "subtitle": [
+      "Freight transported on the Rhine by main goods segment, million tonnes per year. Hover over a segment for details."
+    ],
+    "anchor": "start",
+    "fontSize": 14,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#6b6259"
+  },
+  "width": "container",
+  "height": 400,
+  "data": {
+    "url": "project/project_data/clean/ccnr_rhine_goods.csv"
+  },
+  "transform": [
+    {
+      "calculate": "toNumber(datum.year)",
+      "as": "year"
+    },
+    {
+      "calculate": "toNumber(datum.million_tonnes)",
+      "as": "million_tonnes"
+    },
+    {
+      "filter": "datum.year >= 2016"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "sum",
+          "field": "million_tonnes",
+          "as": "total"
+        }
+      ],
+      "groupby": [
+        "year"
+      ]
+    },
+    {
+      "calculate": "indexof(['Mineral oil products', 'Sands, stones, gravel', 'Chemicals', 'Container', 'Agricultural and food products', 'Iron ore', 'Coal', 'Metals'], datum.segment)",
+      "as": "stack_order"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "ordinal",
+      "axis": {
+        "title": null,
+        "labelAngle": 0,
+        "domainColor": "#b5ab9f",
+        "tickColor": "#b5ab9f",
+        "labelColor": "#6b6259"
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "stroke": "#fdf9f6",
+        "strokeWidth": 1,
+        "width": {
+          "band": 0.7
+        }
+      },
+      "encoding": {
+        "y": {
+          "field": "million_tonnes",
+          "type": "quantitative",
+          "aggregate": "sum",
+          "stack": "zero",
+          "axis": {
+            "title": "Freight volume (million tonnes)",
+            "gridColor": "#ece5dc",
+            "domain": false,
+            "ticks": false,
+            "labelColor": "#6b6259",
+            "titleColor": "#6b6259"
+          }
+        },
+        "color": {
+          "field": "segment",
+          "type": "nominal",
+          "title": null,
+          "sort": [
+            "Mineral oil products",
+            "Sands, stones, gravel",
+            "Chemicals",
+            "Container",
+            "Agricultural and food products",
+            "Iron ore",
+            "Coal",
+            "Metals"
+          ],
+          "scale": {
+            "range": [
+              "#0276cb",
+              "#dba3bb",
+              "#ce8308",
+              "#a5cbe7",
+              "#d2371a",
+              "#edd0a3",
+              "#9d034d",
+              "#eeb5a9"
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "columns": 4,
+            "symbolType": "square",
+            "labelLimit": 0,
+            "columnPadding": 24,
+            "labelColor": "#2a2520"
+          }
+        },
+        "order": {
+          "field": "stack_order",
+          "type": "quantitative",
+          "sort": "ascending"
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Year"
+          },
+          {
+            "field": "segment",
+            "type": "nominal",
+            "title": "Goods segment"
+          },
+          {
+            "field": "million_tonnes",
+            "type": "quantitative",
+            "aggregate": "sum",
+            "title": "Volume (million tonnes)",
+            "format": ".1f"
+          },
+          {
+            "field": "total",
+            "type": "quantitative",
+            "aggregate": "max",
+            "title": "All segments (million tonnes)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "max",
+              "field": "total",
+              "as": "total"
+            }
+          ],
+          "groupby": [
+            "year"
+          ]
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "baseline": "bottom",
+        "dy": -4,
+        "fontSize": 10,
+        "color": "#6b6259"
+      },
+      "encoding": {
+        "y": {
+          "field": "total",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "total",
+          "type": "quantitative",
+          "format": ".0f"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "background": "#fdf9f6",
+    "title": {
+      "color": "#2a2520"
+    },
+    "legend": {
+      "labelColor": "#2a2520",
+      "titleColor": "#2a2520"
+    }
+  }
+}
