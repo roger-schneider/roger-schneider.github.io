@@ -18,11 +18,11 @@
       }
     },
     {
-      "name": "show2018",
-      "value": false,
+      "name": "show2026",
+      "value": true,
       "bind": {
         "input": "checkbox",
-        "name": "2018"
+        "name": "2026"
       }
     },
     {
@@ -34,11 +34,11 @@
       }
     },
     {
-      "name": "show2026",
-      "value": true,
+      "name": "show2018",
+      "value": false,
       "bind": {
         "input": "checkbox",
-        "name": "2026"
+        "name": "2018"
       }
     }
   ],
@@ -332,11 +332,9 @@
         {
           "mark": {
             "type": "text",
-            "align": "right",
+            "align": "left",
             "baseline": "top",
-            "x": {
-              "expr": "width - 4"
-            },
+            "x": 4,
             "dy": 5,
             "fontSize": 11,
             "color": "#2a2520"

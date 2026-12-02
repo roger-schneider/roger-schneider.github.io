@@ -256,10 +256,10 @@ figure.frame .chart-wrapper svg {   /* only the chart, not the small "..." menu 
 
 .chart-controls input[type="checkbox"]:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-ring); }
 
-/* Chart 2: each year's pill uses its line colour (order: dropdown, 2018, 2022, 2026) */
-#chart2_controls .vega-bind:nth-child(2) { --on: #ce8308; }
+/* Water-level chart: each year's pill uses its line colour (order: dropdown, 2026, 2022, 2018) */
+#chart2_controls .vega-bind:nth-child(2) { --on: #0276cb; }
 #chart2_controls .vega-bind:nth-child(3) { --on: #d2371a; }
-#chart2_controls .vega-bind:nth-child(4) { --on: #0276cb; }
+#chart2_controls .vega-bind:nth-child(4) { --on: #ce8308; }
 
 .chart-controls select {
   appearance: none;

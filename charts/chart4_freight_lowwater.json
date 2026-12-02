@@ -280,24 +280,6 @@
             "titleColor": "#6b6259"
           }
         },
-        "tooltip": [
-          {
-            "field": "month_label",
-            "type": "nominal",
-            "title": "Month"
-          },
-          {
-            "field": "low_water_days",
-            "type": "quantitative",
-            "title": "Low-water days at Kaub"
-          },
-          {
-            "field": "freight_mt",
-            "type": "quantitative",
-            "title": "Goods carried (million tonnes)",
-            "format": ".1f"
-          }
-        ],
         "y2": {
           "datum": 0
         }
