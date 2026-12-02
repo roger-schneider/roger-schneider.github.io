@@ -373,3 +373,162 @@ main.wide { max-width: 1200px; }
 
 /* Wide charts with a fixed width (e.g. two stacked panels): scroll sideways on narrow screens instead of overflowing */
 figure.scroll-x { overflow-x: auto; }
+
+/* ---------- Project page hero: before/after satellite slider ---------- */
+.hero {
+  position: relative;
+  background: #1d1a17;
+}
+
+/* Comparison box: full page width, 3:1 like the images, never taller than most of the screen */
+.compare {
+  --pos: 50%;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  max-height: 78vh;
+  overflow: hidden;
+  cursor: ew-resize;
+  touch-action: pan-y;        /* phones: horizontal drags move the slider, vertical swipes still scroll */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.compare-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.compare-layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;          /* both images are cropped identically, so they stay aligned */
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* The 2025 image on top, visible only left of the slider */
+.compare-layer.top { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+
+/* Date labels in the top corners; each is clipped together with its own image */
+.compare-label {
+  position: absolute;
+  top: 16px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(20, 18, 16, 0.62);
+  color: #fff;
+  font-size: 0.8em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.compare-label.left { left: 16px; }
+.compare-label.right { right: 16px; }
+
+/* Thin vertical line with a round button in the middle */
+.compare-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.45);
+  z-index: 3;
+  outline: none;
+}
+
+.compare-handle .knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--accent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 2px;
+  transition: transform 0.15s;
+}
+
+.compare.dragging .knob,
+.compare-handle:hover .knob { transform: translate(-50%, -50%) scale(1.1); }
+.compare-handle:focus-visible .knob { box-shadow: 0 0 0 4px var(--accent-ring), 0 2px 8px rgba(0, 0, 0, 0.35); }
+
+/* Title block: over the lower part of the images on wide screens */
+.hero-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  padding: 120px max(24px, calc((100% - 800px) / 2)) 28px;   /* text lines up with the content column */
+  background: linear-gradient(to top, rgba(15, 13, 11, 0.78), rgba(15, 13, 11, 0.45) 55%, transparent);
+  color: #fff;
+  pointer-events: none;     /* drags pass through to the slider ... */
+}
+
+.hero-text a { pointer-events: auto; }   /* ... but the links stay clickable */
+
+.hero-text h1 {
+  color: #fff;
+  margin: 0;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
+}
+
+.hero-text h3 {
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 400;
+  margin: 6px 0 8px;
+}
+
+.hero-text .byline {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.9em;
+  margin: 0;
+}
+
+.hero-text .byline a {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.45);
+  text-underline-offset: 2px;
+}
+
+/* Legend / credit line under the images */
+.hero-caption {
+  font-size: 0.85em;
+  color: var(--muted);
+  margin: -16px 0 24px;
+}
+
+/* Narrow screens: taller crop so the river stays visible, title below the images */
+@media (max-width: 760px) {
+  .compare { aspect-ratio: 4 / 3; }
+  .compare-label { top: 10px; font-size: 0.72em; }
+  .compare-label.left { left: 10px; }
+  .compare-label.right { right: 10px; }
+  .hero-text {
+    position: static;
+    padding: 24px 16px 8px;
+    background: var(--bg);
+    color: var(--text);
+    pointer-events: auto;
+  }
+  .hero-text h1 { color: var(--text); text-shadow: none; font-size: 2em; }
+  .hero-text h3 { color: var(--text); }
+  .hero-text .byline { color: var(--muted); }
+  .hero-text .byline a { color: var(--accent); text-decoration: none; }
+}

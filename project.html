@@ -26,20 +26,46 @@
         </div>
     </nav>
 
-    <main>
-        <h1>When the economy runs dry</h1>
-        <h3>The economic implications of low water levels on the Rhine river.</h3>
-        <p class="byline">
-            Roger Schneider | PP434 Automated Data Visualisation for Policymaking |
-            <a href="https://www.linkedin.com/in/roger-s-7a3066221/">LinkedIn</a> |
-            <a href="https://github.com/roger-schneider">GitHub</a> |
-            <a href="https://github.com/roger-schneider/roger-schneider.github.io">Repository</a>
-        </p>
-
-        <!-- Button to the coding challenges page -->
-        <div class="cta">
-            <a class="button" href="portfolio/">View my coding challenges &rarr;</a>
+    <!-- Hero: full-width before/after satellite comparison with the title over it.
+         Images from project/satellite.ipynb (both 2400 x 800 px, same area, so they line up exactly).
+         The 2025 layer sits on top and is clipped at the slider position (--pos). -->
+    <header class="hero">
+        <div class="compare" id="compare" style="--pos: 50%">
+            <div class="compare-layer">
+                <img src="project/project_data/clean/satellite/kaub_2026-10-05.png"
+                     alt="Satellite image of the Rhine at Kaub on 5 October 2026: wide pale gravel banks along a narrow river channel">
+                <span class="compare-label right">5 Oct 2026 &middot; Kaub gauge 6&nbsp;cm</span>
+            </div>
+            <div class="compare-layer top">
+                <img src="project/project_data/clean/satellite/kaub_2025-09-20.png"
+                     alt="Satellite image of the Rhine at Kaub on 20 September 2025: the river fills its bed">
+                <span class="compare-label left">20 Sep 2025 &middot; Kaub gauge 145&nbsp;cm</span>
+            </div>
+            <div class="compare-handle" role="slider" tabindex="0" aria-label="Compare 2025 and 2026"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+                <span class="knob" aria-hidden="true">&lsaquo;&rsaquo;</span>
+            </div>
         </div>
+
+        <div class="hero-text">
+            <h1>When the economy runs dry</h1>
+            <h3>The economic implications of low water levels on the Rhine river.</h3>
+            <p class="byline">
+                Roger Schneider | PP434 Automated Data Visualisation for Policymaking |
+                <a href="https://www.linkedin.com/in/roger-s-7a3066221/">LinkedIn</a> |
+                <a href="https://github.com/roger-schneider">GitHub</a> |
+                <a href="https://github.com/roger-schneider/roger-schneider.github.io">Repository</a>
+            </p>
+        </div>
+    </header>
+
+    <main>
+        <p class="hero-caption">
+            The Rhine valley at Kaub from space (about 12 &times; 4&nbsp;km, north up). Drag the slider: left of it 20 September 2025,
+            right of it 5 October 2026, when the record low water left gravel banks exposed.
+            Contains modified Copernicus Sentinel data 2025, 2026 (Sentinel-2 L2A via <a href="https://earth-search.aws.element84.com/v1">Earth Search</a>);
+            prepared in <a href="https://github.com/roger-schneider/roger-schneider.github.io/blob/main/project/satellite.ipynb">project/satellite.ipynb</a>.
+        </p>
 
         <!-- Charts: add one <figure> per chart (5-8 in total), placed wherever they fit the text. -->
         <!-- The id must match an entry in the "charts" list in the script at the bottom. -->
@@ -74,12 +100,48 @@
             </p>
         </section>
 
+        <!-- Button to the coding challenges page -->
+        <div class="cta">
+            <a class="button" href="portfolio/">View my coding challenges &rarr;</a>
+        </div>
+
         <footer>
             Data and code: <a href="https://github.com/roger-schneider/roger-schneider.github.io">github.com/roger-schneider/roger-schneider.github.io</a>
         </footer>
     </main>
 
     <script>
+        // Before/after slider: drag anywhere on the images (mouse or touch), or focus the handle and use the arrow keys.
+        (() => {
+            const compare = document.getElementById("compare");
+            const handle = compare.querySelector(".compare-handle");
+            const setPos = (pct) => {
+                pct = Math.min(100, Math.max(0, pct));
+                compare.style.setProperty("--pos", pct + "%");
+                handle.setAttribute("aria-valuenow", Math.round(pct));
+            };
+            const fromPointer = (e) => {
+                const r = compare.getBoundingClientRect();
+                setPos((e.clientX - r.left) / r.width * 100);
+            };
+            compare.addEventListener("pointerdown", (e) => {
+                compare.setPointerCapture(e.pointerId);
+                compare.classList.add("dragging");
+                fromPointer(e);
+            });
+            compare.addEventListener("pointermove", (e) => {
+                if (compare.hasPointerCapture(e.pointerId)) fromPointer(e);
+            });
+            const stop = () => compare.classList.remove("dragging");
+            compare.addEventListener("pointerup", stop);
+            compare.addEventListener("pointercancel", stop);
+            handle.addEventListener("keydown", (e) => {
+                const now = Number(handle.getAttribute("aria-valuenow"));
+                const step = { ArrowLeft: -5, ArrowRight: 5, Home: -100, End: 100 }[e.key];
+                if (step !== undefined) { e.preventDefault(); setPos(now + step); }
+            });
+        })();
+
         // List of charts: each entry pairs a <figure> id with a Vega-Lite spec (a .json file in the repo or a URL).
         // Fill in "spec" when a chart is ready; entries with spec: null keep their placeholder.
         // refreshMinutes (optional): redraw the chart on a timer, so charts with live API data reload their data.
