@@ -47,8 +47,7 @@
       "expr": "'Water level at ' + gauge + ' through the year, 2000–2026'"
     },
     "subtitle": [
-      "Daily mean water level. Grey: all other years since 2000. Choose years above the chart to colour them.",
-      "Levels are measured against each gauge's own zero point, so they cannot be compared between gauges."
+      "Daily mean water level. Grey: all other years since 2000."
     ],
     "anchor": "start",
     "fontSize": 14,
