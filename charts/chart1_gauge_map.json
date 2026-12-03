@@ -4,7 +4,7 @@
   "title": {
     "text": "Rhine water levels right now",
     "subtitle": [
-      "Latest reading at each gauge compared with its low-water mark (GlW). Hover over a gauge for details.",
+      "Latest reading at each gauge compared with its low-water mark (GlW).",
       "Live data: PEGELONLINE (WSV), updated every 15 minutes"
     ],
     "anchor": "start",
