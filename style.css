@@ -374,48 +374,63 @@ main.wide { max-width: 1200px; }
 /* Wide charts with a fixed width (e.g. two stacked panels): scroll sideways on narrow screens instead of overflowing */
 figure.scroll-x { overflow-x: auto; }
 
-/* ---------- Project page hero: before/after satellite slider ---------- */
-.hero {
+/* ---------- Project page hero: scroll-driven satellite sequence ---------- */
+/* #scrolly is 4 screens tall; .scrolly-stage stays pinned below the nav while the page scrolls
+   through it. The script in project.html sets --fade and --title (0 to 1) from the scroll position.
+   Make the section taller to slow the whole sequence down, shorter to speed it up. */
+.scrolly {
+  --fade: 0;
+  --title: 0;
+  --hint: 1;
   position: relative;
+  height: 210vh;
   background: #1d1a17;
 }
 
-/* Comparison box: full page width, 3:1 like the images, never taller than most of the screen */
-.compare {
-  --pos: 50%;
-  position: relative;
-  width: 100%;
-  aspect-ratio: 3 / 1;
-  max-height: 78vh;
+.scrolly-stage {
+  position: sticky;
+  top: var(--nav-h, 49px);
+  height: calc(100vh - var(--nav-h, 49px));
+  height: calc(100svh - var(--nav-h, 49px));   /* phones: ignore the collapsing address bar */
   overflow: hidden;
-  cursor: ew-resize;
-  touch-action: pan-y;        /* phones: horizontal drags move the slider, vertical swipes still scroll */
-  user-select: none;
-  -webkit-user-select: none;
 }
 
-.compare-layer {
+/* Both images fill the screen and are cropped identically, so they stay aligned.
+   The river runs at about 45 % of the image width: keep it in view on tall (phone) screens. */
+.scrolly-img {
   position: absolute;
   inset: 0;
-}
-
-.compare-layer img {
   display: block;
   width: 100%;
   height: 100%;
   max-width: none;
-  object-fit: cover;          /* both images are cropped identically, so they stay aligned */
-  pointer-events: none;
-  -webkit-user-drag: none;
+  object-fit: cover;
+  object-position: 45% 50%;
 }
 
-/* The 2025 image on top, visible only left of the slider */
-.compare-layer.top { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+/* The 2025 image sits on top and fades out, revealing 2026 underneath */
+.scrolly-img.y2025 { opacity: calc(1 - var(--fade)); }
 
-/* Date labels in the top corners; each is clipped together with its own image */
-.compare-label {
+/* Darkens the picture behind the title so the text stays readable */
+.scrolly-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(15, 13, 11, 0.75), rgba(15, 13, 11, 0.35) 45%, rgba(15, 13, 11, 0.1) 75%);
+  opacity: var(--title);
+}
+
+/* Date label in the top-left corner: the 2025 one fades into the 2026 one together with the images */
+.scrolly-labels {
   position: absolute;
   top: 16px;
+  left: 16px;
+  display: grid;            /* both labels in the same grid cell, on top of each other */
+}
+
+.scrolly-label {
+  grid-area: 1 / 1;
+  justify-self: start;
   padding: 4px 10px;
   border-radius: 999px;
   background: rgba(20, 18, 16, 0.62);
@@ -425,73 +440,63 @@ figure.scroll-x { overflow-x: auto; }
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
-.compare-label.left { left: 16px; }
-.compare-label.right { right: 16px; }
+/* Swap rather than overlap: the 2025 label is gone by mid-fade, then the 2026 one appears */
+.scrolly-label.y2025 { opacity: clamp(0, 1 - 2 * var(--fade), 1); }
+.scrolly-label.y2026 { opacity: clamp(0, 2 * var(--fade) - 1, 1); }
 
-/* Thin vertical line with a round button in the middle */
-.compare-handle {
+/* "Scroll" hint at the bottom of the first screen; disappears as soon as scrolling starts */
+.scrolly-hint {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: var(--pos);
-  width: 2px;
-  margin-left: -1px;
-  background: #fff;
-  box-shadow: 0 0 6px rgba(0, 0, 0, 0.45);
-  z-index: 3;
-  outline: none;
-}
-
-.compare-handle .knob {
-  position: absolute;
-  top: 50%;
   left: 50%;
-  width: 40px;
-  height: 40px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: #fff;
-  color: var(--accent);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  bottom: 24px;
+  transform: translateX(-50%);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 2px;
-  transition: transform 0.15s;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(20, 18, 16, 0.5);
+  color: #fff;
+  font-size: 0.8em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: var(--hint);
+}
+.scrolly-hint span { animation: hint-bob 1.6s ease-in-out infinite; }
+
+@keyframes hint-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
 }
 
-.compare.dragging .knob,
-.compare-handle:hover .knob { transform: translate(-50%, -50%) scale(1.1); }
-.compare-handle:focus-visible .knob { box-shadow: 0 0 0 4px var(--accent-ring), 0 2px 8px rgba(0, 0, 0, 0.35); }
-
-/* Title block: over the lower part of the images on wide screens */
+/* Title block: fades and rises in over the 2026 image, lined up with the content column */
 .hero-text {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
-  z-index: 4;
-  padding: 120px max(24px, calc((100% - 800px) / 2)) 28px;   /* text lines up with the content column */
-  background: linear-gradient(to top, rgba(15, 13, 11, 0.78), rgba(15, 13, 11, 0.45) 55%, transparent);
+  bottom: 12vh;
+  padding: 0 max(24px, calc((100% - 800px) / 2));
   color: #fff;
-  pointer-events: none;     /* drags pass through to the slider ... */
+  opacity: var(--title);
+  transform: translateY(calc((1 - var(--title)) * 32px));
+  pointer-events: none;                 /* not clickable while invisible ... */
 }
-
-.hero-text a { pointer-events: auto; }   /* ... but the links stay clickable */
+.scrolly.titled .hero-text a { pointer-events: auto; }   /* ... links work once it has appeared */
 
 .hero-text h1 {
   color: #fff;
   margin: 0;
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
+  font-size: clamp(2em, 5vw, 3.5em);
+  line-height: 1.15;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
 }
 
 .hero-text h3 {
   color: rgba(255, 255, 255, 0.92);
   font-weight: 400;
-  margin: 6px 0 8px;
+  margin: 10px 0 14px;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
 }
 
 .hero-text .byline {
@@ -507,28 +512,23 @@ figure.scroll-x { overflow-x: auto; }
   text-underline-offset: 2px;
 }
 
-/* Legend / credit line under the images */
+/* Legend / credit line under the hero */
 .hero-caption {
   font-size: 0.85em;
   color: var(--muted);
-  margin: -16px 0 24px;
+  margin: 0 0 24px;
 }
 
-/* Narrow screens: taller crop so the river stays visible, title below the images */
+/* Narrow screens: smaller labels and title */
 @media (max-width: 760px) {
-  .compare { aspect-ratio: 4 / 3; }
-  .compare-label { top: 10px; font-size: 0.72em; }
-  .compare-label.left { left: 10px; }
-  .compare-label.right { right: 10px; }
-  .hero-text {
-    position: static;
-    padding: 24px 16px 8px;
-    background: var(--bg);
-    color: var(--text);
-    pointer-events: auto;
-  }
-  .hero-text h1 { color: var(--text); text-shadow: none; font-size: 2em; }
-  .hero-text h3 { color: var(--text); }
-  .hero-text .byline { color: var(--muted); }
-  .hero-text .byline a { color: var(--accent); text-decoration: none; }
+  .scrolly-labels { top: 10px; left: 10px; }
+  .scrolly-label { font-size: 0.72em; }
+  .hero-text { bottom: 8vh; }
+  .hero-text h3 { font-size: 1.1em; }
+}
+
+/* Visitors who ask for less motion: no bobbing arrow (the fade only moves when they scroll) */
+@media (prefers-reduced-motion: reduce) {
+  .scrolly-hint span { animation: none; }
+  .hero-text { transform: none; }
 }
