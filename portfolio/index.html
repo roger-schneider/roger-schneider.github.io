@@ -45,6 +45,7 @@
                 <li><a href="#cc5">CC5. Accessing data: API and scraper</a></li>
                 <li><a href="#cc6">CC6. Loops: UK devolution dashboard</a></li>
                 <li><a href="#cc7">CC7. Maps</a></li>
+                <li><a href="#cc8">CC8. Big data: the price of a pint</a></li>
             </ol>
         </nav>
 
@@ -52,6 +53,7 @@
         <section id="cc1">
             <h2>CC1. Hosting: display charts in my own site</h2>
             <figure id="cc1_chart1"><div class="placeholder">CC1 chart 1</div></figure>
+            <p>Chart: <a href="https://github.com/RDeconomist/RDeconomist.github.io/blob/main/charts/library/chartLine3.json">chartLine3.json</a> from Richard Davies' <a href="https://www.richarddavies.io/library">chart library</a>, embedded with vegaEmbed. Data: UN population estimates.</p>
             <figure id="cc1_chart2"><div class="placeholder">CC1 chart 2</div></figure>
         </section>
 
@@ -139,6 +141,16 @@
             </p>
         </section>
 
+        <!-- CC8: two charts from the AutoCPI prices + explanation (max 50 words). Data prepared in portfolio.ipynb (CC8). -->
+        <section id="cc8">
+            <h2>CC8. Big data: the price of a pint</h2>
+            <figure id="cc8_chart1"><div class="placeholder">CC8 chart 1</div></figure>
+            <p>For Chart 1, pubs were mapped to London boroughs using their coordinates. Median pint prices were calculated for 2016 and 2026, and pubs with n < 30 were dropped.
+            Chart 2 summarises pint prices by year and pub type, based on the data obtained from this <a href="https://colab.research.google.com/github/jhellingsdata/LSE-PP434/blob/main/weeks/week08/notebooks/DS8_2_Price_of_a_Pint.ipynb#scrollTo=57158e0a">Google Colab notebook</a>.</p>
+            <figure id="cc8_chart2"><div class="placeholder">CC8 chart 2</div></figure>
+            <!-- TODO: explain what you did, max 50 words -->
+        </section>
+
         <footer>
             <a href="../project.html">&larr; Back to my project</a>
         </footer>
@@ -149,8 +161,8 @@
         // A spec can be a URL or a path to a .json file in the repo (relative to this page, e.g. "charts/cc1_bunds.json").
         // Entries with spec: null keep their dashed placeholder until you fill them in.
         const charts = [
-            { id: "#cc1_chart1",  spec: null },
-            { id: "#cc1_chart2",  spec: null },
+            { id: "#cc1_chart1",  spec: "https://raw.githubusercontent.com/RDeconomist/RDeconomist.github.io/main/charts/library/chartLine3.json" },   // Richard Davies' chart library: declining populations
+            { id: "#cc1_chart2",  spec:  "https://raw.githubusercontent.com/RDeconomist/RDeconomist.github.io/refs/heads/main/charts/library/chartLine4.json"},
             { id: "#cc2_chart1",  spec: "charts/cc2_chart1.json" },
             { id: "#cc2_chart2",  spec: "charts/cc2_chart2.json" },
             { id: "#cc3_chart1",  spec: "charts/cc3_chart1.json" },
@@ -161,6 +173,8 @@
             { id: "#cc5_scraper", spec: "charts/cc5_scraping.json" },
             { id: "#cc7_map1",    spec: "charts/cc7_map1.json" },
             { id: "#cc7_map2",    spec: "charts/cc7_map2.json" },
+            { id: "#cc8_chart1",  spec: "charts/cc8_chart1.json" },   // dumbbell: pint prices by London borough
+            { id: "#cc8_chart2",  spec: "charts/cc8_chart2.json" },   // line chart: London pint by pub type
         ];
 
         for (const chart of charts) {

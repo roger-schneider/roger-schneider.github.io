@@ -1,0 +1,67 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "CC8 chart 1: dumbbell plot of the median price of a pint in each London borough, 2017 (grey) against 2026 to July (red). AutoCPI menu prices, placed in boroughs by each pub's coordinates (portfolio.ipynb, CC8).",
+  "title": {
+    "text": "Pint price increases vary substantially across London",
+    "subtitle": "Median price of a pint in pubs across selected London boroughs, £, not adjusted for inflation",
+    "anchor": "start",
+    "fontSize": 14,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#555555"
+  },
+  "width": "container",
+  "height": {"step": 18},
+  "data": {"url": "data/clean/cc8_borough_pints.csv"},
+  "encoding": {
+    "y": {
+      "field": "borough",
+      "type": "nominal",
+      "sort": {"field": "now", "op": "max", "order": "descending"},
+      "title": null,
+      "axis": {"domain": false, "ticks": false, "labelPadding": 6, "labelLimit": 0}
+    }
+  },
+  "layer": [
+    {
+      "description": "The bar between the two prices: its length is the change",
+      "mark": {"type": "rule", "color": "#d6d6d6", "strokeWidth": 2.5},
+      "encoding": {
+        "x": {"field": "before", "type": "quantitative", "scale": {"domain": [2, 8], "nice": false, "zero": false}},
+        "x2": {"field": "now"}
+      }
+    },
+    {
+      "description": "One dot per window: the two columns 'before' and 'now' are folded into rows",
+      "transform": [
+        {"fold": ["before", "now"], "as": ["window", "price"]},
+        {"calculate": "datum.window === 'before' ? '2017' : '2026'", "as": "period"},
+        {"calculate": "datum.window === 'before' ? datum.n_before : datum.n_now", "as": "prices"}
+      ],
+      "mark": {"type": "circle", "size": 90, "opacity": 1},
+      "encoding": {
+        "x": {
+          "field": "price",
+          "type": "quantitative",
+          "title": "Median price of a pint (£)",
+          "scale": {"domain": [2, 8], "nice": false, "zero": false},
+          "axis": {"format": ".2f", "tickCount": 6, "grid": true, "gridColor": "#eeeeee"}
+        },
+        "color": {
+          "field": "period",
+          "type": "nominal",
+          "title": null,
+          "scale": {"domain": ["2017", "2026"], "range": ["#9e9e9e", "#c8102e"]},
+          "legend": {"orient": "top", "direction": "horizontal", "offset": 4}
+        },
+        "tooltip": [
+          {"field": "borough", "type": "nominal", "title": "Borough"},
+          {"field": "period", "type": "nominal", "title": "Year"},
+          {"field": "price", "type": "quantitative", "title": "Median (£)", "format": ".2f"},
+          {"field": "change", "type": "quantitative", "title": "Change since 2017 (£)", "format": "+.2f"},
+          {"field": "prices", "type": "quantitative", "title": "Prices", "format": ","}
+        ]
+      }
+    }
+  ],
+  "config": {"view": {"stroke": null}}
+}

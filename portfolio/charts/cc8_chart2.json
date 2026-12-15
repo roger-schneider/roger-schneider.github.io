@@ -1,0 +1,56 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "CC8 chart 2: median price of a pint in London pubs per year, 2017-2026, by type of pub (independent, managed estate, branded chain). AutoCPI menu prices, summarised in portfolio.ipynb (CC8).",
+  "title": {
+    "text": "Branded chain pubs have raised prices the most since 2016",
+    "subtitle": "Median price of a pint in Greater London pubs, £, not adjusted for inflation.",
+    "anchor": "start",
+    "fontSize": 14,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#555555"
+  },
+  "width": "container",
+  "height": 320,
+  "data": {"url": "data/clean/cc8_pub_types.csv"},
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "quantitative",
+      "title": null,
+      "scale": {"domain": [2017, 2026], "nice": false, "zero": false},
+      "axis": {"format": "d", "tickMinStep": 1, "tickCount": 10, "grid": false}
+    },
+    "y": {
+      "field": "median",
+      "type": "quantitative",
+      "title": "Median price of a pint (£)",
+      "scale": {"domain": [3, 8], "nice": false, "zero": false},
+      "axis": {"format": ".2f", "tickCount": 6, "gridColor": "#eeeeee"}
+    },
+    "color": {
+      "field": "pub_type",
+      "type": "nominal",
+      "title": null,
+      "scale": {
+        "domain": ["Branded chains", "Independent pubs", "Managed estates (e.g. Wetherspoon)"],
+        "range": ["#e08a00", "#c8102e", "#3b6ea8"]
+      },
+      "legend": {"orient": "top", "direction": "horizontal", "offset": 4, "labelLimit": 0}
+    }
+  },
+  "layer": [
+    {"mark": {"type": "line", "strokeWidth": 2.5}},
+    {
+      "mark": {"type": "circle", "size": 50, "opacity": 1},
+      "encoding": {
+        "tooltip": [
+          {"field": "pub_type", "type": "nominal", "title": "Pub type"},
+          {"field": "year", "type": "quantitative", "title": "Year", "format": "d"},
+          {"field": "median", "type": "quantitative", "title": "Median (£)", "format": ".2f"},
+          {"field": "count", "type": "quantitative", "title": "Prices", "format": ","}
+        ]
+      }
+    }
+  ],
+  "config": {"view": {"stroke": null}}
+}
