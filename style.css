@@ -99,6 +99,9 @@ p {
   font-weight: 300;
 }
 
+/* Chart sources: 2 points smaller than the other text */
+.source { font-size: calc(1em - 2pt); }
+
 section {
   margin-bottom: 2.5em;
   padding-top: 8px;
@@ -532,3 +535,19 @@ figure.scroll-x { overflow-x: auto; }
   .scrolly-hint span { animation: none; }
   .hero-text { transform: none; }
 }
+
+/* CC9 freight chart: 'All' is dark grey; each goods checkbox uses its area colour */
+#cc9_chart2_controls .vega-bind:nth-child(1) { --on: #555555; }
+#cc9_chart2_controls .vega-bind:nth-child(2) { --on: #0276cb; }
+#cc9_chart2_controls .vega-bind:nth-child(3) { --on: #dba3bb; }
+#cc9_chart2_controls .vega-bind:nth-child(4) { --on: #ce8308; }
+#cc9_chart2_controls .vega-bind:nth-child(5) { --on: #a5cbe7; }
+#cc9_chart2_controls .vega-bind:nth-child(6) { --on: #d2371a; }
+#cc9_chart2_controls .vega-bind:nth-child(7) { --on: #edd0a3; }
+#cc9_chart2_controls .vega-bind:nth-child(8) { --on: #9d034d; }
+#cc9_chart2_controls .vega-bind:nth-child(9) { --on: #eeb5a9; }
+/* Eight pills: keep each name on one line and the tick box square, let the row wrap instead */
+#cc9_chart2_controls .vega-bind label { white-space: nowrap; font-size: 0.85em; padding: 5px 10px; }
+#cc9_chart2_controls input[type="checkbox"] { flex-shrink: 0; }
+#cc9_chart2_controls,
+#cc9_chart2_controls .vega-bindings { flex-wrap: wrap; gap: 6px 8px; }
