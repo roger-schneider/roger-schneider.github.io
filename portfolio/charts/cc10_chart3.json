@@ -1,0 +1,130 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "CC10 machine learning, chart 2: feature importances of the random forest that predicts the monthly freight deviation from Rhine water levels. Red: average monthly levels; grey: lowest level and low-water days. Data: cc10_machine_learning.ipynb.",
+  "title": {
+    "anchor": "start",
+    "fontSize": 14,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#555555",
+    "text": {
+      "expr": "width >= 420 ? 'The forest relies most on average water levels, not on low-water days' : ['The forest relies most on average', 'water levels, not on low-water days']"
+    },
+    "subtitle": {
+      "expr": "width >= 420 ? ['How much each input contributes to the random forest\\'s predictions (feature importance; all nine add up to 100%).', 'Red: the month\\'s average level at a gauge. Grey: its lowest level and its number of low-water days.'] : ['How much each input contributes to the', 'random forest\\'s predictions (all nine', 'add up to 100%). Red: average level.', 'Grey: lowest level and low-water days.']"
+    }
+  },
+  "width": "container",
+  "height": 270,
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
+  },
+  "data": {
+    "url": "data/clean/cc10_feature_importance.csv"
+  },
+  "transform": [
+    {
+      "calculate": "toNumber(datum.importance)",
+      "as": "importance"
+    },
+    {
+      "calculate": "indexof(datum.input, 'average') === 0 ? 'Average level' : indexof(datum.input, 'lowest') === 0 ? 'Lowest level' : 'Low-water days'",
+      "as": "measure"
+    },
+    {
+      "calculate": "replace(replace(replace(replace(datum.input, 'average ', ''), 'lowest ', ''), 'low days ', ''), 'Duisburg-Ruhrort', 'Duisburg')",
+      "as": "gauge"
+    },
+    {
+      "calculate": "datum.measure + ', ' + datum.gauge",
+      "as": "label"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "label",
+      "type": "nominal",
+      "sort": "-x",
+      "title": null,
+      "axis": {
+        "domain": false,
+        "ticks": false,
+        "labelFontSize": 12,
+        "labelPadding": 6,
+        "labelLimit": 300
+      }
+    },
+    "x": {
+      "field": "importance",
+      "type": "quantitative",
+      "title": "Importance",
+      "scale": {
+        "domain": [
+          0,
+          0.3
+        ]
+      },
+      "axis": {
+        "format": ".0%",
+        "tickCount": 4,
+        "gridColor": "#eeeeee",
+        "domain": false,
+        "titleColor": "#555555"
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "height": {
+          "band": 0.7
+        }
+      },
+      "encoding": {
+        "color": {
+          "condition": {
+            "test": "datum.measure === 'Average level'",
+            "value": "#c8102e"
+          },
+          "value": "#b5b5b5"
+        },
+        "tooltip": [
+          {
+            "field": "measure",
+            "title": "Input"
+          },
+          {
+            "field": "gauge",
+            "title": "Gauge"
+          },
+          {
+            "field": "importance",
+            "title": "Importance",
+            "format": ".1%"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 4,
+        "fontSize": 11,
+        "color": "#333333"
+      },
+      "encoding": {
+        "text": {
+          "field": "importance",
+          "format": ".0%"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}

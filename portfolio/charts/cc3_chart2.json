@@ -30,12 +30,7 @@
       "bandPosition": 0.5,
       "scale": {"domain": [{"year": 2025, "month": 4, "date": 1, "utc": true}, {"year": 2026, "month": 12, "date": 1, "utc": true}]},
       "axis": {
-        "title": "Source: IMF via FRED",
-        "titleAnchor": "start",
-        "titleFontWeight": "normal",
-        "titleFontSize": 10,
-        "titleColor": "#555555",
-        "titlePadding": 10,
+        "title": null,
         "grid": false,
         "labelExpr": "utcFormat(datum.value, '%b %Y')",
         "tickCount": {"interval": "month", "step": 2},

@@ -1,0 +1,307 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "CC9 chart 1: freight handled (loaded and unloaded from inland vessels) at the five largest German Rhine ports (by average 2022-2025) and Basel, one year at a time; a slider picks the year (2022-2025). Circle area = million tonnes. Data: CCNR statistical annex, Table 13 (portfolio.ipynb, CC9).",
+  "params": [
+    {
+      "name": "year",
+      "value": 2025,
+      "bind": {
+        "input": "range",
+        "min": 2022,
+        "max": 2025,
+        "step": 1,
+        "name": "Year: "
+      }
+    }
+  ],
+  "title": {
+    "text": "Freight volumes at major Rhine ports",
+    "subtitle": {
+      "expr": "width >= 640 ? [\"Goods loaded onto and unloaded from inland vessels at the five largest German ports and Basel,\", \"million tonnes (circle area).\"] : [\"Goods loaded onto and unloaded from inland vessels\", \"at the five largest German ports and Basel,\", \"million tonnes (circle area).\"]"
+    },
+    "anchor": "start",
+    "fontSize": 14,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#555555"
+  },
+  "width": "container",
+  "height": 600,
+  "projection": {
+    "type": "mercator",
+    "fit": {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            5.3,
+            47.35
+          ],
+          [
+            9.4,
+            52.05
+          ]
+        ]
+      }
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "data/clean/cc9_map_countries.geojson",
+        "format": {
+          "type": "json",
+          "property": "features"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": "#f1ebe4",
+        "stroke": "#ffffff",
+        "strokeWidth": 1.5,
+        "clip": true
+      }
+    },
+    {
+      "data": {
+        "url": "../project/project_data/clean/map_rhine.geojson",
+        "format": {
+          "type": "json",
+          "property": "features"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "filled": false,
+        "stroke": "#0276cb",
+        "strokeWidth": 2,
+        "strokeCap": "round",
+        "opacity": 0.6,
+        "clip": true
+      }
+    },
+    {
+      "data": {
+        "url": "data/clean/cc9_rhine_ports.csv"
+      },
+      "transform": [
+        {
+          "filter": "toNumber(datum.year) === toNumber(year)"
+        },
+        {
+          "filter": {
+            "field": "port",
+            "oneOf": [
+              "Duisburg",
+              "Cologne",
+              "Karlsruhe",
+              "Mannheim",
+              "Neuss",
+              "Basel"
+            ]
+          }
+        },
+        {
+          "calculate": "sqrt(toNumber(datum.million_tonnes) / 42 * 3200 / PI)",
+          "as": "radius_px"
+        },
+        {
+          "calculate": "min(width / (4.1 * PI / 180), height / (log(tan(PI / 4 + 52.05 * PI / 360)) - log(tan(PI / 4 + 47.35 * PI / 360)))) * PI / 180",
+          "as": "px_per_degree"
+        },
+        {
+          "calculate": "datum.port === 'Neuss' ? -1 : 1",
+          "as": "side"
+        },
+        {
+          "calculate": "toNumber(datum.lon) + datum.side * (datum.radius_px + 4) / datum.px_per_degree",
+          "as": "label_lon"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "circle",
+            "color": "#0276cb",
+            "opacity": 0.75,
+            "stroke": "#ffffff",
+            "strokeWidth": 1
+          },
+          "encoding": {
+            "longitude": {
+              "field": "lon",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "lat",
+              "type": "quantitative"
+            },
+            "size": {
+              "field": "million_tonnes",
+              "type": "quantitative",
+              "title": "Million tonnes",
+              "scale": {
+                "domain": [
+                  0,
+                  42
+                ],
+                "range": [
+                  0,
+                  3200
+                ]
+              },
+              "legend": null
+            },
+            "order": {
+              "field": "million_tonnes",
+              "sort": "descending"
+            },
+            "tooltip": [
+              {
+                "field": "port",
+                "type": "nominal",
+                "title": "Port"
+              },
+              {
+                "field": "country",
+                "type": "nominal",
+                "title": "Country"
+              },
+              {
+                "field": "year",
+                "type": "quantitative",
+                "title": "Year",
+                "format": "d"
+              },
+              {
+                "field": "million_tonnes",
+                "type": "quantitative",
+                "title": "Million tonnes",
+                "format": ".1f"
+              },
+              {
+                "field": "change_pct",
+                "type": "quantitative",
+                "title": "Change on previous year (%)",
+                "format": "+.1f"
+              }
+            ]
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": {
+                "field": "port",
+                "oneOf": [
+                  "Cologne",
+                  "Karlsruhe",
+                  "Mannheim",
+                  "Basel"
+                ]
+              }
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "middle",
+            "fontSize": 11,
+            "color": "#2a2520"
+          },
+          "encoding": {
+            "longitude": {
+              "field": "label_lon",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "lat",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "port",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": {
+                "field": "port",
+                "oneOf": [
+                  "Neuss"
+                ]
+              }
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "right",
+            "baseline": "middle",
+            "fontSize": 11,
+            "color": "#2a2520"
+          },
+          "encoding": {
+            "longitude": {
+              "field": "label_lon",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "lat",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "port",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": {
+                "field": "port",
+                "oneOf": [
+                  "Duisburg"
+                ]
+              }
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "middle",
+            "fontSize": 11,
+            "color": "#2a2520",
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "longitude": {
+              "field": "label_lon",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "lat",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "port",
+              "type": "nominal"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  },
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
+  }
+}

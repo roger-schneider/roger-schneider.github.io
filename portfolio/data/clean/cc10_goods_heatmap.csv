@@ -1,0 +1,97 @@
+year,segment,million_tonnes,trend_mt,vs_trend_pct,low_water_days_kaub
+2014,Mineral oil products,65.1,66.27,-1.8,0
+2015,Mineral oil products,65.18,65.91,-1.1,28
+2016,Mineral oil products,68.86,65.55,5.0,17
+2017,Mineral oil products,66.68,65.2,2.3,28
+2018,Mineral oil products,59.85,64.84,-7.7,104
+2019,Mineral oil products,67.01,64.48,3.9,0
+2020,Mineral oil products,64.78,64.13,1.0,0
+2021,Mineral oil products,65.77,63.77,3.1,10
+2022,Mineral oil products,59.53,63.41,-6.1,40
+2023,Mineral oil products,61.34,63.06,-2.7,4
+2024,Mineral oil products,64.74,62.7,3.3,0
+2025,Mineral oil products,62.81,62.34,0.7,0
+2014,"Sands, stones, gravel",53.15,56.52,-6.0,0
+2015,"Sands, stones, gravel",52.35,55.86,-6.3,28
+2016,"Sands, stones, gravel",53.63,55.2,-2.8,17
+2017,"Sands, stones, gravel",55.49,54.53,1.8,28
+2018,"Sands, stones, gravel",53.29,53.87,-1.1,104
+2019,"Sands, stones, gravel",60.27,53.21,13.3,0
+2020,"Sands, stones, gravel",62.29,52.54,18.5,0
+2021,"Sands, stones, gravel",54.16,51.88,4.4,10
+2022,"Sands, stones, gravel",48.1,51.22,-6.1,40
+2023,"Sands, stones, gravel",47.89,50.55,-5.3,4
+2024,"Sands, stones, gravel",47.02,49.89,-5.8,0
+2025,"Sands, stones, gravel",46.86,49.23,-4.8,0
+2014,Chemicals,44.92,46.12,-2.6,0
+2015,Chemicals,44.05,46.34,-4.9,28
+2016,Chemicals,46.47,46.55,-0.2,17
+2017,Chemicals,48.77,46.76,4.3,28
+2018,Chemicals,46.03,46.97,-2.0,104
+2019,Chemicals,48.95,47.18,3.7,0
+2020,Chemicals,49.54,47.39,4.5,0
+2021,Chemicals,49.79,47.6,4.6,10
+2022,Chemicals,49.02,47.82,2.5,40
+2023,Chemicals,44.95,48.03,-6.4,4
+2024,Chemicals,47.94,48.24,-0.6,0
+2025,Chemicals,47.01,48.45,-3.0,0
+2014,Container,34.02,36.25,-6.2,0
+2015,Container,33.16,35.73,-7.2,28
+2016,Container,34.18,35.21,-2.9,17
+2017,Container,36.76,34.69,6.0,28
+2018,Container,34.88,34.17,2.1,104
+2019,Container,35.4,33.65,5.2,0
+2020,Container,36.46,33.13,10.1,0
+2021,Container,37.06,32.61,13.6,10
+2022,Container,32.6,32.09,1.6,40
+2023,Container,28.37,31.57,-10.1,4
+2024,Container,28.94,31.05,-6.8,0
+2025,Container,28.85,30.53,-5.5,0
+2014,Agricultural and food products,30.59,30.04,1.8,0
+2015,Agricultural and food products,28.95,29.9,-3.2,28
+2016,Agricultural and food products,29.38,29.76,-1.3,17
+2017,Agricultural and food products,29.06,29.62,-1.9,28
+2018,Agricultural and food products,28.16,29.48,-4.5,104
+2019,Agricultural and food products,30.42,29.34,3.7,0
+2020,Agricultural and food products,32.55,29.2,11.5,0
+2021,Agricultural and food products,30.06,29.07,3.4,10
+2022,Agricultural and food products,28.3,28.93,-2.2,40
+2023,Agricultural and food products,26.6,28.79,-7.6,4
+2024,Agricultural and food products,28.41,28.65,-0.8,0
+2025,Agricultural and food products,28.81,28.51,1.1,0
+2014,Iron ore,26.97,27.15,-0.7,0
+2015,Iron ore,27.41,26.44,3.7,28
+2016,Iron ore,26.57,25.73,3.3,17
+2017,Iron ore,26.12,25.02,4.4,28
+2018,Iron ore,23.85,24.3,-1.9,104
+2019,Iron ore,22.48,23.59,-4.7,0
+2020,Iron ore,19.28,22.88,-15.7,0
+2021,Iron ore,22.04,22.17,-0.6,10
+2022,Iron ore,21.42,21.45,-0.2,40
+2023,Iron ore,21.97,20.74,5.9,4
+2024,Iron ore,21.94,20.03,9.5,0
+2025,Iron ore,18.77,19.32,-2.8,0
+2014,Coal,36.08,35.43,1.8,0
+2015,Coal,34.56,33.81,2.2,28
+2016,Coal,33.76,32.18,4.9,17
+2017,Coal,31.28,30.55,2.4,28
+2018,Coal,26.87,28.93,-7.1,104
+2019,Coal,25.94,27.3,-5.0,0
+2020,Coal,19.71,25.67,-23.2,0
+2021,Coal,25.13,24.05,4.5,10
+2022,Coal,27.77,22.42,23.9,40
+2023,Coal,20.23,20.79,-2.7,4
+2024,Coal,17.54,19.17,-8.5,0
+2025,Coal,18.96,17.54,8.1,0
+2014,Metals,15.26,15.21,0.3,0
+2015,Metals,15.15,15.13,0.1,28
+2016,Metals,14.92,15.05,-0.9,17
+2017,Metals,15.74,14.97,5.1,28
+2018,Metals,14.14,14.89,-5.0,104
+2019,Metals,15.3,14.81,3.3,0
+2020,Metals,13.28,14.73,-9.8,0
+2021,Metals,15.83,14.65,8.1,10
+2022,Metals,14.66,14.56,0.7,40
+2023,Metals,13.92,14.48,-3.9,4
+2024,Metals,14.39,14.4,-0.1,0
+2025,Metals,14.62,14.32,2.1,0

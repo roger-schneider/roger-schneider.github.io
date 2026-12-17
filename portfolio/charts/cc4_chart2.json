@@ -36,12 +36,7 @@
       "type": "quantitative",
       "scale": {"domain": [0, 50]},
       "axis": {
-        "title": "Source: BMG Research, 26-28 August 2025; chart originally shared by Reform UK",
-        "titleAnchor": "start",
-        "titleFontWeight": "normal",
-        "titleFontSize": 10,
-        "titleColor": "#555555",
-        "titlePadding": 10,
+        "title": null,
         "labelExpr": "datum.value + '%'",
         "tickCount": 5,
         "grid": true,

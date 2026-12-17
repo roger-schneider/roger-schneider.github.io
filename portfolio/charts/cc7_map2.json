@@ -2,7 +2,7 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "description": "CC7 choropleth: median weekly pay of full-time workers (ASHE, by place of residence, latest year) in Greater Manchester's ten boroughs. Pay data joined to the boundaries with a lookup on the borough code.",
   "title": {
-    "text": "Median weekly pay across Greater Manchester",
+    "text": "Residents of Trafford earn the highest median pay per week",
     "subtitle": "Full-time workers, gross, £, 2025, by borough of residence",
     "anchor": "start",
     "fontSize": 14,

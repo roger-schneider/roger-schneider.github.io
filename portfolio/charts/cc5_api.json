@@ -1,9 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "description": "CC5 API chart: Rhine gauge readings (cm) at Kaub, Köln, Düsseldorf and Duisburg-Ruhrort, loaded live from the PEGELONLINE REST API (WSV). One API call per station; the radio buttons filter the last 7, 14 or ~31 days.",
+  "description": "CC5 API chart: earthquakes of magnitude 2.5+ in the past seven days, loaded live from the USGS earthquake feed (GeoJSON) each time the page opens. Circle size: magnitude; colour: depth. Base map: world-110m from vega-datasets.",
   "title": {
-    "text": "Rhine water levels at key gauges",
-    "subtitle": "Gauge reading (Pegelstand), cm, 15-minute values",
+    "text": {
+      "expr": "width >= 560 ? 'Earthquakes of magnitude 2.5 or more in the past seven days' : ['Earthquakes of magnitude 2.5 or more', 'in the past seven days']"
+    },
+    "subtitle": "Live data, updated every minute",
     "anchor": "start",
     "fontSize": 14,
     "subtitleFontSize": 12,
@@ -11,333 +13,236 @@
     "subtitleColor": "#555555"
   },
   "width": "container",
-  "height": 280,
+  "height": 400,
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
+  },
   "background": "#ffffff",
   "view": {
     "stroke": null
   },
-  "params": [
-    {
-      "name": "days",
-      "value": 7,
-      "bind": {
-        "input": "select",
-        "options": [
-          7,
-          14,
-          31
-        ],
-        "labels": [
-          "Last 7 days",
-          "Last 14 days",
-          "Last month (max. available)"
-        ],
-        "name": " "
-      }
+  "projection": {
+    "type": "equalEarth",
+    "scale": {
+      "expr": "width / 5.41 * zoom"
+    },
+    "rotate": {
+      "expr": "[-centre_lon, 0, 0]"
+    },
+    "center": {
+      "expr": "[0, centre_lat]"
     }
-  ],
-  "encoding": {
-    "x": {
-      "field": "timestamp",
-      "type": "temporal",
-      "axis": {
-        "title": "Source: PEGELONLINE, Wasserstraßen- und Schifffahrtsverwaltung des Bundes (live data)",
-        "titleAnchor": "start",
-        "titleFontWeight": "normal",
-        "titleFontSize": 10,
-        "titleColor": "#555555",
-        "grid": false,
-        "format": "%d %b"
-      }
-    },
-    "y": {
-      "field": "value",
-      "type": "quantitative",
-      "axis": {
-        "title": "Gauge reading (cm)",
-        "grid": true,
-        "gridColor": "#eeeeee"
-      }
-    },
-    "color": {
-      "field": "station",
-      "type": "nominal",
-      "title": null,
-      "scale": {
-        "domain": [
-          "Kaub",
-          "Cologne",
-          "Düsseldorf",
-          "Duisburg-Ruhrort"
-        ],
-        "range": [
-          "#c1121f",
-          "#1d3557",
-          "#2a9d8f",
-          "#e9a03b"
-        ]
-      },
-      "legend": null
-    },
-    "tooltip": [
-      {
-        "field": "station",
-        "type": "nominal",
-        "title": "Gauge"
-      },
-      {
-        "field": "timestamp",
-        "type": "temporal",
-        "title": "Time",
-        "format": "%d %b %Y, %H:%M"
-      },
-      {
-        "field": "value",
-        "type": "quantitative",
-        "title": "Gauge reading (cm)"
-      }
-    ]
   },
   "layer": [
     {
       "data": {
-        "url": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/KAUB/W/measurements.json?start=P31D",
+        "url": "https://cdn.jsdelivr.net/npm/vega-datasets@2/data/world-110m.json",
         "format": {
-          "type": "json"
+          "type": "topojson",
+          "feature": "countries"
         }
       },
-      "transform": [
-        {
-          "calculate": "'Kaub'",
-          "as": "station"
-        },
-        {
-          "filter": "time(datum.timestamp) >= now() - days * 24 * 60 * 60 * 1000"
-        }
-      ],
-      "layer": [
-        {
-          "mark": {
-            "type": "line",
-            "strokeWidth": 1.5
-          }
-        },
-        {
-          "transform": [
-            {
-              "calculate": "time(datum.timestamp)",
-              "as": "t"
-            },
-            {
-              "joinaggregate": [
-                {
-                  "op": "max",
-                  "field": "t",
-                  "as": "t_last"
-                }
-              ]
-            },
-            {
-              "filter": "datum.t === datum.t_last"
-            }
-          ],
-          "mark": {
-            "type": "text",
-            "align": "left",
-            "baseline": "middle",
-            "dx": 6,
-            "fontSize": 11,
-            "fontWeight": "bold"
-          },
-          "encoding": {
-            "text": {
-              "field": "station",
-              "type": "nominal"
-            }
-          }
-        }
-      ]
+      "mark": {
+        "type": "geoshape",
+        "fill": "#e6e2dc",
+        "stroke": "#ffffff",
+        "strokeWidth": 0.5,
+        "clip": true
+      }
     },
     {
       "data": {
-        "url": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/K%C3%96LN/W/measurements.json?start=P31D",
+        "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson",
         "format": {
-          "type": "json"
+          "type": "json",
+          "property": "features"
         }
       },
       "transform": [
         {
-          "calculate": "'Cologne'",
-          "as": "station"
+          "calculate": "datum.geometry.coordinates[0]",
+          "as": "lon"
         },
         {
-          "filter": "time(datum.timestamp) >= now() - days * 24 * 60 * 60 * 1000"
+          "calculate": "datum.geometry.coordinates[1]",
+          "as": "lat"
+        },
+        {
+          "calculate": "datum.geometry.coordinates[2]",
+          "as": "depth_km"
+        },
+        {
+          "calculate": "datum.properties.mag",
+          "as": "magnitude"
+        },
+        {
+          "calculate": "datum.properties.place",
+          "as": "place"
+        },
+        {
+          "calculate": "toDate(datum.properties.time)",
+          "as": "time"
+        },
+        {
+          "calculate": "datum.depth_km < 70 ? 'Shallow (under 70 km)' : datum.depth_km < 300 ? 'Intermediate (70–300 km)' : 'Deep (over 300 km)'",
+          "as": "depth_class"
         }
       ],
-      "layer": [
-        {
-          "mark": {
-            "type": "line",
-            "strokeWidth": 1.5
-          }
-        },
-        {
-          "transform": [
-            {
-              "calculate": "time(datum.timestamp)",
-              "as": "t"
-            },
-            {
-              "joinaggregate": [
-                {
-                  "op": "max",
-                  "field": "t",
-                  "as": "t_last"
-                }
-              ]
-            },
-            {
-              "filter": "datum.t === datum.t_last"
-            }
-          ],
-          "mark": {
-            "type": "text",
-            "align": "left",
-            "baseline": "middle",
-            "dx": 6,
-            "fontSize": 11,
-            "fontWeight": "bold"
-          },
-          "encoding": {
-            "text": {
-              "field": "station",
-              "type": "nominal"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "data": {
-        "url": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/D%C3%9CSSELDORF/W/measurements.json?start=P31D",
-        "format": {
-          "type": "json"
-        }
+      "mark": {
+        "type": "circle",
+        "opacity": 0.65,
+        "stroke": "#ffffff",
+        "strokeWidth": 0.5,
+        "clip": true
       },
-      "transform": [
-        {
-          "calculate": "'Düsseldorf'",
-          "as": "station"
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
         },
-        {
-          "filter": "time(datum.timestamp) >= now() - days * 24 * 60 * 60 * 1000"
-        }
-      ],
-      "layer": [
-        {
-          "mark": {
-            "type": "line",
-            "strokeWidth": 1.5
-          }
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
         },
-        {
-          "transform": [
-            {
-              "calculate": "time(datum.timestamp)",
-              "as": "t"
-            },
-            {
-              "joinaggregate": [
-                {
-                  "op": "max",
-                  "field": "t",
-                  "as": "t_last"
-                }
-              ]
-            },
-            {
-              "filter": "datum.t === datum.t_last"
-            }
-          ],
-          "mark": {
-            "type": "text",
-            "align": "left",
-            "baseline": "middle",
-            "dx": 6,
-            "fontSize": 11,
-            "fontWeight": "bold"
+        "size": {
+          "field": "magnitude",
+          "type": "quantitative",
+          "title": "Magnitude",
+          "scale": {
+            "type": "pow",
+            "exponent": 2,
+            "domain": [
+              2.5,
+              7
+            ],
+            "range": [
+              8,
+              500
+            ]
           },
-          "encoding": {
-            "text": {
-              "field": "station",
-              "type": "nominal"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "data": {
-        "url": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/DUISBURG-RUHRORT/W/measurements.json?start=P31D",
-        "format": {
-          "type": "json"
-        }
-      },
-      "transform": [
-        {
-          "calculate": "'Duisburg-Ruhrort'",
-          "as": "station"
-        },
-        {
-          "filter": "time(datum.timestamp) >= now() - days * 24 * 60 * 60 * 1000"
-        }
-      ],
-      "layer": [
-        {
-          "mark": {
-            "type": "line",
-            "strokeWidth": 1.5
+          "legend": {
+            "orient": "bottom",
+            "direction": "horizontal",
+            "values": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "titleColor": "#555555",
+            "columns": 4,
+            "titleOrient": "left",
+            "titleAnchor": "start",
+            "titlePadding": 12,
+            "titleLimit": 90
           }
         },
-        {
-          "transform": [
-            {
-              "calculate": "time(datum.timestamp)",
-              "as": "t"
-            },
-            {
-              "joinaggregate": [
-                {
-                  "op": "max",
-                  "field": "t",
-                  "as": "t_last"
-                }
-              ]
-            },
-            {
-              "filter": "datum.t === datum.t_last"
-            }
-          ],
-          "mark": {
-            "type": "text",
-            "align": "left",
-            "baseline": "middle",
-            "dx": 6,
-            "fontSize": 11,
-            "fontWeight": "bold"
+        "color": {
+          "field": "depth_class",
+          "type": "nominal",
+          "title": "Depth",
+          "scale": {
+            "domain": [
+              "Shallow (under 70 km)",
+              "Intermediate (70–300 km)",
+              "Deep (over 300 km)"
+            ],
+            "range": [
+              "#c8102e",
+              "#f28e2b",
+              "#4e79a7"
+            ]
           },
-          "encoding": {
-            "text": {
-              "field": "station",
-              "type": "nominal"
-            }
+          "legend": {
+            "orient": "bottom",
+            "direction": "horizontal",
+            "symbolOpacity": 0.8,
+            "titleColor": "#555555",
+            "columns": {
+              "expr": "width >= 560 ? 3 : 1"
+            },
+            "titleOrient": "left",
+            "titleAnchor": "start",
+            "titlePadding": 42,
+            "titleLimit": 90
           }
-        }
-      ]
+        },
+        "order": {
+          "field": "magnitude",
+          "type": "quantitative",
+          "sort": "ascending"
+        },
+        "tooltip": [
+          {
+            "field": "place",
+            "title": "Place"
+          },
+          {
+            "field": "magnitude",
+            "title": "Magnitude",
+            "type": "quantitative",
+            "format": ".1f"
+          },
+          {
+            "field": "depth_km",
+            "title": "Depth (km)",
+            "type": "quantitative",
+            "format": ".0f"
+          },
+          {
+            "field": "time",
+            "title": "Time (your time zone)",
+            "type": "temporal",
+            "format": "%d %b %Y, %H:%M"
+          }
+        ]
+      }
     }
   ],
-  "autosize": {
-    "type": "fit",
-    "contains": "padding"
+  "params": [
+    {
+      "name": "height",
+      "expr": "round(width / 2.05)"
+    },
+    {
+      "name": "region",
+      "value": "World",
+      "bind": {
+        "input": "select",
+        "options": [
+          "World",
+          "North America and Alaska",
+          "Central and South America",
+          "Europe and the Middle East",
+          "East Asia and Japan",
+          "Southeast Asia and the Pacific"
+        ],
+        "name": "Zoom to: "
+      }
+    },
+    {
+      "name": "centre_lon",
+      "expr": "{'World': 0, 'North America and Alaska': -130, 'Central and South America': -75, 'Europe and the Middle East': 28, 'East Asia and Japan': 135, 'Southeast Asia and the Pacific': 150}[region]"
+    },
+    {
+      "name": "centre_lat",
+      "expr": "{'World': 0, 'North America and Alaska': 50, 'Central and South America': -12, 'Europe and the Middle East': 40, 'East Asia and Japan': 35, 'Southeast Asia and the Pacific': -12}[region]"
+    },
+    {
+      "name": "zoom",
+      "expr": "{'World': 1, 'North America and Alaska': 2.6, 'Central and South America': 2.4, 'Europe and the Middle East': 3.6, 'East Asia and Japan': 3.4, 'Southeast Asia and the Pacific': 2.4}[region]"
+    }
+  ],
+  "config": {
+    "legend": {
+      "layout": {
+        "bottom": {
+          "anchor": "start",
+          "direction": "vertical",
+          "margin": 6
+        }
+      }
+    }
   }
 }

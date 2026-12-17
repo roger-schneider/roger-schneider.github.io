@@ -1,0 +1,210 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "CC10 machine learning chart: monthly freight on German waterways as % deviation from trend (seasonally adjusted), actual (grey) against a random forest's out-of-sample prediction from Rhine water levels (red), 2000-2026. Shaded: months with low-water days at Kaub. Data: Destatis GENESIS 46321-0002, PEGELONLINE (portfolio.ipynb, CC10). A slider below the chart sets the first year shown, to zoom in on the x-axis.",
+  "title": {
+    "anchor": "start",
+    "fontSize": 14,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#555555",
+    "text": "Rhine water levels predict about a third of the swings in freight",
+    "subtitle": [
+      "Goods carried on German waterways per month, % above or below trend (seasonal pattern removed).",
+      "Grey: actual. Red: random forest prediction from water levels at Maxau, Kaub and Duisburg, for months it did not train on.",
+      "Shaded: months with low-water days at Kaub."
+    ]
+  },
+  "width": "container",
+  "height": 340,
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
+  },
+  "data": {
+    "url": "data/clean/cc10_freight_predicted.csv"
+  },
+  "transform": [
+    {
+      "calculate": "timeOffset('month', toDate(datum.date), 1)",
+      "as": "month_end"
+    }
+  ],
+  "layer": [
+    {
+      "transform": [
+        {
+          "filter": "datum.low_water_days_kaub > 0"
+        }
+      ],
+      "mark": {
+        "type": "rect",
+        "color": "#ce8308",
+        "opacity": 0.22,
+        "clip": true
+      },
+      "encoding": {
+        "x2": {
+          "field": "month_end"
+        },
+        "y": {
+          "value": 0
+        },
+        "y2": {
+          "value": {
+            "expr": "height"
+          }
+        },
+        "x": {
+          "field": "date",
+          "type": "temporal",
+          "title": null,
+          "axis": {
+            "grid": false,
+            "format": "%Y",
+            "tickCount": {
+              "interval": "year"
+            },
+            "labelOverlap": "greedy"
+          },
+          "scale": {
+            "domain": {
+              "expr": "[start_year == 2000 ? datetime(2000, 6, 1) : datetime(start_year, 0, 1), datetime(2026, 3, 1)]"
+            }
+          }
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "color": "#999999"
+      },
+      "data": {
+        "values": [
+          {
+            "zero": 0
+          }
+        ]
+      },
+      "encoding": {
+        "y": {
+          "field": "zero",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "fold": [
+            "deviation",
+            "predicted"
+          ],
+          "as": [
+            "series",
+            "value"
+          ]
+        },
+        {
+          "calculate": "datum.series === 'deviation' ? 'Actual' : 'Predicted from water levels'",
+          "as": "series"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "strokeWidth": 1.6,
+        "clip": true
+      },
+      "encoding": {
+        "y": {
+          "field": "value",
+          "type": "quantitative",
+          "title": "% above or below trend",
+          "axis": {
+            "gridColor": "#eeeeee"
+          }
+        },
+        "color": {
+          "field": "series",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Actual",
+              "Predicted from water levels"
+            ],
+            "range": [
+              "#9e9e9e",
+              "#c8102e"
+            ]
+          },
+          "legend": {
+            "orient": "top-left",
+            "direction": "horizontal",
+            "fillColor": "#ffffff",
+            "padding": 4
+          }
+        },
+        "tooltip": [
+          {
+            "field": "date",
+            "type": "temporal",
+            "title": "Month",
+            "format": "%b %Y"
+          },
+          {
+            "field": "series",
+            "type": "nominal",
+            "title": "Series"
+          },
+          {
+            "field": "value",
+            "type": "quantitative",
+            "title": "% vs trend",
+            "format": "+.1f"
+          },
+          {
+            "field": "low_water_days_kaub",
+            "type": "quantitative",
+            "title": "Low-water days at Kaub"
+          }
+        ],
+        "x": {
+          "field": "date",
+          "type": "temporal",
+          "title": null,
+          "axis": {
+            "grid": false,
+            "format": "%Y",
+            "tickCount": {
+              "interval": "year"
+            },
+            "labelOverlap": "greedy"
+          },
+          "scale": {
+            "domain": {
+              "expr": "[start_year == 2000 ? datetime(2000, 6, 1) : datetime(start_year, 0, 1), datetime(2026, 3, 1)]"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  },
+  "params": [
+    {
+      "name": "start_year",
+      "value": 2000,
+      "bind": {
+        "input": "range",
+        "min": 2000,
+        "max": 2025,
+        "step": 1,
+        "name": "From:"
+      }
+    }
+  ]
+}

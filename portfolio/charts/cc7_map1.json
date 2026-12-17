@@ -2,7 +2,7 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "description": "CC7 coordinates map: Metrolink tram stops (DfT NaPTAN) on the boundaries of Greater Manchester's ten boroughs (ONS Open Geography Portal).",
   "title": {
-    "text": "Metrolink tram stops in Greater Manchester",
+    "text": "Metrolink tram stops are centrally concentrated from the North to the South of Greater Manchester",
     "subtitle": "Each dot is one stop, placed by latitude and longitude",
     "anchor": "start",
     "fontSize": 14,

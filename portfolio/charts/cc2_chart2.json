@@ -3,7 +3,7 @@
   "title": {
     "text": "Inflation in Germany has dropped near target levels",
     "anchor": "start",
-    "subtitle": "CPI, % | Source: Destatis through ECO API",
+    "subtitle": "Consumer Price Index, %",
     "fontSize": "14",
     "subtitleFontSize": "12",
     "color": "#000000",

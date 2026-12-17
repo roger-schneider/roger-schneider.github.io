@@ -1,0 +1,234 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "CC10 analytical chart: heatmap of freight on the Rhine by goods type and year, 2014-2025, as % above or below each goods type's straight-line trend (de-trended). Top row: low-water days at Kaub. Data: CCNR statistical annex, PEGELONLINE (portfolio.ipynb, CC10).",
+  "title": {
+    "anchor": "start",
+    "fontSize": 14,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#555555",
+    "text": {
+      "expr": "width >= 560 ? 'In the 2018 low-water year, almost every type of goods fell below its trend' : ['In the 2018 low-water year, almost every', 'type of goods fell below its trend']"
+    },
+    "subtitle": {
+      "expr": "width >= 560 ? ['Freight on the Rhine by goods type, % above or below that type\\'s straight-line trend over 2014–2025.', 'Top row: days below the low-water mark at Kaub.'] : ['Freight on the Rhine by goods type, % above', 'or below its straight-line trend, 2014–2025.', 'Top row: low-water days at Kaub.']"
+    }
+  },
+  "width": "container",
+  "height": 330,
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
+  },
+  "data": {
+    "url": "data/clean/cc10_goods_heatmap.csv"
+  },
+  "transform": [
+    {
+      "calculate": "toNumber(datum.vs_trend_pct)",
+      "as": "vs_trend_pct"
+    },
+    {
+      "calculate": "toNumber(datum.low_water_days_kaub)",
+      "as": "low_water_days_kaub"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "ordinal",
+      "title": null,
+      "axis": {
+        "orient": "top",
+        "domain": false,
+        "ticks": false,
+        "labelAngle": 0,
+        "labelPadding": 4,
+        "labelExpr": "width >= 560 ? datum.value : \"'\" + slice(datum.value, 2)"
+      }
+    },
+    "y": {
+      "field": "row",
+      "type": "nominal",
+      "title": null,
+      "scale": {
+        "domain": [
+          "Low-water days at Kaub",
+          "Coal",
+          "Iron ore",
+          "Metals",
+          "Mineral oil products",
+          "Chemicals",
+          "Sands, stones, gravel",
+          "Agricultural and food products",
+          "Container"
+        ],
+        "paddingInner": 0
+      },
+      "axis": {
+        "domain": false,
+        "ticks": false,
+        "labelPadding": 6,
+        "labelLimit": 220,
+        "labelFontWeight": {
+          "expr": "datum.value === 'Low-water days at Kaub' ? 'bold' : 'normal'"
+        },
+        "labelExpr": "width >= 560 ? datum.value : {'Low-water days at Kaub': 'Low-water days', 'Mineral oil products': 'Mineral oil', 'Sands, stones, gravel': 'Sand, gravel', 'Agricultural and food products': 'Agri & food'}[datum.value] || datum.value"
+      }
+    }
+  },
+  "layer": [
+    {
+      "transform": [
+        {
+          "calculate": "datum.segment",
+          "as": "row"
+        }
+      ],
+      "mark": {
+        "type": "rect",
+        "stroke": "white",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "color": {
+          "field": "vs_trend_pct",
+          "type": "quantitative",
+          "title": "% vs trend",
+          "scale": {
+            "scheme": "redblue",
+            "domain": [
+              -20,
+              20
+            ],
+            "domainMid": 0,
+            "clamp": true
+          },
+          "legend": {
+            "orient": "bottom",
+            "direction": "horizontal",
+            "gradientLength": {
+              "expr": "width >= 560 ? 220 : 170"
+            },
+            "values": [
+              -20,
+              -10,
+              0,
+              10,
+              20
+            ],
+            "labelExpr": "datum.value > 0 ? '+' + datum.value + '%' : datum.value + '%'",
+            "titleColor": "#555555"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "segment",
+            "title": "Goods type"
+          },
+          {
+            "field": "year",
+            "title": "Year"
+          },
+          {
+            "field": "million_tonnes",
+            "title": "Freight (million tonnes)",
+            "type": "quantitative",
+            "format": ".1f"
+          },
+          {
+            "field": "trend_mt",
+            "title": "Trend (million tonnes)",
+            "type": "quantitative",
+            "format": ".1f"
+          },
+          {
+            "field": "vs_trend_pct",
+            "title": "% vs trend",
+            "format": "+.1f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "calculate": "datum.segment",
+          "as": "row"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": {
+          "expr": "width >= 560 ? 11 : 9"
+        }
+      },
+      "encoding": {
+        "text": {
+          "field": "vs_trend_pct",
+          "format": ".0f"
+        },
+        "color": {
+          "condition": {
+            "test": "abs(datum.vs_trend_pct) >= 13",
+            "value": "white"
+          },
+          "value": "#333333"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "max",
+              "field": "low_water_days_kaub",
+              "as": "days"
+            }
+          ],
+          "groupby": [
+            "year"
+          ]
+        },
+        {
+          "calculate": "'Low-water days at Kaub'",
+          "as": "row"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": {
+          "expr": "width >= 560 ? 12 : 10"
+        },
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "text": {
+          "field": "days"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.days >= 30",
+            "value": "#ce8308"
+          },
+          "value": "#999999"
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "title": "Year"
+          },
+          {
+            "field": "days",
+            "title": "Low-water days at Kaub"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}
