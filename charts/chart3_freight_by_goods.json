@@ -1,103 +1,198 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "description": "Chart 3: yearly freight volume on the Rhine by main goods segment (million tonnes), stacked, 2016 to latest year. Data: CCNR statistical annex, Table 1 (scraped in project/rhine.ipynb, section 4).",
+  "description": "Chart 3 (same chart as portfolio CC9 chart 2): freight on the Rhine, 2014-2025, stacked areas. By default 'All' is ticked and every goods segment is shown as its own coloured area. With 'All' unticked, one grey area shows all goods together; ticking a goods segment splits its share out as its own coloured area at the bottom, and the grey area becomes all other goods, so the total stays the same. Same data as project chart 3: CCNR statistical annex, Table 1 (scraped in project/rhine.ipynb, section 4).",
+  "params": [
+    {
+      "name": "show_all",
+      "value": true,
+      "bind": {
+        "input": "checkbox",
+        "name": "All"
+      }
+    },
+    {
+      "name": "show_oil",
+      "value": false,
+      "bind": {
+        "input": "checkbox",
+        "name": "Mineral oil products"
+      }
+    },
+    {
+      "name": "show_sand",
+      "value": false,
+      "bind": {
+        "input": "checkbox",
+        "name": "Sands, stones, gravel"
+      }
+    },
+    {
+      "name": "show_chem",
+      "value": false,
+      "bind": {
+        "input": "checkbox",
+        "name": "Chemicals"
+      }
+    },
+    {
+      "name": "show_cont",
+      "value": false,
+      "bind": {
+        "input": "checkbox",
+        "name": "Container"
+      }
+    },
+    {
+      "name": "show_agri",
+      "value": false,
+      "bind": {
+        "input": "checkbox",
+        "name": "Agricultural and food products"
+      }
+    },
+    {
+      "name": "show_iron",
+      "value": false,
+      "bind": {
+        "input": "checkbox",
+        "name": "Iron ore"
+      }
+    },
+    {
+      "name": "show_coal",
+      "value": false,
+      "bind": {
+        "input": "checkbox",
+        "name": "Coal"
+      }
+    },
+    {
+      "name": "show_metal",
+      "value": false,
+      "bind": {
+        "input": "checkbox",
+        "name": "Metals"
+      }
+    }
+  ],
   "title": {
-    "text": "Freight on the Rhine by goods segment since 2016",
-    "subtitle": [
-      "Freight transported on the Rhine by main goods segment, million tonnes per year."
-    ],
+    "text": "Less coal mainly explains lower freight volumes on the Rhine",
+    "subtitle": "Million tonnes per year",
     "anchor": "start",
     "fontSize": 14,
     "subtitleFontSize": 12,
     "subtitleColor": "#6b6259"
   },
   "width": "container",
-  "height": 400,
-  "data": {
-    "url": "project/project_data/clean/ccnr_rhine_goods.csv"
+  "height": 380,
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
   },
-  "transform": [
-    {
-      "calculate": "toNumber(datum.year)",
-      "as": "year"
-    },
-    {
-      "calculate": "toNumber(datum.million_tonnes)",
-      "as": "million_tonnes"
-    },
-    {
-      "filter": "datum.year >= 2016"
-    },
-    {
-      "joinaggregate": [
-        {
-          "op": "sum",
-          "field": "million_tonnes",
-          "as": "total"
-        }
-      ],
-      "groupby": [
-        "year"
-      ]
-    },
-    {
-      "calculate": "indexof(['Mineral oil products', 'Sands, stones, gravel', 'Chemicals', 'Container', 'Agricultural and food products', 'Iron ore', 'Coal', 'Metals'], datum.segment)",
-      "as": "stack_order"
-    }
-  ],
-  "encoding": {
-    "x": {
-      "field": "year",
-      "type": "ordinal",
-      "axis": {
-        "title": null,
-        "labelAngle": 0,
-        "domainColor": "#b5ab9f",
-        "tickColor": "#b5ab9f",
-        "labelColor": "#6b6259"
-      }
-    }
+  "padding": {
+    "left": 8,
+    "right": 4,
+    "top": 4,
+    "bottom": 4
   },
   "layer": [
     {
-      "mark": {
-        "type": "bar",
-        "stroke": "#fdf9f6",
-        "strokeWidth": 1,
-        "width": {
-          "band": 0.7
-        }
+      "data": {
+        "url": "project/project_data/clean/ccnr_rhine_goods.csv"
       },
+      "transform": [
+        {
+          "description": "Ticked segments (or every segment when 'All' is ticked) keep their name; everything else is pooled into one grey area",
+          "calculate": "((datum.segment === 'Mineral oil products' && (show_all || show_oil)) || (datum.segment === 'Sands, stones, gravel' && (show_all || show_sand)) || (datum.segment === 'Chemicals' && (show_all || show_chem)) || (datum.segment === 'Container' && (show_all || show_cont)) || (datum.segment === 'Agricultural and food products' && (show_all || show_agri)) || (datum.segment === 'Iron ore' && (show_all || show_iron)) || (datum.segment === 'Coal' && (show_all || show_coal)) || (datum.segment === 'Metals' && (show_all || show_metal))) ? datum.segment : ((show_all || show_oil || show_sand || show_chem || show_cont || show_agri || show_iron || show_coal || show_metal) ? 'All other goods' : 'All goods')",
+          "as": "group"
+        },
+        {
+          "aggregate": [
+            {
+              "op": "sum",
+              "field": "million_tonnes",
+              "as": "million_tonnes"
+            }
+          ],
+          "groupby": [
+            "year",
+            "group"
+          ]
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "sum",
+              "field": "million_tonnes",
+              "as": "total"
+            }
+          ],
+          "groupby": [
+            "year"
+          ]
+        },
+        {
+          "calculate": "datum.million_tonnes / datum.total",
+          "as": "share"
+        },
+        {
+          "description": "Stack order: ticked segments from the bottom, grey remainder on top",
+          "calculate": "indexof([\"Mineral oil products\", \"Sands, stones, gravel\", \"Chemicals\", \"Container\", \"Agricultural and food products\", \"Iron ore\", \"Coal\", \"Metals\"], datum.group) >= 0 ? indexof([\"Mineral oil products\", \"Sands, stones, gravel\", \"Chemicals\", \"Container\", \"Agricultural and food products\", \"Iron ore\", \"Coal\", \"Metals\"], datum.group) : 99",
+          "as": "stack_order"
+        }
+      ],
       "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [
+              2014,
+              2025
+            ],
+            "nice": false,
+            "zero": false
+          },
+          "axis": {
+            "format": "d",
+            "tickMinStep": 1,
+            "tickCount": 12,
+            "grid": false
+          }
+        },
         "y": {
           "field": "million_tonnes",
           "type": "quantitative",
-          "aggregate": "sum",
           "stack": "zero",
+          "title": "Freight (million tonnes)",
           "axis": {
-            "title": "Freight volume (million tonnes)",
-            "gridColor": "#ece5dc",
-            "domain": false,
-            "ticks": false,
-            "labelColor": "#6b6259",
-            "titleColor": "#6b6259"
+            "tickCount": 6,
+            "gridColor": "#eeeeee",
+            "titlePadding": 8
           }
         },
+        "order": {
+          "field": "stack_order",
+          "type": "quantitative"
+        },
         "color": {
-          "field": "segment",
+          "field": "group",
           "type": "nominal",
           "title": null,
-          "sort": [
-            "Mineral oil products",
-            "Sands, stones, gravel",
-            "Chemicals",
-            "Container",
-            "Agricultural and food products",
-            "Iron ore",
-            "Coal",
-            "Metals"
-          ],
           "scale": {
+            "domain": [
+              "Mineral oil products",
+              "Sands, stones, gravel",
+              "Chemicals",
+              "Container",
+              "Agricultural and food products",
+              "Iron ore",
+              "Coal",
+              "Metals",
+              "All other goods",
+              "All goods"
+            ],
             "range": [
               "#0276cb",
               "#dba3bb",
@@ -106,84 +201,59 @@
               "#d2371a",
               "#edd0a3",
               "#9d034d",
-              "#eeb5a9"
+              "#eeb5a9",
+              "#cfc8c0",
+              "#cfc8c0"
             ]
           },
-          "legend": {
-            "orient": "bottom",
-            "columns": 4,
-            "symbolType": "square",
-            "labelLimit": 0,
-            "columnPadding": 24,
-            "labelColor": "#2a2520"
-          }
-        },
-        "order": {
-          "field": "stack_order",
-          "type": "quantitative",
-          "sort": "ascending"
-        },
-        "tooltip": [
-          {
-            "field": "year",
-            "type": "ordinal",
-            "title": "Year"
-          },
-          {
-            "field": "segment",
-            "type": "nominal",
-            "title": "Goods segment"
-          },
-          {
-            "field": "million_tonnes",
-            "type": "quantitative",
-            "aggregate": "sum",
-            "title": "Volume (million tonnes)",
-            "format": ".1f"
-          },
-          {
-            "field": "total",
-            "type": "quantitative",
-            "aggregate": "max",
-            "title": "All segments (million tonnes)",
-            "format": ".1f"
-          }
-        ]
-      }
-    },
-    {
-      "transform": [
-        {
-          "aggregate": [
-            {
-              "op": "max",
-              "field": "total",
-              "as": "total"
-            }
-          ],
-          "groupby": [
-            "year"
-          ]
+          "legend": null
         }
-      ],
-      "mark": {
-        "type": "text",
-        "baseline": "bottom",
-        "dy": -4,
-        "fontSize": 10,
-        "color": "#6b6259"
       },
-      "encoding": {
-        "y": {
-          "field": "total",
-          "type": "quantitative"
+      "layer": [
+        {
+          "mark": {
+            "type": "area",
+            "opacity": 0.95,
+            "stroke": "#ffffff",
+            "strokeWidth": 1
+          }
         },
-        "text": {
-          "field": "total",
-          "type": "quantitative",
-          "format": ".0f"
+        {
+          "description": "Invisible points on each area's top edge, for the tooltips",
+          "mark": {
+            "type": "circle",
+            "size": 400,
+            "opacity": 0
+          },
+          "encoding": {
+            "tooltip": [
+              {
+                "field": "group",
+                "type": "nominal",
+                "title": "Goods"
+              },
+              {
+                "field": "year",
+                "type": "quantitative",
+                "title": "Year",
+                "format": "d"
+              },
+              {
+                "field": "million_tonnes",
+                "type": "quantitative",
+                "title": "Million tonnes",
+                "format": ".1f"
+              },
+              {
+                "field": "share",
+                "type": "quantitative",
+                "title": "Share of all freight",
+                "format": ".0%"
+              }
+            ]
+          }
         }
-      }
+      ]
     }
   ],
   "config": {

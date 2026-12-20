@@ -50,7 +50,7 @@
                 <h1>When Germany's economy runs dry</h1>
                 <h3>The economic implications of low water levels on the Rhine river</h3>
                 <p class="byline">
-                    Roger Schneider | PP434 Automated Data Visualisation for Policymaking |
+                    by Roger Schneider |
                     <a href="https://www.linkedin.com/in/roger-s-7a3066221/">LinkedIn</a> |
                     <a href="https://github.com/roger-schneider">GitHub</a> |
                     <a href="https://github.com/roger-schneider/roger-schneider.github.io">Repository</a>
@@ -60,16 +60,17 @@
     </header>
 
     <main>
-        <p class="hero-caption">
-            The Rhine valley at Kaub from space (about 12 &times; 4&nbsp;km, north up).
-            Contains modified Copernicus Sentinel data 2025, 2026 (Sentinel-2 L2A via <a href="https://earth-search.aws.element84.com/v1">Earth Search</a>);
-            prepared in <a href="https://github.com/roger-schneider/roger-schneider.github.io/blob/main/project/satellite.ipynb">project/satellite.ipynb</a>.
+        <p>
+        <b>Originating in the Swiss Alps,</b> the Rhine River stretches past Liechtenstein, through southern and western Germany before it reaches the Netherlands, where it diverges and finally flows into the North Sea. 
+        About 880 kilometres of the 1,233 kilometres are passable for passenger transport and cargo shipping, making the Rhine Europe’s most important river for inland navigation. 
         </p>
-
+        <p>
+        Key ports in Germany include Ludwigshafen, Cologne and Duisburg. 
+        The map below shows the location of important gauges along the Rhine River. Hover for live water readings, updated every 15 minutes.
+        </p>
         <!-- Charts: add one <figure> per chart (5-8 in total), placed wherever they fit the text. -->
         <!-- The id must match an entry in the "charts" list in the script at the bottom. -->
         <section id="charts">
-            <h2>Preliminary Charts</h2>
             <figure id="chart1"><div class="placeholder">Chart 1</div></figure>
             <p class="chart-source">
                 Sources: water levels live from the <a href="https://www.pegelonline.wsv.de/webservice/dokuRestapi">PEGELONLINE REST API</a> (WSV);
@@ -77,19 +78,58 @@
                 river from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.
                 Geodata prepared in <a href="https://github.com/roger-schneider/roger-schneider.github.io/blob/main/project/rhine.ipynb">project/rhine.ipynb</a> (section 2).
             </p>
-            <div id="chart2_controls" class="chart-controls"></div>
+        <div class="rhine-sep" role="separator"><img src="project/project_data/clean/separators/rhine_1.svg" alt=""></div>
+        <p>
+        <b>Kaub is a key bottleneck.</b>
+        Water levels at this section are usually low and its geographical features make it particularly difficult to navigate.
+        </p>
+        <p>
+        The record drought during of 2026 drastically demonstrated what happens when the Rhine becomes unpassable due to low water.
+        From July to November, average water levels at Kaub were below the low-water mark for 18 consecutive weeks.
+        On October 1st, the gauge reported a record negative water level of -6 centimetres.
+        Shipping became temporarily impossible.
+        </p>
+        <p>
+        The summer of 2026 turned out to be particularly bad, even compared to the dramatic droughts of 2018 and 2022.
+        The chart below shows daily mean water levels for each year between 2000 and 2026. Click to highlight previous low-water years and compare different gauges.
+        </p>
             <figure id="chart2"><div class="placeholder">Chart 2</div></figure>
+            <div id="chart2_controls" class="chart-controls"></div>
             <p class="chart-source">
                 Source: daily means of 15-minute water levels from <a href="https://pegelonline.wsv.de/gast/pegeltabelle">PEGELONLINE</a> (WSV), 1 Jan 2000 to the download date;
                 low-water marks (GlW) from the <a href="https://www.pegelonline.wsv.de/webservice/dokuRestapi">PEGELONLINE REST API</a>.
                 Cleaned in <a href="https://github.com/roger-schneider/roger-schneider.github.io/blob/main/project/rhine.ipynb">project/rhine.ipynb</a> (sections 1 and 3).
             </p>
+        <div class="rhine-sep" role="separator"><img src="project/project_data/clean/separators/rhine_2.svg" alt=""></div>
+        <p>
+        <b>The Rhine remains Germany’s most important waterway,</b> although the total freight volume has declined in the past decade.
+        Large industrial, chemical and pharmaceutical companies like thyssenkrupp, Covestro, BASF, and Shell have plants along the river, relying on the Rhine to get raw materials for their production.
+        </p>
+        <p>
+        In 2025, about 267 million tons of goods were shipped on the Rhine River.
+        Minerals and oil products account for the largest share, followed by sands, stones and gravel and chemicals.
+        The volume of coal almost halved in the past ten years as Germany has been shifting towards gas and renewable energy sources.
+        </p>
+        <p>
+        Toggle below to select and de-select different freight categories.
+        </p>
             <figure id="chart3"><div class="placeholder">Chart 3</div></figure>
+            <div id="chart3_controls" class="chart-controls"></div>
             <p class="chart-source">
                 Source: <a href="https://inland-navigation-market.org/statistischer-anhang/?lang=de">CCNR Market Observation, statistical annex</a>, Table 1
                 (CCNR analysis based on Destatis and Rijkswaterstaat); container volumes are the weight of the cargo inside the containers.
                 Scraped in <a href="https://github.com/roger-schneider/roger-schneider.github.io/blob/main/project/rhine.ipynb">project/rhine.ipynb</a> (section 4).
             </p>
+        <div class="rhine-sep" role="separator"><img src="project/project_data/clean/separators/rhine_3.svg" alt=""></div>
+        <p>
+        <b>The impact of low-water periods on inland cargo shipping has been severe.</b>
+        In August 2026, the water level at Kaub was below its low water mark every day. 
+        The entire freight volume on German waterways dropped to 8.7 million tonnes that month. 
+        The droughts in 2018 and 2022 show a similar pattern, although weaker.
+        </p>
+        <p>
+        Note that the chart below maps low-water months recorded at Kaub to the total freight volume on all German waterways, because the Federal Statistical Office does not provide monthly freight data for individual rivers.
+        </p>
             <figure id="chart4" class="scroll-x"><div class="placeholder">Chart 4</div></figure>
             <p class="chart-source">
                 Sources: goods carried on all German inland waterways from Destatis, <a href="https://www-genesis.destatis.de/datenbank/online">GENESIS-Online</a> table 46321-0002
@@ -99,13 +139,39 @@
             </p>
         </section>
 
-        <!-- Button to the coding challenges page -->
-        <div class="cta">
-            <a class="button" href="portfolio/">View my coding challenges &rarr;</a>
-        </div>
-
-        <footer>
-            Data and code: <a href="https://github.com/roger-schneider/roger-schneider.github.io">github.com/roger-schneider/roger-schneider.github.io</a>
+        <div class="rhine-sep" role="separator"><img src="project/project_data/clean/separators/rhine_4.svg" alt=""></div>
+        <!-- Live ship positions at Kaub: VesselFinder's free embedded map, centred on the same spot as the hero satellite images
+             (50.085 N, 7.765 E; zoom 13 shows roughly the hero's 12 x 4 km). VesselFinder's embed terms (vesselfinder.com/embed):
+             use only the official code and documented settings below, keep its branding, attribution and links visible and working,
+             and do not extract or store data from the map. So: no changes to the script itself and nothing drawn over the map.
+             The figure only widens to the full page width (style.css, .live-ships); the map fills it through its documented width="100%". -->
+        <p>
+        The map below shows ships on the Rhine at Kaub right now, the same stretch of river as the satellite images at the top of this page.
+        </p>
+        <figure class="live-ships">
+            <script type="text/javascript">
+                // Map appearance
+                var width = "100%";        // width in pixels or percentage
+                var height = "450";        // height in pixels
+                var latitude = "50.085";   // center latitude in decimal degrees
+                var longitude = "7.765";   // center longitude in decimal degrees
+                var zoom = "13";           // initial zoom (between 3 and 18)
+                var names = true;          // always show ship names (defaults to false)
+            </script>
+            <script type="text/javascript" src="https://www.vesselfinder.com/aismap.js"></script>
+        </figure>
+        <!-- Page footer in Rhine blue, flush with the bottom of the ship map and as wide as it (style.css, .site-footer) -->
+        <footer class="site-footer">
+            <div class="inner">
+                <a class="button" href="portfolio/">View my coding challenges &rarr;</a>
+                <p>
+                    Live vessel positions (AIS) from <a href="https://www.vesselfinder.com">VesselFinder</a>, embedded with their free map under the
+                    <a href="https://www.vesselfinder.com/embed">embedded map terms of use</a>.
+                </p>
+                <p>
+                    Data and code: <a href="https://github.com/roger-schneider/roger-schneider.github.io">github.com/roger-schneider/roger-schneider.github.io</a>
+                </p>
+            </div>
         </footer>
     </main>
 
@@ -152,7 +218,7 @@
         const charts = [
             { id: "#chart1", spec: "charts/chart1_gauge_map.json", refreshMinutes: 15 },  // live gauge map (PEGELONLINE API)
             { id: "#chart2", spec: "charts/chart2_yearly_levels.json", options: { bind: "#chart2_controls" } },  // dropdown goes above the chart
-            { id: "#chart3", spec: "charts/chart3_freight_by_goods.json" },  // freight by goods segment (CCNR, scraped)
+            { id: "#chart3", spec: "charts/chart3_freight_by_goods.json", options: { bind: "#chart3_controls" } },  // freight by goods segment (CCNR, scraped); same chart as CC9, tick boxes go below
             { id: "#chart4", spec: "charts/chart4_freight_lowwater.json" },  // monthly freight vs low-water days (Destatis API + PEGELONLINE)
         ];
 
