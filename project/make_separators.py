@@ -12,7 +12,7 @@ import json
 import math
 import os
 
-N_SECTIONS = 4                      # one per separator on project.html (below charts 1 to 4)
+N_SECTIONS = 6                      # one per separator on project.html (below charts 1 to 6)
 BASEL = (7.59, 47.56)               # lon, lat: where the Rhine leaves Switzerland and becomes German-navigable
 COLOUR = "#0276cb"                  # the river's blue in the map chart and the favicon
 SVG_HEIGHT = 300                    # drawing units; the page scales the SVG to fit

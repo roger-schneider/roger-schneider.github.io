@@ -81,7 +81,8 @@
         <div class="rhine-sep" role="separator"><img src="project/project_data/clean/separators/rhine_1.svg" alt=""></div>
         <p>
         <b>Kaub is a key bottleneck.</b>
-        Water levels at this section are usually low and its geographical features make it particularly difficult to navigate.
+        All freight shipped from the seaports at the North Sea to the industrial south-west of Germany needs to pass this critical section.
+        The draught at Kaub is usually shallow and its geographical features make it particularly difficult to navigate.
         </p>
         <p>
         The record drought during of 2026 drastically demonstrated what happens when the Rhine becomes unpassable due to low water.
@@ -91,7 +92,7 @@
         </p>
         <p>
         The summer of 2026 turned out to be particularly bad, even compared to the dramatic droughts of 2018 and 2022.
-        The chart below shows daily mean water levels for each year between 2000 and 2026. Click to highlight previous low-water years and compare different gauges.
+        The chart below shows daily mean water levels for each year from 2000 to 2026. Click to highlight previous low-water years and select different gauges.
         </p>
             <figure id="chart2"><div class="placeholder">Chart 2</div></figure>
             <div id="chart2_controls" class="chart-controls"></div>
@@ -123,7 +124,7 @@
         <div class="rhine-sep" role="separator"><img src="project/project_data/clean/separators/rhine_3.svg" alt=""></div>
         <p>
         <b>The impact of low-water periods on inland cargo shipping has been severe.</b>
-        In August 2026, the water level at Kaub was below its low water mark every day. 
+        In August 2026, the water level at Kaub was below the low water mark every day. 
         The entire freight volume on German waterways dropped to 8.7 million tonnes that month. 
         The droughts in 2018 and 2022 show a similar pattern, although weaker.
         </p>
@@ -137,16 +138,70 @@
                 (<a href="https://pegelonline.wsv.de/gast/pegeltabelle">PEGELONLINE</a>, WSV) below the current low-water mark (GlW, 77 cm).
                 Prepared in <a href="https://github.com/roger-schneider/roger-schneider.github.io/blob/main/project/rhine.ipynb">project/rhine.ipynb</a> (sections 5 and 6).
             </p>
+        <div class="rhine-sep" role="separator"><img src="project/project_data/clean/separators/rhine_4.svg" alt=""></div>
+        <p>
+        <b>Low water also slows down German industry.</b>
+        Following a simplified version of the approach by <a href="https://doi.org/10.1515/ger-2022-0077">Ademmer, Jannsen and Meuchelböck (2023)</a>,
+        I estimated how monthly growth in industrial production responds to the number of low-water days at Kaub between 2000 and 2026,
+        taking into account the world economy and the COVID-19 slump.
+        A month with 30 low-water days lowers German industrial output by about 0.8% (the study finds about 1%).
+        The losses are largest in industries whose raw materials travel by ship, such as refineries and chemicals.
+        Printing, which hardly relies on inland shipping, shows no effect.
+        </p>
+        <p>
+        Note that only the filled dots are statistically significant at the 5% level. The effect on industry as a whole is significant at the 10% level.
+        </p>
+            <figure id="chart5"><div class="placeholder">Chart 5</div></figure>
+            <p class="chart-source">
+                Sources: production index (calendar and seasonally adjusted) from Destatis, <a href="https://www-genesis.destatis.de/datenbank/online">GENESIS-Online</a> tables 42153-0001 and 42153-0002
+                (Data licence Germany – attribution – 2.0), via the GENESIS API; world industrial production from the <a href="https://www.cpb.nl/en/world-trade-monitor">CPB World Trade Monitor</a>;
+                low-water days at Kaub from <a href="https://pegelonline.wsv.de/gast/pegeltabelle">PEGELONLINE</a> (WSV). OLS regressions with robust standard errors, March 2000 to September 2026.
+                Estimated in <a href="https://github.com/roger-schneider/roger-schneider.github.io/blob/main/project/rhine.ipynb">project/rhine.ipynb</a> (sections 7 and 8).
+            </p>
+        <div class="rhine-sep" role="separator"><img src="project/project_data/clean/separators/rhine_5.svg" alt=""></div>
+        <p>
+        <b>The 2026 drought has already cost as much as 2018.</b>
+        Feeding the actual low-water days of each drought into the estimated model shows how far industrial production fell below where it would have been without low water.
+        In 2018, output was about 1.1% lower at the worst point. In 2026, the loss reached the same size by September, and with the Rhine still below the low-water mark in November, it is not over yet.
+        Once the water returns, production recovers within about two months.
+        </p>
+            <figure id="chart6"><div class="placeholder">Chart 6</div></figure>
+            <p class="chart-source">
+                Model simulation based on the regression behind Chart 5 and the actual low-water days at Kaub per month, after Figure 3 of
+                <a href="https://doi.org/10.1515/ger-2022-0077">Ademmer, Jannsen and Meuchelböck (2023)</a>.
+                Computed in <a href="https://github.com/roger-schneider/roger-schneider.github.io/blob/main/project/rhine.ipynb">project/rhine.ipynb</a> (section 8).
+            </p>
         </section>
 
-        <div class="rhine-sep" role="separator"><img src="project/project_data/clean/separators/rhine_4.svg" alt=""></div>
+        <div class="rhine-sep" role="separator"><img src="project/project_data/clean/separators/rhine_6.svg" alt=""></div>
+        <!-- About the data: collapsed by default (style.css, .about-data) -->
+        <details class="about-data">
+            <summary>About the Data</summary>
+            <p>
+            All data processing is documented in <a href="https://github.com/roger-schneider/roger-schneider.github.io/blob/main/project/rhine.ipynb">project/rhine.ipynb</a>;
+            the required Python packages are listed in <a href="https://github.com/roger-schneider/roger-schneider.github.io/blob/main/requirements.txt">requirements.txt</a>.
+            </p>
+            <p>
+            Water levels are 15-minute readings from <a href="https://pegelonline.wsv.de/gast/pegeltabelle">PEGELONLINE</a> (January 2000 to November 2026), downloaded manually and averaged per day.
+            A low-water day is a day on which the daily mean at Kaub is below the low-water mark of 77 cm.
+            </p>
+            <p>
+            Freight volumes come from Destatis (monthly, all German waterways) and the CCNR (yearly, Rhine only, by goods).
+            Production indices are also taken from Destatis, world industrial production and trade from the CPB World Trade Monitor.
+            </p>
+            <p>
+            Note that the Destatis API requires a free personal token, saved as project/destatis_token.txt, and that the link to the CPB file changes every month.
+            The regressions simplify the study design of Ademmer et al. (2023) and cover March 2000 to September 2026.
+            Live gauge readings and ship positions are not stored.
+            </p>
+        </details>
         <!-- Live ship positions at Kaub: VesselFinder's free embedded map, centred on the same spot as the hero satellite images
              (50.085 N, 7.765 E; zoom 13 shows roughly the hero's 12 x 4 km). VesselFinder's embed terms (vesselfinder.com/embed):
              use only the official code and documented settings below, keep its branding, attribution and links visible and working,
              and do not extract or store data from the map. So: no changes to the script itself and nothing drawn over the map.
              The figure only widens to the full page width (style.css, .live-ships); the map fills it through its documented width="100%". -->
         <p>
-        The map below shows ships on the Rhine at Kaub right now, the same stretch of river as the satellite images at the top of this page.
+        <b>Which ships are passing Kaub right now?</b> Use the embedded <a href="https://www.vesselfinder.com/embed">Vessel Finder</a> map below to observe live ship positions (AIS data). 
         </p>
         <figure class="live-ships">
             <script type="text/javascript">
@@ -163,13 +218,38 @@
         <!-- Page footer in Rhine blue, flush with the bottom of the ship map and as wide as it (style.css, .site-footer) -->
         <footer class="site-footer">
             <div class="inner">
-                <a class="button" href="portfolio/">View my coding challenges &rarr;</a>
-                <p>
-                    Live vessel positions (AIS) from <a href="https://www.vesselfinder.com">VesselFinder</a>, embedded with their free map under the
-                    <a href="https://www.vesselfinder.com/embed">embedded map terms of use</a>.
-                </p>
-                <p>
-                    Data and code: <a href="https://github.com/roger-schneider/roger-schneider.github.io">github.com/roger-schneider/roger-schneider.github.io</a>
+                <div class="footer-cols">
+                    <div>
+                        <h4>When Germany's economy runs dry</h4>
+                        <p>
+                            A data project on low water on the Rhine and its economic effects,
+                            written for PP434 at the London School of Economics, Autumn Term 2026.
+                        </p>
+                        <p>
+                            by Roger Schneider<br>
+                            <a href="https://www.linkedin.com/in/roger-s-7a3066221/">LinkedIn</a> &middot;
+                            <a href="https://github.com/roger-schneider">GitHub</a>
+                        </p>
+                        <a class="button" href="portfolio/">View my coding challenges &rarr;</a>
+                    </div>
+                    <div>
+                        <h4>Data sources</h4>
+                        <ul>
+                            <li>Water levels: <a href="https://www.pegelonline.wsv.de/webservice/dokuRestapi">PEGELONLINE</a> (WSV)</li>
+                            <li>Freight and production: <a href="https://www-genesis.destatis.de/datenbank/online">Destatis GENESIS</a></li>
+                            <li>Rhine freight by goods: <a href="https://inland-navigation-market.org/statistischer-anhang/?lang=de">CCNR Market Observation</a></li>
+                            <li>World economy: <a href="https://www.cpb.nl/en/world-trade-monitor">CPB World Trade Monitor</a></li>
+                            <li>Satellite images: Copernicus Sentinel data</li>
+                            <li>Maps: <a href="https://gisco-services.ec.europa.eu/distribution/v2/">Eurostat GISCO</a> (© EuroGeographics), <a href="https://www.naturalearthdata.com/">Natural Earth</a></li>
+                            <li>Live ship positions: VesselFinder <a href="https://www.vesselfinder.com/embed"> (terms of use)</a></li>
+                            <li>Study design after <a href="https://doi.org/10.1515/ger-2022-0077">Ademmer, Jannsen and Meuchelböck (2023)</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="footer-bottom">
+                    Data and code: <a href="https://github.com/roger-schneider/roger-schneider.github.io">GitHub repository</a> &middot;
+                    <a href="https://github.com/roger-schneider/roger-schneider.github.io/blob/main/project/rhine.ipynb">project/rhine.ipynb</a> &middot;
+                    Last updated December 2026
                 </p>
             </div>
         </footer>
@@ -220,6 +300,8 @@
             { id: "#chart2", spec: "charts/chart2_yearly_levels.json", options: { bind: "#chart2_controls" } },  // dropdown goes above the chart
             { id: "#chart3", spec: "charts/chart3_freight_by_goods.json", options: { bind: "#chart3_controls" } },  // freight by goods segment (CCNR, scraped); same chart as CC9, tick boxes go below
             { id: "#chart4", spec: "charts/chart4_freight_lowwater.json" },  // monthly freight vs low-water days (Destatis API + PEGELONLINE)
+            { id: "#chart5", spec: "charts/chart5_industry_effects.json" },  // regression: effect of low water on production by industry
+            { id: "#chart6", spec: "charts/chart6_lowwater_scenarios.json" },  // simulated production in the 2018, 2022 and 2026 low-water periods
         ];
 
         for (const chart of charts) {

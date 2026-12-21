@@ -579,7 +579,8 @@ html, body { overflow-x: clip; }
 }
 
 /* Project page footer: full-width band in Rhine blue (--accent of the heatwave palette), directly under the ship map */
-figure.live-ships { margin-bottom: 0; }
+figure.live-ships { margin-bottom: 0; line-height: 0; }   /* line-height 0: no text-line space around the map */
+figure.live-ships iframe { display: block; }              /* an inline iframe leaves a few px gap below it */
 main:has(> footer.site-footer) { padding-bottom: 0; }   /* no white gap under the band */
 footer.site-footer {
   width: 100vw;
@@ -601,3 +602,38 @@ footer.site-footer .button {                 /* white button on the blue band */
   margin-bottom: 10px;
 }
 footer.site-footer .button:hover { background: var(--accent-tint); }
+
+/* "About the Data" drop-down on the project page (collapsed by default) */
+details.about-data {
+  margin: 1.6em 0;
+  border: 1px solid var(--border-strong, #cfc5b9);
+  border-radius: 8px;
+  padding: 0 18px;
+}
+details.about-data summary {
+  cursor: pointer;
+  padding: 14px 0;
+  font-weight: bold;
+  color: var(--accent);
+  list-style: none;
+}
+details.about-data summary::-webkit-details-marker { display: none; }
+details.about-data summary::after { content: " +"; }
+details.about-data[open] summary::after { content: " \2212"; }
+details.about-data summary:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-ring); border-radius: 4px; }
+details.about-data p { margin: 0 0 1em; font-size: 0.95em; }
+
+/* Project footer: two columns (about + data sources), stacked on small screens */
+footer.site-footer .footer-cols { display: grid; grid-template-columns: 1fr 1.4fr; gap: 32px; }
+@media (max-width: 640px) { footer.site-footer .footer-cols { grid-template-columns: 1fr; gap: 8px; } }
+footer.site-footer h4 { margin: 0 0 4px; font-size: 1.05em; color: #fff; }
+footer.site-footer ul { margin: 14px 0 0; padding-left: 1.1em; }
+footer.site-footer li { margin: 0 0 6px; }
+footer.site-footer .button { margin-top: 18px; }
+footer.site-footer .footer-bottom {
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: 0.9em;
+  opacity: 0.9;
+}

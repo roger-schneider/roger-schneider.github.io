@@ -1,0 +1,247 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Chart 5: estimated effect of a month with 30 low-water days at Kaub on the monthly growth of German production, by industry, with 95% confidence intervals. OLS regressions following Ademmer, Jannsen and Meuchelböck (2023), estimated in project/rhine.ipynb (section 8).",
+  "data": {
+    "url": "project/project_data/clean/chart5_industry_effects.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "effect_30d": "number",
+        "ci_low": "number",
+        "ci_high": "number",
+        "p_value": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "calculate": "datum.headline === 'True' || datum.headline === true ? 'All industry' : datum.industry",
+      "as": "label"
+    },
+    {
+      "calculate": "datum.ci_high < 0 ? 'Significant' : 'Not significant'",
+      "as": "significance"
+    },
+    {
+      "calculate": "format(datum.effect_30d, '+.1f') + '%'",
+      "as": "effect_label"
+    },
+    {
+      "calculate": "format(datum.ci_low, '+.1f') + ' to ' + format(datum.ci_high, '+.1f') + '%'",
+      "as": "ci_label"
+    }
+  ],
+  "title": {
+    "text": "Chemicals and refineries take the biggest hit from low water",
+    "subtitle": [
+      "Estimated change in monthly production growth in a month with 30 low-water days at Kaub, in percent.",
+      "Lines: 95% confidence interval. Filled dots: significantly below zero. Germany, 2000–2026."
+    ],
+    "anchor": "start",
+    "fontSize": 14,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#6b6259"
+  },
+  "width": "container",
+  "height": 260,
+  "encoding": {
+    "y": {
+      "field": "label",
+      "type": "nominal",
+      "sort": {
+        "field": "effect_30d",
+        "op": "min",
+        "order": "ascending"
+      },
+      "axis": {
+        "title": null,
+        "domain": false,
+        "ticks": false,
+        "labelColor": "#2a2520",
+        "labelFontSize": 12,
+        "labelPadding": 8,
+        "labelFontWeight": {
+          "condition": {
+            "test": "datum.value === 'All industry'",
+            "value": "bold"
+          },
+          "value": "normal"
+        }
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "color": "#6b6259",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "x": {
+          "datum": 0
+        },
+        "y": null
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 2.5,
+        "strokeCap": "round"
+      },
+      "encoding": {
+        "x": {
+          "field": "ci_low",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -6.5,
+              2
+            ]
+          },
+          "axis": {
+            "title": "Change in production growth (percent)",
+            "format": "+d",
+            "gridColor": "#ece5dc",
+            "domain": false,
+            "ticks": false,
+            "labelColor": "#6b6259",
+            "titleColor": "#6b6259",
+            "values": [
+              -6,
+              -4,
+              -2,
+              0,
+              2
+            ],
+            "labelExpr": "datum.value === 0 ? '0' : datum.label"
+          }
+        },
+        "x2": {
+          "field": "ci_high"
+        },
+        "color": {
+          "field": "significance",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Significant",
+              "Not significant"
+            ],
+            "range": [
+              "#d2371a",
+              "#c9bfb3"
+            ]
+          },
+          "legend": null
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 90,
+        "stroke": "#d2371a",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "effect_30d",
+          "type": "quantitative"
+        },
+        "fill": {
+          "field": "significance",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Significant",
+              "Not significant"
+            ],
+            "range": [
+              "#d2371a",
+              "#fdf9f6"
+            ]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "industry",
+            "type": "nominal",
+            "title": "Industry"
+          },
+          {
+            "field": "effect_label",
+            "type": "nominal",
+            "title": "Effect of 30 low-water days"
+          },
+          {
+            "field": "ci_label",
+            "type": "nominal",
+            "title": "95% confidence interval"
+          },
+          {
+            "field": "p_value",
+            "type": "quantitative",
+            "title": "p-value",
+            "format": ".3f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "baseline": "bottom",
+        "dy": -7,
+        "fontSize": 11,
+        "color": "#2a2520"
+      },
+      "encoding": {
+        "x": {
+          "field": "effect_30d",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "effect_label"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "bottom",
+        "dx": 4,
+        "y": 0,
+        "dy": -4,
+        "fontSize": 11,
+        "color": "#6b6259",
+        "text": "no effect"
+      },
+      "encoding": {
+        "x": {
+          "datum": 0
+        },
+        "y": null
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "background": "#fdf9f6",
+    "title": {
+      "color": "#2a2520"
+    }
+  }
+}

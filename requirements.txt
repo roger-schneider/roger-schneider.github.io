@@ -11,3 +11,4 @@ ipykernel==7.4.0
 rasterio==1.5.2
 pillow==12.3.0
 scikit-learn==1.10.0
+statsmodels==0.15.0

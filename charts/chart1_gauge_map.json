@@ -250,6 +250,7 @@
           "mark": {
             "type": "text",
             "fontSize": 11,
+            "fontWeight": "bold",
             "color": "#2a2520",
             "align": "right",
             "dx": -10,

@@ -1,0 +1,293 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Chart 6: simulated level of German industrial production during the 2018, 2022 and 2026 low-water periods, relative to a path without low water, using the actual low-water days at Kaub per month and the coefficients estimated in project/rhine.ipynb (section 8), after Figure 3 of Ademmer, Jannsen and Meuchelböck (2023).",
+  "data": {
+    "url": "project/project_data/clean/chart6_lowwater_scenarios.csv"
+  },
+  "transform": [
+    {
+      "calculate": "datum.level - 100",
+      "as": "effect_pct"
+    },
+    {
+      "calculate": "'' + datum.episode",
+      "as": "episode"
+    },
+    {
+      "calculate": "timeFormat(toDate(datum.date), '%b %Y')",
+      "as": "month_label"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "min",
+          "field": "effect_pct",
+          "as": "episode_min"
+        }
+      ],
+      "groupby": [
+        "episode"
+      ]
+    },
+    {
+      "calculate": "datum.episode + ': ' + format(datum.episode_min, '+.1f') + '%'",
+      "as": "min_label"
+    }
+  ],
+  "title": {
+    "text": "Each low-water period cost German industry up to about 1% of output",
+    "subtitle": [
+      "Simulated industrial production compared with a path without low water, in percent, from the month before low water began.",
+      "Based on the actual low-water days at Kaub each month and the estimated model. 2026 ends in October (latest complete month)."
+    ],
+    "anchor": "start",
+    "fontSize": 14,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#6b6259"
+  },
+  "width": "container",
+  "height": 300,
+  "encoding": {
+    "x": {
+      "field": "month_number",
+      "type": "quantitative",
+      "scale": {
+        "domain": [
+          0,
+          11
+        ],
+        "nice": false
+      },
+      "axis": {
+        "title": "Months since the month before low water began",
+        "values": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "grid": false,
+        "domainColor": "#b5ab9f",
+        "tickColor": "#b5ab9f",
+        "labelColor": "#6b6259",
+        "titleColor": "#6b6259"
+      }
+    },
+    "y": {
+      "field": "effect_pct",
+      "type": "quantitative",
+      "scale": {
+        "domain": [
+          -1.4,
+          0.4
+        ]
+      },
+      "axis": {
+        "title": "Industrial production vs. no low water (%)",
+        "format": "+.1f",
+        "values": [
+          -1.2,
+          -0.8,
+          -0.4,
+          0,
+          0.4
+        ],
+        "gridColor": "#ece5dc",
+        "domain": false,
+        "ticks": false,
+        "labelColor": "#6b6259",
+        "titleColor": "#6b6259",
+        "labelExpr": "datum.value === 0 ? '0' : datum.label"
+      }
+    },
+    "color": {
+      "field": "episode",
+      "type": "nominal",
+      "scale": {
+        "domain": [
+          "2018",
+          "2022",
+          "2026"
+        ],
+        "range": [
+          "#ce8308",
+          "#d2371a",
+          "#0276cb"
+        ]
+      },
+      "legend": null
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "color": "#6b6259",
+        "strokeDash": [
+          4,
+          3
+        ],
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "y": {
+          "datum": 0
+        },
+        "x": null,
+        "color": null
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "bottom",
+        "dy": -4,
+        "fontSize": 11,
+        "color": "#6b6259",
+        "text": "without low water"
+      },
+      "encoding": {
+        "y": {
+          "datum": 0
+        },
+        "x": {
+          "datum": 11
+        },
+        "color": null
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "strokeWidth": 2.5,
+        "interpolate": "monotone"
+      }
+    },
+    {
+      "params": [
+        {
+          "name": "hover",
+          "select": {
+            "type": "point",
+            "fields": [
+              "episode",
+              "month_number"
+            ],
+            "nearest": true,
+            "on": "pointerover",
+            "clear": "pointerout"
+          }
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "stroke": "#fdf9f6",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "size": {
+          "condition": {
+            "param": "hover",
+            "empty": false,
+            "value": 110
+          },
+          "value": 30
+        },
+        "tooltip": [
+          {
+            "field": "episode",
+            "type": "nominal",
+            "title": "Low-water period"
+          },
+          {
+            "field": "month_label",
+            "type": "nominal",
+            "title": "Month"
+          },
+          {
+            "field": "low_water_days",
+            "type": "quantitative",
+            "title": "Low-water days at Kaub"
+          },
+          {
+            "field": "effect_pct",
+            "type": "quantitative",
+            "title": "Production vs. no low water (%)",
+            "format": "+.2f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.effect_pct === datum.episode_min && datum.episode !== '2026'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "dx": 6,
+        "dy": 4,
+        "fontSize": 11,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "text": {
+          "field": "min_label"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.effect_pct === datum.episode_min && datum.episode === '2026'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "baseline": "top",
+        "dx": 0,
+        "dy": 8,
+        "fontSize": 11,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "text": {
+          "field": "min_label"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "background": "#fdf9f6",
+    "title": {
+      "color": "#2a2520"
+    }
+  }
+}
