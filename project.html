@@ -9,6 +9,7 @@
     <title>Project | Roger Schneider</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">   <!-- tab icon: the Rhine in the map chart's blue -->
     <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>   <!-- day/dark mode: set before the page is drawn; charts redraw through themedEmbed() -->
 
     <!-- Vega-Lite libraries for the charts -->
     <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
@@ -23,6 +24,7 @@
             <span class="links">
                 <a href="project.html" class="active">Project</a>
                 <a href="portfolio/">Coding challenges</a>
+                <button class="theme-toggle" type="button" aria-label="Switch day or dark mode"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z"/></svg></button>
             </span>
         </div>
     </nav>
@@ -308,9 +310,9 @@
         for (const chart of charts) {
             if (chart.spec) {
                 const options = { actions: false, ...chart.options };   // options are optional, e.g. { bind: "#id" }
-                vegaEmbed(chart.id, chart.spec, options);
+                themedEmbed(chart.id, chart.spec, options);   // vegaEmbed in the current day/dark mode (theme.js)
                 if (chart.refreshMinutes) {
-                    setInterval(() => vegaEmbed(chart.id, chart.spec, options),
+                    setInterval(() => themedEmbed(chart.id, chart.spec, options),
                                 chart.refreshMinutes * 60 * 1000);
                 }
             }

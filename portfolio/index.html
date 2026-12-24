@@ -10,6 +10,7 @@
     <title>Coding Challenges | Roger Schneider</title>
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">   <!-- same tab icon as the project page -->
     <link rel="stylesheet" href="../style.css">
+    <script src="../theme.js"></script>   <!-- day/dark mode: set before the page is drawn; charts redraw through themedEmbed() -->
 
     <!-- Vega-Lite libraries for the charts -->
     <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
@@ -24,6 +25,7 @@
             <span class="links">
                 <a href="../project.html">Project</a>
                 <a href="./" class="active">Coding challenges</a>
+                <button class="theme-toggle" type="button" aria-label="Switch day or dark mode"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z"/></svg></button>
             </span>
         </div>
     </nav>
@@ -266,7 +268,7 @@
         // Chart backgrounds take the page colour (--bg of the heatwave palette), so no white boxes sit on the cream page.
         // Only the background changes; marks, colours and data stay as in each spec. The CC4 replication keeps
         // its white background, so it still matches the original chart in the frame next to it.
-        const pageBackground = getComputedStyle(document.body).getPropertyValue("--bg").trim();
+        const pageBackground = () => getComputedStyle(document.body).getPropertyValue("--bg").trim();   // read at each draw: it changes with day/dark mode
         const keepWhite = ["#cc4_chart1"];
 
         for (const chart of charts) {
@@ -276,16 +278,16 @@
                     const ownPatch = options.patch;
                     options.patch = vgSpec => {
                         vgSpec = ownPatch ? ownPatch(vgSpec) : vgSpec;
-                        vgSpec.background = pageBackground;
+                        vgSpec.background = pageBackground();
                         // A white plot-area fill ("view": {"fill": "#ffffff"} in the CC2 and CC3 specs) ends up here
                         const fill = vgSpec.encode && vgSpec.encode.update && vgSpec.encode.update.fill;
                         if (fill && ["#ffffff", "#fff", "white"].includes(String(fill.value).toLowerCase())) {
-                            fill.value = pageBackground;
+                            fill.value = pageBackground();
                         }
                         return vgSpec;
                     };
                 }
-                vegaEmbed(chart.id, chart.spec, options);
+                themedEmbed(chart.id, chart.spec, options, keepWhite.includes(chart.id));   // vegaEmbed in the current day/dark mode (theme.js); CC4's replication stays as it is
             }
         }
     </script>

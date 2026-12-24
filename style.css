@@ -225,7 +225,7 @@ figure.frame .chart-wrapper svg {   /* only the chart, not the small "..." menu 
   padding: 7px 12px;
   border: 1px solid var(--border-strong);
   border-radius: 8px;
-  background: #fff;
+  background: var(--surface, #fff);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
   color: var(--muted);
   cursor: pointer;
@@ -269,7 +269,7 @@ figure.frame .chart-wrapper svg {   /* only the chart, not the small "..." menu 
   -webkit-appearance: none;
   font: inherit;
   color: var(--text);
-  background-color: #fff;
+  background-color: var(--surface, #fff);
   /* small chevron drawn with two gradients, so no image file is needed */
   background-image:
     linear-gradient(45deg, transparent 50%, var(--muted) 50%),
@@ -308,7 +308,7 @@ figure.frame .chart-wrapper svg {   /* only the chart, not the small "..." menu 
   padding: 10px 20px;
   border-radius: 6px;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent, #fff);
   font-weight: 600;
 }
 
@@ -368,7 +368,7 @@ figure.frame .chart-wrapper svg {   /* only the chart, not the small "..." menu 
   text-decoration: none;
 }
 .toc a:hover { background: var(--accent-tint); border-color: var(--accent); }
-.toc a[aria-current] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.toc a[aria-current] { background: var(--accent); border-color: var(--accent); color: var(--on-accent, #fff); }
 .toc a:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-ring); }
 /* Phones: one row that scrolls sideways instead of wrapping onto two or three rows */
 @media (max-width: 640px) {
@@ -629,20 +629,20 @@ footer.site-footer {
   box-sizing: border-box;                    /* padding inside the 100vw, so the band is exactly screen-wide */
   padding: 36px 16px 44px;
   border-top: none;
-  background: var(--accent);
+  background: var(--band, var(--accent));   /* Rhine blue band (a deeper blue in dark mode) */
   color: #fff;
   font-size: 0.9em;
 }
 footer.site-footer .inner { max-width: 800px; margin: 0 auto; }
 footer.site-footer p { margin: 14px 0 0; }
 footer.site-footer a { color: #fff; text-decoration: underline; }
-footer.site-footer .button {                 /* white button on the blue band */
+footer.site-footer .button {                 /* white button on the blue band, in both modes */
   background: #fff;
-  color: var(--accent);
+  color: #0276cb;
   text-decoration: none;
   margin-bottom: 10px;
 }
-footer.site-footer .button:hover { background: var(--accent-tint); }
+footer.site-footer .button:hover { background: #eaf3fb; }
 
 /* "About the Data" drop-down on the project page (collapsed by default) */
 details.about-data {
@@ -682,3 +682,45 @@ footer.site-footer .footer-bottom {
 /* Portfolio: the footer band follows the content, so it needs space above it
    (on the project page it sits flush under the ship map instead) */
 main > :not(figure.live-ships) + footer.site-footer { margin-top: 60px; }
+
+/* ---------- Dark mode ----------
+   theme.js sets <html data-theme="dark"> (the device's setting, or the reader's choice from the switch in the top bar).
+   Same roles as the heatwave palette, on a warm near-black; links in a lighter Rhine blue so they stay readable. */
+html[data-theme="dark"] { color-scheme: dark; background: #1a1714; }
+html[data-theme="dark"] .heatwave {
+  --text: #ece6df;
+  --muted: #b3a99e;
+  --accent: #5aa9ec;
+  --accent-hover: #7dbcf1;
+  --border: #36302a;
+  --border-strong: #554c44;
+  --accent-ring: rgba(90, 169, 236, 0.3);
+  --accent-tint: #1d2a36;
+  --bg: #1a1714;
+  --surface: #24201c;       /* tick boxes and dropdowns */
+  --on-accent: #10161c;     /* text on light-blue buttons */
+  --band: #0b4f86;          /* footer band */
+}
+
+/* Day/dark switch in the top bar: a half-filled circle */
+.theme-toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin: -6px -4px -6px 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  vertical-align: middle;
+}
+.theme-toggle svg { width: 16px; height: 16px; overflow: visible; }
+.theme-toggle circle { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.theme-toggle path { fill: currentColor; }
+.theme-toggle:hover { color: var(--text); background: var(--accent-tint); }
+.theme-toggle:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-ring); }
