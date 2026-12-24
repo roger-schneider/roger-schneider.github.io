@@ -1,5 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "background": "#fdf9f6",
   "description": "CC9 chart 2: freight on the Rhine, 2014-2025, stacked areas. By default 'All' is ticked and every goods segment is shown as its own coloured area. With 'All' unticked, one grey area shows all goods together; ticking a goods segment splits its share out as its own coloured area at the bottom, and the grey area becomes all other goods, so the total stays the same. Same data as project chart 3: CCNR statistical annex, Table 1 (scraped in project/rhine.ipynb, section 4).",
   "params": [
     {
@@ -81,7 +82,7 @@
     "anchor": "start",
     "fontSize": 14,
     "subtitleFontSize": 12,
-    "subtitleColor": "#555555"
+    "subtitleColor": "#6b6259"
   },
   "width": "container",
   "height": 380,
@@ -168,7 +169,7 @@
           "title": "Freight (million tonnes)",
           "axis": {
             "tickCount": 6,
-            "gridColor": "#eeeeee",
+            "gridColor": "#ece5dc",
             "titlePadding": 8
           }
         },
@@ -214,18 +215,57 @@
           "mark": {
             "type": "area",
             "opacity": 0.95,
-            "stroke": "#ffffff",
+            "stroke": "#fdf9f6",
             "strokeWidth": 1
           }
         },
         {
-          "description": "Invisible points on each area's top edge, for the tooltips",
+          "description": "Invisible bands covering each segment's full height, one year wide, so hovering anywhere inside an area shows its tooltip",
+          "transform": [
+            {
+              "stack": "million_tonnes",
+              "groupby": [
+                "year"
+              ],
+              "sort": [
+                {
+                  "field": "stack_order",
+                  "order": "ascending"
+                }
+              ],
+              "as": [
+                "y_low",
+                "y_high"
+              ]
+            },
+            {
+              "calculate": "max(toNumber(datum.year) - 0.5, 2014)",
+              "as": "year_low"
+            },
+            {
+              "calculate": "min(toNumber(datum.year) + 0.5, 2025)",
+              "as": "year_high"
+            }
+          ],
           "mark": {
-            "type": "circle",
-            "size": 400,
+            "type": "rect",
             "opacity": 0
           },
           "encoding": {
+            "x": {
+              "field": "year_low",
+              "type": "quantitative"
+            },
+            "x2": {
+              "field": "year_high"
+            },
+            "y": {
+              "field": "y_low",
+              "type": "quantitative"
+            },
+            "y2": {
+              "field": "y_high"
+            },
             "tooltip": [
               {
                 "field": "group",

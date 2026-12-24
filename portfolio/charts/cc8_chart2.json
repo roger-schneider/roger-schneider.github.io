@@ -1,5 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "background": "#fdf9f6",
   "description": "CC8 chart 2: median price of a pint in London pubs per year, 2017-2026, by type of pub (independent, managed estate, branded chain). AutoCPI menu prices, summarised in portfolio.ipynb (CC8).",
   "title": {
     "text": "Branded chain pubs have raised prices the most since 2016",
@@ -7,7 +8,7 @@
     "anchor": "start",
     "fontSize": 14,
     "subtitleFontSize": 12,
-    "subtitleColor": "#555555"
+    "subtitleColor": "#6b6259"
   },
   "width": "container",
   "height": 320,
@@ -25,7 +26,7 @@
       "type": "quantitative",
       "title": "Median price of a pint (£)",
       "scale": {"domain": [3, 8], "nice": false, "zero": false},
-      "axis": {"format": ".2f", "tickCount": 6, "gridColor": "#eeeeee"}
+      "axis": {"format": ".2f", "tickCount": 6, "gridColor": "#ece5dc"}
     },
     "color": {
       "field": "pub_type",
@@ -33,7 +34,7 @@
       "title": null,
       "scale": {
         "domain": ["Branded chains", "Independent pubs", "Managed estates (e.g. Wetherspoon)"],
-        "range": ["#e08a00", "#c8102e", "#3b6ea8"]
+        "range": ["#ce8308", "#d2371a", "#0276cb"]
       },
       "legend": {"orient": "top", "direction": "horizontal", "offset": 4, "labelLimit": 0}
     }

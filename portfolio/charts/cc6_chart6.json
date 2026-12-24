@@ -1,5 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "background": "#fdf9f6",
   "description": "CC6 chart 6: Self-employment, Greater Manchester vs England. Dashed lines: devolution deal (Nov 2014) and first elected mayor (May 2017).",
   "title": {
     "text": "Self-employment",
@@ -7,7 +8,7 @@
     "anchor": "start",
     "fontSize": 13,
     "subtitleFontSize": 11,
-    "subtitleColor": "#555555"
+    "subtitleColor": "#6b6259"
   },
   "width": "container",
   "height": 180,
@@ -54,7 +55,7 @@
           4,
           3
         ],
-        "color": "#999999"
+        "color": "#a39a90"
       },
       "encoding": {
         "tooltip": [
@@ -86,7 +87,7 @@
             "zero": false
           },
           "axis": {
-            "gridColor": "#eeeeee"
+            "gridColor": "#ece5dc"
           }
         },
         "color": {
@@ -99,8 +100,8 @@
               "England"
             ],
             "range": [
-              "#d1495b",
-              "#999999"
+              "#d2371a",
+              "#a39a90"
             ]
           },
           "legend": {

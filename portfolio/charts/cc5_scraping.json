@@ -5,7 +5,7 @@
     "anchor": "start",
     "fontSize": 14,
     "subtitleFontSize": 12,
-    "subtitleColor": "#555555",
+    "subtitleColor": "#6b6259",
     "text": "2021 and 2025 saw increased earthquake activity across all seismic categories",
     "subtitle": {
       "expr": "width >= 520 ? 'Colour: % above (red) or below (blue) the class\\'s ten-year average.' : ['Colour: % above (red) or below (blue)', 'the class\\'s ten-year average.']"
@@ -17,7 +17,7 @@
     "type": "fit-x",
     "contains": "padding"
   },
-  "background": "#ffffff",
+  "background": "#fdf9f6",
   "view": {
     "stroke": null
   },
@@ -86,7 +86,7 @@
     {
       "mark": {
         "type": "rect",
-        "stroke": "#ffffff",
+        "stroke": "#fdf9f6",
         "strokeWidth": 1.5
       },
       "encoding": {
@@ -94,8 +94,7 @@
           "field": "vs_average_pct",
           "type": "quantitative",
           "scale": {
-            "scheme": "redblue",
-            "reverse": true,
+            "range": ["#0276cb", "#f4eee8", "#d2371a"], "interpolate": "lab",
             "domain": [
               -50,
               50
@@ -125,7 +124,7 @@
             "test": "abs(datum.vs_average_pct) >= 35",
             "value": "#ffffff"
           },
-          "value": "#222222"
+          "value": "#2a2520"
         }
       }
     }
@@ -134,7 +133,7 @@
     "axis": {
       "labelFontSize": 11,
       "titleFontSize": 11,
-      "titleColor": "#555555"
+      "titleColor": "#6b6259"
     }
   },
   "transform": [

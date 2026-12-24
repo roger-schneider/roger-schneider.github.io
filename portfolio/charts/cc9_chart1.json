@@ -1,5 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "background": "#fdf9f6",
   "description": "CC9 chart 1: freight handled (loaded and unloaded from inland vessels) at the five largest German Rhine ports (by average 2022-2025) and Basel, one year at a time; a slider picks the year (2022-2025). Circle area = million tonnes. Data: CCNR statistical annex, Table 13 (portfolio.ipynb, CC9).",
   "params": [
     {
@@ -22,7 +23,7 @@
     "anchor": "start",
     "fontSize": 14,
     "subtitleFontSize": 12,
-    "subtitleColor": "#555555"
+    "subtitleColor": "#6b6259"
   },
   "width": "container",
   "height": 600,
@@ -58,7 +59,7 @@
       "mark": {
         "type": "geoshape",
         "fill": "#f1ebe4",
-        "stroke": "#ffffff",
+        "stroke": "#fdf9f6",
         "strokeWidth": 1.5,
         "clip": true
       }
@@ -125,7 +126,7 @@
             "type": "circle",
             "color": "#0276cb",
             "opacity": 0.75,
-            "stroke": "#ffffff",
+            "stroke": "#fdf9f6",
             "strokeWidth": 1
           },
           "encoding": {

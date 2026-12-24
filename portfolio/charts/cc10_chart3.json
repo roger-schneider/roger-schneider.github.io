@@ -1,11 +1,12 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "background": "#fdf9f6",
   "description": "CC10 machine learning, chart 2: feature importances of the random forest that predicts the monthly freight deviation from Rhine water levels. Red: average monthly levels; grey: lowest level and low-water days. Data: cc10_machine_learning.ipynb.",
   "title": {
     "anchor": "start",
     "fontSize": 14,
     "subtitleFontSize": 12,
-    "subtitleColor": "#555555",
+    "subtitleColor": "#6b6259",
     "text": {
       "expr": "width >= 420 ? 'The forest relies most on average water levels, not on low-water days' : ['The forest relies most on average', 'water levels, not on low-water days']"
     },
@@ -67,9 +68,9 @@
       "axis": {
         "format": ".0%",
         "tickCount": 4,
-        "gridColor": "#eeeeee",
+        "gridColor": "#ece5dc",
         "domain": false,
-        "titleColor": "#555555"
+        "titleColor": "#6b6259"
       }
     }
   },
@@ -85,9 +86,9 @@
         "color": {
           "condition": {
             "test": "datum.measure === 'Average level'",
-            "value": "#c8102e"
+            "value": "#d2371a"
           },
-          "value": "#b5b5b5"
+          "value": "#b5ab9f"
         },
         "tooltip": [
           {
@@ -112,7 +113,7 @@
         "align": "left",
         "dx": 4,
         "fontSize": 11,
-        "color": "#333333"
+        "color": "#2a2520"
       },
       "encoding": {
         "text": {

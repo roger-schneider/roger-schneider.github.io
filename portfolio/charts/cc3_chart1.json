@@ -6,14 +6,14 @@
     "subtitle": "Natural Gas Storage Levels Over the Course of the Year in Germany, %",
     "fontSize": 14,
     "subtitleFontSize": 12,
-    "color": "#000000",
-    "subtitleColor": "#000000"
+    "color": "#2a2520",
+    "subtitleColor": "#2a2520"
   },
   "height": 300,
   "width": "container",
   "autosize": {"type": "fit", "contains": "padding"},
-  "background": "#ffffff",
-  "view": {"fill": "#ffffff", "strokeOpacity": 0},
+  "background": "#fdf9f6",
+  "view": {"fill": "#fdf9f6", "strokeOpacity": 0},
   "encoding": {
     "x": {
       "field": "date",
@@ -36,7 +36,7 @@
         "url": "https://raw.githubusercontent.com/roger-schneider/roger-schneider.github.io/refs/heads/main/portfolio/data/clean/cc3_ger_gas_storage.csv",
         "format": {"type": "csv"}
       },
-      "mark": {"type": "line", "color": "#0e796c", "strokeWidth": 1, "point": {"color": "#0e796c"}},
+      "mark": {"type": "line", "color": "#0276cb", "strokeWidth": 1, "point": {"color": "#0276cb"}},
       "encoding": {
         "y": {
           "aggregate": "mean",
@@ -44,7 +44,7 @@
           "type": "quantitative",
           "axis": {
             "title": "Gas storage, monthly average (%)",
-            "titleColor": "#0e796c",
+            "titleColor": "#0276cb",
             "orient": "left",
             "grid": false
           }
@@ -63,7 +63,7 @@
       "transform": [
         {"filter": "time(datum.date) >= utc(2025, 3, 1)"}
       ],
-      "mark": {"type": "line", "color": "#cdbfb3", "strokeWidth": 1, "opacity": 0.8, "point": {"color": "#cdbfb3", "opacity": 0.8}},
+      "mark": {"type": "line", "color": "#c9bfb3", "strokeWidth": 1, "opacity": 0.8, "point": {"color": "#c9bfb3", "opacity": 0.8}},
       "encoding": {
         "y": {
           "aggregate": "mean",
@@ -71,7 +71,7 @@
           "type": "quantitative",
           "axis": {
             "title": "Monthly avg. temperature (°C)",
-            "titleColor": "#cdbfb3",
+            "titleColor": "#c9bfb3",
             "orient": "right",
             "grid": false
           }

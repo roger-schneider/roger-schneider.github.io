@@ -4,8 +4,7 @@
   "title": {
     "text": "Rhine water levels right now",
     "subtitle": [
-      "Latest reading at each gauge compared with its low-water mark (GlW).",
-      "Live data: PEGELONLINE (WSV), updated every 15 minutes"
+      "Latest reading at each gauge compared with its low-water mark (GlW)."
     ],
     "anchor": "start",
     "fontSize": 14,
@@ -31,15 +30,6 @@
         "fill": "#f1ebe4",
         "stroke": "#fdf9f6",
         "strokeWidth": 1.5
-      },
-      "encoding": {
-        "tooltip": [
-          {
-            "field": "properties.NAME_ENGL",
-            "type": "nominal",
-            "title": "Country"
-          }
-        ]
       }
     },
     {
@@ -56,15 +46,6 @@
         "stroke": "#0276cb",
         "strokeWidth": 2,
         "strokeCap": "round"
-      },
-      "encoding": {
-        "tooltip": [
-          {
-            "field": "properties.name",
-            "type": "nominal",
-            "title": "River section"
-          }
-        ]
       }
     },
     {
@@ -110,7 +91,7 @@
           "as": "above_glw_cm"
         },
         {
-          "calculate": "!isValid(datum.level_cm) ? 'No current reading' : datum.above_glw_cm < 0 ? 'Below low-water mark' : datum.above_glw_cm < 50 ? 'Less than 50 cm above' : '50 cm or more above'",
+          "calculate": "!isValid(datum.level_cm) ? 'No current reading' : datum.above_glw_cm < 0 ? 'Below low-water mark' : datum.above_glw_cm < 30 ? 'Less than 30 cm above' : '30 cm or more above'",
           "as": "status"
         }
       ],
@@ -142,8 +123,8 @@
               "scale": {
                 "domain": [
                   "Below low-water mark",
-                  "Less than 50 cm above",
-                  "50 cm or more above",
+                  "Less than 30 cm above",
+                  "30 cm or more above",
                   "No current reading"
                 ],
                 "range": [
@@ -168,8 +149,8 @@
               "scale": {
                 "domain": [
                   "Below low-water mark",
-                  "Less than 50 cm above",
-                  "50 cm or more above",
+                  "Less than 30 cm above",
+                  "30 cm or more above",
                   "No current reading"
                 ],
                 "range": [
@@ -210,11 +191,6 @@
                 "type": "quantitative",
                 "title": "Above low-water mark (cm)",
                 "format": "+.0f"
-              },
-              {
-                "field": "status",
-                "type": "nominal",
-                "title": "Status"
               },
               {
                 "field": "reading_time",

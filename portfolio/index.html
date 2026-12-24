@@ -8,6 +8,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Coding Challenges | Roger Schneider</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">   <!-- same tab icon as the project page -->
     <link rel="stylesheet" href="../style.css">
 
     <!-- Vega-Lite libraries for the charts -->
@@ -16,7 +17,7 @@
     <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
 </head>
 
-<body>
+<body class="heatwave">   <!-- same palette as the project page (style.css, .heatwave) -->
     <nav class="site-nav">
         <div class="inner">
             <span class="name">Roger Schneider</span>
@@ -36,18 +37,19 @@
         </div>
 
         <!-- Table of contents: jump links to each challenge -->
-        <nav class="toc">
+        <nav class="toc" aria-label="Coding challenges">
+            <!-- Sticky row of small buttons under the top bar (style.css, .toc); the full title shows on hover -->
             <ol>
-                <li><a href="#cc1">CC1. Hosting</a></li>
-                <li><a href="#cc2">CC2. Building</a></li>
-                <li><a href="#cc3">CC3. Policy debate</a></li>
-                <li><a href="#cc4">CC4. Replication</a></li>
-                <li><a href="#cc5">CC5. Accessing data: API and scraper</a></li>
-                <li><a href="#cc6">CC6. Loops: UK devolution dashboard</a></li>
-                <li><a href="#cc7">CC7. Maps</a></li>
-                <li><a href="#cc8">CC8. Big data: the price of a pint</a></li>
-                <li><a href="#cc9">CC9. Interactive charts</a></li>
-                <li><a href="#cc10">CC10. Advanced analytics and machine learning</a></li>
+                <li><a href="#cc1" title="CC1. Hosting" aria-label="CC1. Hosting">CC1</a></li>
+                <li><a href="#cc2" title="CC2. Building" aria-label="CC2. Building">CC2</a></li>
+                <li><a href="#cc3" title="CC3. Policy debate" aria-label="CC3. Policy debate">CC3</a></li>
+                <li><a href="#cc4" title="CC4. Replication" aria-label="CC4. Replication">CC4</a></li>
+                <li><a href="#cc5" title="CC5. Accessing data: API and scraper" aria-label="CC5. Accessing data: API and scraper">CC5</a></li>
+                <li><a href="#cc6" title="CC6. Loops: UK devolution dashboard" aria-label="CC6. Loops: UK devolution dashboard">CC6</a></li>
+                <li><a href="#cc7" title="CC7. Maps" aria-label="CC7. Maps">CC7</a></li>
+                <li><a href="#cc8" title="CC8. Big data: the price of a pint" aria-label="CC8. Big data: the price of a pint">CC8</a></li>
+                <li><a href="#cc9" title="CC9. Interactive charts" aria-label="CC9. Interactive charts">CC9</a></li>
+                <li><a href="#cc10" title="CC10. Advanced analytics and machine learning" aria-label="CC10. Advanced analytics and machine learning">CC10</a></li>
             </ol>
         </nav>
 
@@ -55,18 +57,18 @@
         <section id="cc1">
             <h2>CC1. Hosting: display charts in my own site</h2>
             <figure id="cc1_chart1"><div class="placeholder">CC1 chart 1</div></figure>
-            <p class="source">Source: <a href="https://github.com/RDeconomist/RDeconomist.github.io/blob/main/charts/library/chartLine3.json">chartLine3.json</a> from Richard Davies' <a href="https://www.richarddavies.io/library">chart library</a>, embedded with vegaEmbed. Data: UN population estimates.</p>
+            <p class="source">Source: <a href="https://github.com/RDeconomist/RDeconomist.github.io/blob/main/charts/library/chartLine3.json" target="_blank" rel="noopener">chartLine3.json</a> from Richard Davies' <a href="https://www.richarddavies.io/library" target="_blank" rel="noopener">chart library</a>, embedded with vegaEmbed. Data: UN population estimates.</p>
             <figure id="cc1_chart2"><div class="placeholder">CC1 chart 2</div></figure>
-            <p class="source">Source: <a href="https://github.com/RDeconomist/RDeconomist.github.io/blob/main/charts/library/chartLine4.json">chartLine4.json</a> from Richard Davies' <a href="https://www.richarddavies.io/library">chart library</a>, embedded with vegaEmbed. Data: STATCAN, FRED, ONS via ECO API.</p>
+            <p class="source">Source: <a href="https://github.com/RDeconomist/RDeconomist.github.io/blob/main/charts/library/chartLine4.json" target="_blank" rel="noopener">chartLine4.json</a> from Richard Davies' <a href="https://www.richarddavies.io/library" target="_blank" rel="noopener">chart library</a>, embedded with vegaEmbed. Data: STATCAN, FRED, ONS via ECO API.</p>
         </section>
 
         <!-- CC2: two of your own charts (e.g. from the Economics Observatory Data Hub), saved as .json in the repo -->
         <section id="cc2">
             <h2>CC2. Building: my own visualisations</h2>
             <figure id="cc2_chart1"><div class="placeholder">CC2 chart 1</div></figure>
-            <p class="source">Source: IMF WEO through <a href="https://www.economicsobservatory.com/create">ECO API</a></p>
+            <p class="source">Source: IMF WEO through <a href="https://www.economicsobservatory.com/create" target="_blank" rel="noopener">ECO API</a></p>
             <figure id="cc2_chart2"><div class="placeholder">CC2 chart 2</div></figure>
-            <p class="source">Source: Destatis through <a href="https://www.economicsobservatory.com/create">ECO API</a></p>
+            <p class="source">Source: Destatis through <a href="https://www.economicsobservatory.com/create" target="_blank" rel="noopener">ECO API</a></p>
         </section>
 
         <!-- CC3: policy topic (max 25 words), two charts, commentary near the charts -->
@@ -90,7 +92,7 @@
                         <img class="frame" src="images/cc4_original.png"
                              alt="Reform UK bar chart titled 'Britain wants Reform: Reform UK hits 35% for the first time'. A tall light-blue bar labelled 35% for Reform UK next to a shorter red bar labelled 20% for Labour, each with a party leader photo and logo. Source line: BMG Research, 26-28 August 2025.">
                         <figcaption>
-                            Source: <a href="https://x.com/Nigel_Farage/status/1961540577113378922">Nigel Farage on X</a>
+                            Source: <a href="https://x.com/Nigel_Farage/status/1961540577113378922" target="_blank" rel="noopener">Nigel Farage on X</a>
                         </figcaption>
                     </figure>
                 </div>
@@ -111,8 +113,8 @@
             <h3>API</h3>
             <figure id="cc5_api"><div class="placeholder">CC5 API chart</div></figure>
             <div id="cc5_api_controls" class="chart-controls"></div>
-            <p class="source">Source: <a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php">U.S. Geological Survey (USGS) earthquake feed</a> (live data); base map from <a href="https://github.com/vega/vega-datasets">vega-datasets</a> (Natural Earth).</p>
-            <p>Base URL: <a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/">https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/</a></p>
+            <p class="source">Source: <a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php" target="_blank" rel="noopener">U.S. Geological Survey (USGS) earthquake feed</a> (live data); base map from <a href="https://github.com/vega/vega-datasets" target="_blank" rel="noopener">vega-datasets</a> (Natural Earth).</p>
+            <p>Base URL: <a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/" target="_blank" rel="noopener">https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/</a></p>
             <p>Elements for API call:
                 <ul>
                     <li>Minimum magnitude: significant, 4.5, 2.5, 1.0 or all (here: 2.5)</li>
@@ -121,12 +123,12 @@
                 </ul>
             </p>
             <p>The API returns GeoJSON, a JSON format for map data. It is not tidy: one feature per earthquake, but its magnitude, place and time sit inside "properties" and its longitude, latitude and depth inside "geometry". The chart reads the "features" list and pulls these values out into columns.</p>
-            <p>Full URL: <a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson">https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson</a></p>
+            <p>Full URL: <a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson" target="_blank" rel="noopener">https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson</a></p>
             <h3>Scraper</h3>
-            <p>I scraped a wikitable from a Wikipedia page on earthquakes in 2026 (<a href="https://en.wikipedia.org/wiki/List_of_earthquakes_in_2026">Link</a>). The main challenge was transforming the wikitable to long format.</p>
-            <p>Scraping, cleaning and some exploratory analysis were done in this Google Colab <a href="https://colab.research.google.com/drive/1wnlmEL5-oxzXuuCnfTrT6GHaiijcTXW0">notebook</a>.</p>
+            <p>I scraped a wikitable from a Wikipedia page on earthquakes in 2026 (<a href="https://en.wikipedia.org/wiki/List_of_earthquakes_in_2026" target="_blank" rel="noopener">Link</a>). The main challenge was transforming the wikitable to long format.</p>
+            <p>Scraping, cleaning and some exploratory analysis were done in this Google Colab <a href="https://colab.research.google.com/drive/1wnlmEL5-oxzXuuCnfTrT6GHaiijcTXW0" target="_blank" rel="noopener">notebook</a>.</p>
             <figure id="cc5_scraper"><div class="placeholder">CC5 scraper chart</div></figure>
-            <p class="source">Source: USGS via <a href="https://en.wikipedia.org/wiki/List_of_earthquakes_in_2026">Wikipedia, List of earthquakes in 2026</a></p>
+            <p class="source">Source: USGS via <a href="https://en.wikipedia.org/wiki/List_of_earthquakes_in_2026" target="_blank" rel="noopener">Wikipedia, List of earthquakes in 2026</a></p>
         </section>
 
         <!-- CC6: lives on its own page, DevolutionDashboard.html (in this portfolio folder) -->
@@ -140,13 +142,13 @@
             <h2>CC7. Maps: base maps and choropleths</h2>
             <h3>Coordinates map</h3>
             <figure id="cc7_map1"><div class="placeholder">CC7 coordinates map</div></figure>
-            <p class="source">Sources: Metrolink stop locations from the DfT <a href="https://naptan.api.dft.gov.uk/">NaPTAN API</a>; borough boundaries from the <a href="https://geoportal.statistics.gov.uk/">ONS Open Geography Portal</a>.</p>
+            <p class="source">Sources: Metrolink stop locations from the DfT <a href="https://naptan.api.dft.gov.uk/" target="_blank" rel="noopener">NaPTAN API</a>; borough boundaries from the <a href="https://geoportal.statistics.gov.uk/" target="_blank" rel="noopener">ONS Open Geography Portal</a>.</p>
             <p>The first map shows the locations of Metrolink stations across Greater Manchester. The Metrolink began operations in 1992 and has been expanded to become the UK's largest light rail system.
                 The map shows a clear concentration of stations between the North and South of Greater Manchester, with no stations in the Western boroughs of Wigan and Bolton as well as the Southeastern borough of Stockport.
             </p>
             <h3>Choropleth</h3>
             <figure id="cc7_map2"><div class="placeholder">CC7 choropleth</div></figure>
-            <p class="source">Sources: median weekly pay (Annual Survey of Hours and Earnings) from the ONS <a href="https://www.nomisweb.co.uk/">Nomis API</a>; borough boundaries from the <a href="https://geoportal.statistics.gov.uk/">ONS Open Geography Portal</a>.</p>
+            <p class="source">Sources: median weekly pay (Annual Survey of Hours and Earnings) from the ONS <a href="https://www.nomisweb.co.uk/" target="_blank" rel="noopener">Nomis API</a>; borough boundaries from the <a href="https://geoportal.statistics.gov.uk/" target="_blank" rel="noopener">ONS Open Geography Portal</a>.</p>
             <p>The second figure is a choropleth map of the median weekly pay across Greater Manchester. The highest median weekly pay is earned by residents of Trafford, the lowest in Bolton, which is just beneath Oldham, Rochdale, Salford and Tameside.
                 There is no clear geographical pattern to Greater Manchester's wage distribution and the map does not seem to correlate with the locations of Metrolink stations. Note that the figure describes where people with their respective weekly salaries live, not where their wages are earned.
             </p>
@@ -156,11 +158,11 @@
         <section id="cc8">
             <h2>CC8. Big data: the price of a pint</h2>
             <p>For Chart 1, pubs were mapped to London boroughs using their coordinates. Median pint prices were calculated for 2016 and 2026, and pubs with n < 30 were dropped.
-            Chart 2 summarises pint prices by year and pub type, based on the data obtained from this <a href="https://colab.research.google.com/github/jhellingsdata/LSE-PP434/blob/main/weeks/week08/notebooks/DS8_2_Price_of_a_Pint.ipynb#scrollTo=57158e0a">Google Colab notebook</a>.</p>
+            Chart 2 summarises pint prices by year and pub type, based on the data obtained from this <a href="https://colab.research.google.com/github/jhellingsdata/LSE-PP434/blob/main/weeks/week08/notebooks/DS8_2_Price_of_a_Pint.ipynb#scrollTo=57158e0a" target="_blank" rel="noopener">Google Colab notebook</a>.</p>
             <figure id="cc8_chart1"><div class="placeholder">CC8 chart 1</div></figure>
-            <p class="source">Sources: AutoCPI menu prices (LSE Growth Lab), from the <a href="https://colab.research.google.com/github/jhellingsdata/LSE-PP434/blob/main/weeks/week08/notebooks/DS8_2_Price_of_a_Pint.ipynb">Week 8 class notebook</a>; borough boundaries from the <a href="https://geoportal.statistics.gov.uk/">ONS Open Geography Portal</a>.</p>
+            <p class="source">Sources: AutoCPI menu prices (LSE Growth Lab), from the <a href="https://colab.research.google.com/github/jhellingsdata/LSE-PP434/blob/main/weeks/week08/notebooks/DS8_2_Price_of_a_Pint.ipynb" target="_blank" rel="noopener">Week 8 class notebook</a>; borough boundaries from the <a href="https://geoportal.statistics.gov.uk/" target="_blank" rel="noopener">ONS Open Geography Portal</a>.</p>
             <figure id="cc8_chart2"><div class="placeholder">CC8 chart 2</div></figure>
-            <p class="source">Source: AutoCPI menu prices (LSE Growth Lab), from the <a href="https://colab.research.google.com/github/jhellingsdata/LSE-PP434/blob/main/weeks/week08/notebooks/DS8_2_Price_of_a_Pint.ipynb">Week 8 class notebook</a>.</p>
+            <p class="source">Source: AutoCPI menu prices (LSE Growth Lab), from the <a href="https://colab.research.google.com/github/jhellingsdata/LSE-PP434/blob/main/weeks/week08/notebooks/DS8_2_Price_of_a_Pint.ipynb" target="_blank" rel="noopener">Week 8 class notebook</a>.</p>
         </section>
 
         <!-- CC9: two charts with interactivity beyond tooltips and simple colour selection. Data prepared in portfolio.ipynb (CC9). -->
@@ -168,13 +170,13 @@
             <h2>CC9. Interactive charts</h2>
             <figure id="cc9_chart1"><div class="placeholder">CC9 chart 1</div></figure>
             <div id="cc9_chart1_controls" class="chart-controls"></div>
-            <p class="source">Source: <a href="https://inland-navigation-market.org/statistischer-anhang/?lang=de">CCNR Market Observation, statistical annex</a>, Table 13 (based on Destatis, ports of Strasbourg and Mulhouse, Swiss Rhine ports);
-            port coordinates added by hand from OpenStreetMap; outlines from <a href="https://gisco-services.ec.europa.eu/distribution/v2/nuts/">Eurostat GISCO</a> (© EuroGeographics); Rhine from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.
-            Scraped and prepared in <a href="https://github.com/roger-schneider/roger-schneider.github.io/blob/main/portfolio/portfolio.ipynb">portfolio.ipynb</a> (CC9).</p>
+            <p class="source">Source: <a href="https://inland-navigation-market.org/statistischer-anhang/?lang=de" target="_blank" rel="noopener">CCNR Market Observation, statistical annex</a>, Table 13 (based on Destatis, ports of Strasbourg and Mulhouse, Swiss Rhine ports);
+            port coordinates added by hand from OpenStreetMap; outlines from <a href="https://gisco-services.ec.europa.eu/distribution/v2/nuts/" target="_blank" rel="noopener">Eurostat GISCO</a> (© EuroGeographics); Rhine from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>.
+            Scraped and prepared in <a href="https://github.com/roger-schneider/roger-schneider.github.io/blob/main/portfolio/portfolio.ipynb" target="_blank" rel="noopener">portfolio.ipynb</a> (CC9).</p>
             <figure id="cc9_chart2"><div class="placeholder">CC9 chart 2</div></figure>
             <div id="cc9_chart2_controls" class="chart-controls"></div>
-            <p class="source">Source: <a href="https://inland-navigation-market.org/statistischer-anhang/?lang=de">CCNR Market Observation, statistical annex</a>, Table 1, scraped for my project
-            (<a href="https://github.com/roger-schneider/roger-schneider.github.io/blob/main/project/rhine.ipynb">project/rhine.ipynb</a>, section 4). Same data as Chart 3 on my <a href="../project.html">project page</a>.</p>
+            <p class="source">Source: <a href="https://inland-navigation-market.org/statistischer-anhang/?lang=de" target="_blank" rel="noopener">CCNR Market Observation, statistical annex</a>, Table 1, scraped for my project
+            (<a href="https://github.com/roger-schneider/roger-schneider.github.io/blob/main/project/rhine.ipynb" target="_blank" rel="noopener">project/rhine.ipynb</a>, section 4). Same data as Chart 3 on my <a href="../project.html">project page</a>.</p>
         </section>
 
         <!-- CC10: one advanced analytics chart + one ML analysis (hypothesis max 25 words, chart, comment max 25 words, Colab link). Prepared in portfolio.ipynb (CC10). -->
@@ -182,27 +184,49 @@
             <h2>CC10. Advanced analytics and machine learning</h2>
             <h3>Advanced analytics</h3>
             <figure id="cc10_chart1"><div class="placeholder">CC10 analytical chart</div></figure>
-            <p class="source">Sources: freight on the Rhine by goods segment from the <a href="https://inland-navigation-market.org/statistischer-anhang/?lang=de">CCNR Market Observation, statistical annex</a>;
-            low-water days at Kaub from daily water levels on <a href="https://pegelonline.wsv.de/gast/pegeltabelle">PEGELONLINE</a> (WSV), against the gauge's low-water mark (GlW).
-            Prepared in <a href="https://github.com/roger-schneider/roger-schneider.github.io/blob/main/portfolio/portfolio.ipynb">portfolio.ipynb</a> (CC10).</p>
+            <p class="source">Sources: freight on the Rhine by goods segment from the <a href="https://inland-navigation-market.org/statistischer-anhang/?lang=de" target="_blank" rel="noopener">CCNR Market Observation, statistical annex</a>;
+            low-water days at Kaub from daily water levels on <a href="https://pegelonline.wsv.de/gast/pegeltabelle" target="_blank" rel="noopener">PEGELONLINE</a> (WSV), against the gauge's low-water mark (GlW).
+            Prepared in <a href="https://github.com/roger-schneider/roger-schneider.github.io/blob/main/portfolio/portfolio.ipynb" target="_blank" rel="noopener">portfolio.ipynb</a> (CC10).</p>
             <h3>Machine learning</h3>
             <p>Hypothesis: water levels along the Rhine predict how far monthly freight on German waterways falls below its usual level.</p>
             <figure id="cc10_chart2"><div class="placeholder">CC10 machine learning chart</div></figure>
             <div id="cc10_chart2_controls" class="chart-controls"></div>
-            <p class="source">Sources: goods carried on German inland waterways from Destatis, <a href="https://www-genesis.destatis.de/datenbank/online">GENESIS-Online</a> table 46321-0002; daily water levels from <a href="https://pegelonline.wsv.de/gast/pegeltabelle">PEGELONLINE</a> (WSV).</p>
+            <p class="source">Sources: goods carried on German inland waterways from Destatis, <a href="https://www-genesis.destatis.de/datenbank/online" target="_blank" rel="noopener">GENESIS-Online</a> table 46321-0002; daily water levels from <a href="https://pegelonline.wsv.de/gast/pegeltabelle" target="_blank" rel="noopener">PEGELONLINE</a> (WSV).</p>
             <figure id="cc10_chart3"><div class="placeholder">CC10 feature importance chart</div></figure>
-            <p class="source">Sources: goods carried on German inland waterways from Destatis, <a href="https://www-genesis.destatis.de/datenbank/online">GENESIS-Online</a> table 46321-0002
-            (Data licence Germany – attribution – 2.0); daily water levels from <a href="https://pegelonline.wsv.de/gast/pegeltabelle">PEGELONLINE</a> (WSV).
-            Analysis in this <a href="https://colab.research.google.com/drive/1Mk8T3k6G9-S7PmfHh_iQkHdBKVCEOQsx#scrollTo=uDKdpfcnzBzQ">Google Colab notebook</a>.</p>
+            <p class="source">Sources: goods carried on German inland waterways from Destatis, <a href="https://www-genesis.destatis.de/datenbank/online" target="_blank" rel="noopener">GENESIS-Online</a> table 46321-0002
+            (Data licence Germany – attribution – 2.0); daily water levels from <a href="https://pegelonline.wsv.de/gast/pegeltabelle" target="_blank" rel="noopener">PEGELONLINE</a> (WSV).
+            Analysis in this <a href="https://colab.research.google.com/drive/1Mk8T3k6G9-S7PmfHh_iQkHdBKVCEOQsx#scrollTo=uDKdpfcnzBzQ" target="_blank" rel="noopener">Google Colab notebook</a>.</p>
             <p>Water levels alone predict about a third of monthly freight swings. They catch the deep low-water drops (2003, 2018, 2022), but not the catch-up afterwards.</p>
         </section>
 
-        <footer>
-            <a href="../project.html">&larr; Back to my project</a>
+        <!-- Footer band in Rhine blue, as on the project page (style.css, .site-footer) -->
+        <footer class="site-footer">
+            <div class="inner">
+                <a class="button" href="../project.html">&larr; Back to my project</a>
+            </div>
         </footer>
     </main>
 
     <script>
+        // Table of contents: sits right under the top bar, and the button of the challenge in view is highlighted
+        (() => {
+            const nav = document.querySelector(".site-nav");
+            const setNavHeight = () => document.documentElement.style.setProperty("--nav-h", nav.offsetHeight + "px");
+            setNavHeight();
+            addEventListener("resize", setNavHeight);
+
+            const links = [...document.querySelectorAll(".toc a")];
+            const sections = links.map(a => document.querySelector(a.getAttribute("href")));
+            const update = () => {
+                const line = nav.offsetHeight + document.querySelector(".toc").offsetHeight + 24;   // just below the sticky bars
+                let current = -1;
+                sections.forEach((sec, i) => { if (sec.getBoundingClientRect().top <= line) current = i; });
+                links.forEach((a, i) => a.toggleAttribute("aria-current", i === current));
+            };
+            addEventListener("scroll", update, { passive: true });
+            update();
+        })();
+
         // Every chart on this page, in one list. Pair each <figure> id with a Vega-Lite spec.
         // A spec can be a URL or a path to a .json file in the repo (relative to this page, e.g. "charts/cc1_bunds.json").
         // Entries with spec: null keep their dashed placeholder until you fill them in.
@@ -239,9 +263,29 @@
             { id: "#cc10_chart3", spec: "charts/cc10_chart3.json" },   // ML: random forest feature importances
         ];
 
+        // Chart backgrounds take the page colour (--bg of the heatwave palette), so no white boxes sit on the cream page.
+        // Only the background changes; marks, colours and data stay as in each spec. The CC4 replication keeps
+        // its white background, so it still matches the original chart in the frame next to it.
+        const pageBackground = getComputedStyle(document.body).getPropertyValue("--bg").trim();
+        const keepWhite = ["#cc4_chart1"];
+
         for (const chart of charts) {
             if (chart.spec) {
-                vegaEmbed(chart.id, chart.spec, chart.options);   // options are optional, e.g. { renderer: "svg" }
+                const options = { ...chart.options };   // options are optional, e.g. { renderer: "svg" }
+                if (!keepWhite.includes(chart.id)) {
+                    const ownPatch = options.patch;
+                    options.patch = vgSpec => {
+                        vgSpec = ownPatch ? ownPatch(vgSpec) : vgSpec;
+                        vgSpec.background = pageBackground;
+                        // A white plot-area fill ("view": {"fill": "#ffffff"} in the CC2 and CC3 specs) ends up here
+                        const fill = vgSpec.encode && vgSpec.encode.update && vgSpec.encode.update.fill;
+                        if (fill && ["#ffffff", "#fff", "white"].includes(String(fill.value).toLowerCase())) {
+                            fill.value = pageBackground;
+                        }
+                        return vgSpec;
+                    };
+                }
+                vegaEmbed(chart.id, chart.spec, options);
             }
         }
     </script>

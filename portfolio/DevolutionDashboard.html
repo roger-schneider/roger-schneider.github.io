@@ -7,6 +7,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Devolution Dashboard | Roger Schneider</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">   <!-- same tab icon as the project page -->
     <link rel="stylesheet" href="../style.css">
 
     <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
@@ -14,7 +15,7 @@
     <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
 </head>
 
-<body>
+<body class="heatwave">   <!-- same palette as the project page (style.css, .heatwave) -->
     <nav class="site-nav">
         <div class="inner">
             <span class="name">Roger Schneider</span>
@@ -34,7 +35,7 @@
         </div>
         
         <p>This dashboard examines the development of Greater Manchester since the start of its devolution efforts in 2014. It compares the trends of key indicators to the English average.
-            The charts are based on data from the ONS Nomis API, from which six time series were batch downloaded with a loop. The corresponding code is publicly available in this <a href="https://colab.research.google.com/drive/1XVDJ-eO5NeFVfeB0udLN6NcvfJ9KJOZW?usp=sharing">Google Colab Notebook</a>.</p>
+            The charts are based on data from the ONS Nomis API, from which six time series were batch downloaded with a loop. The corresponding code is publicly available in this <a href="https://colab.research.google.com/drive/1XVDJ-eO5NeFVfeB0udLN6NcvfJ9KJOZW?usp=sharing" target="_blank" rel="noopener">Google Colab Notebook</a>.</p>
 
         <!-- 3 x 2 grid of charts; the ids must match the list in the script below -->
         <div class="dashboard-grid">

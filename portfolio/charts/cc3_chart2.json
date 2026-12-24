@@ -6,14 +6,14 @@
     "subtitle": "Monthly, US$ per million BTU",
     "fontSize": 14,
     "subtitleFontSize": 12,
-    "color": "#000000",
-    "subtitleColor": "#000000"
+    "color": "#2a2520",
+    "subtitleColor": "#2a2520"
   },
   "height": 250,
   "width": "container",
   "autosize": {"type": "fit", "contains": "padding"},
-  "background": "#ffffff",
-  "view": {"fill": "#ffffff", "strokeOpacity": 0},
+  "background": "#fdf9f6",
+  "view": {"fill": "#fdf9f6", "strokeOpacity": 0},
   "data": {
     "url": "https://raw.githubusercontent.com/roger-schneider/roger-schneider.github.io/refs/heads/main/portfolio/data/clean/cc3_eu_gas_price.csv",
     "format": {"type": "csv"}
@@ -21,7 +21,7 @@
   "transform": [
     {"filter": "time(datum.date) >= utc(2025, 3, 1)"}
   ],
-  "mark": {"type": "line", "color": "#000000", "strokeWidth": 1.5},
+  "mark": {"type": "line", "color": "#2a2520", "strokeWidth": 1.5},
   "encoding": {
     "x": {
       "field": "date",

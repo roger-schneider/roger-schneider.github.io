@@ -43,11 +43,9 @@
     }
   ],
   "title": {
-    "text": {
-      "expr": "'Water level at ' + gauge + ' through the year, 2000–2026'"
-    },
+    "text": "2026 saw the worst low-water period of this century",
     "subtitle": [
-      "Daily mean water level. Grey: all other years since 2000."
+      "Daily mean water levels from 2000 to 2026. Grey: all other years since 2000."
     ],
     "anchor": "start",
     "fontSize": 14,

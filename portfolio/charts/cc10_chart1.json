@@ -1,11 +1,12 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "background": "#fdf9f6",
   "description": "CC10 analytical chart: heatmap of freight on the Rhine by goods type and year, 2014-2025, as % above or below each goods type's straight-line trend (de-trended). Top row: low-water days at Kaub. Data: CCNR statistical annex, PEGELONLINE (portfolio.ipynb, CC10).",
   "title": {
     "anchor": "start",
     "fontSize": 14,
     "subtitleFontSize": 12,
-    "subtitleColor": "#555555",
+    "subtitleColor": "#6b6259",
     "text": {
       "expr": "width >= 560 ? 'In the 2018 low-water year, almost every type of goods fell below its trend' : ['In the 2018 low-water year, almost every', 'type of goods fell below its trend']"
     },
@@ -86,7 +87,7 @@
       ],
       "mark": {
         "type": "rect",
-        "stroke": "white",
+        "stroke": "#fdf9f6",
         "strokeWidth": 1.5
       },
       "encoding": {
@@ -95,7 +96,7 @@
           "type": "quantitative",
           "title": "% vs trend",
           "scale": {
-            "scheme": "redblue",
+            "range": ["#d2371a", "#f4eee8", "#0276cb"], "interpolate": "lab",
             "domain": [
               -20,
               20
@@ -117,7 +118,7 @@
               20
             ],
             "labelExpr": "datum.value > 0 ? '+' + datum.value + '%' : datum.value + '%'",
-            "titleColor": "#555555"
+            "titleColor": "#6b6259"
           }
         },
         "tooltip": [
@@ -172,7 +173,7 @@
             "test": "abs(datum.vs_trend_pct) >= 13",
             "value": "white"
           },
-          "value": "#333333"
+          "value": "#2a2520"
         }
       }
     },
@@ -211,7 +212,7 @@
             "test": "datum.days >= 30",
             "value": "#ce8308"
           },
-          "value": "#999999"
+          "value": "#a39a90"
         },
         "tooltip": [
           {

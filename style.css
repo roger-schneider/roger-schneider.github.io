@@ -13,8 +13,8 @@
   --bg: #fff;
 }
 
-/* "Heatwave" palette (light): Rhine blue against drought tones. Used by the project page only:
-   <body class="heatwave"> replaces the colours above. Chart colours: #0276cb, #ce8308, #d2371a, #9d034d. */
+/* "Heatwave" palette (light): Rhine blue against drought tones.
+   <body class="heatwave"> replaces the colours above. Used by the project and portfolio pages. Chart colours: #0276cb, #ce8308, #d2371a, #9d034d. */
 .heatwave {
   --text: #2a2520;
   --muted: #6b6259;
@@ -334,9 +334,50 @@ figure.frame .chart-wrapper svg {   /* only the chart, not the small "..." menu 
   flex-wrap: wrap;
 }
 
-/* Table of contents on the portfolio page */
-.toc ol { padding-left: 20px; }
-.toc li { margin-bottom: 4px; }
+/* Table of contents on the portfolio page: a row of small "CC1" ... "CC10" buttons that sticks under the top bar.
+   Full page width (like the top bar), with the buttons lined up with the content column. */
+.toc {
+  position: sticky;
+  top: var(--nav-h, 49px);                 /* set by the page script to the top bar's height */
+  z-index: 9;
+  width: 100vw;
+  margin: 24px calc(50% - 50vw) 8px;
+  padding: 10px calc(50vw - 50%);
+  box-sizing: border-box;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.toc a {
+  display: block;
+  padding: 4px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  font-size: 0.8em;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--accent);
+  background: var(--bg);
+  text-decoration: none;
+}
+.toc a:hover { background: var(--accent-tint); border-color: var(--accent); }
+.toc a[aria-current] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.toc a:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-ring); }
+/* Phones: one row that scrolls sideways instead of wrapping onto two or three rows */
+@media (max-width: 640px) {
+  .toc ol { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .toc ol::-webkit-scrollbar { display: none; }
+  .toc a { white-space: nowrap; }
+}
+/* Jumping to a challenge leaves its heading visible below the two sticky bars */
+section[id^="cc"] { scroll-margin-top: calc(var(--nav-h, 49px) + 60px); }
 
 footer {
   border-top: 1px solid var(--border);
@@ -456,11 +497,11 @@ figure.scroll-x { overflow-x: auto; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 6px 14px;
+  padding: 8px 18px;
   border-radius: 999px;
   background: rgba(20, 18, 16, 0.5);
   color: #fff;
-  font-size: 0.8em;
+  font-size: 0.95em;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -637,3 +678,7 @@ footer.site-footer .footer-bottom {
   font-size: 0.9em;
   opacity: 0.9;
 }
+
+/* Portfolio: the footer band follows the content, so it needs space above it
+   (on the project page it sits flush under the ship map instead) */
+main > :not(figure.live-ships) + footer.site-footer { margin-top: 60px; }

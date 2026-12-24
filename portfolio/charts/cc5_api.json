@@ -9,8 +9,8 @@
     "anchor": "start",
     "fontSize": 14,
     "subtitleFontSize": 12,
-    "color": "#000000",
-    "subtitleColor": "#555555"
+    "color": "#2a2520",
+    "subtitleColor": "#6b6259"
   },
   "width": "container",
   "height": 400,
@@ -18,7 +18,7 @@
     "type": "fit-x",
     "contains": "padding"
   },
-  "background": "#ffffff",
+  "background": "#fdf9f6",
   "view": {
     "stroke": null
   },
@@ -45,8 +45,8 @@
       },
       "mark": {
         "type": "geoshape",
-        "fill": "#e6e2dc",
-        "stroke": "#ffffff",
+        "fill": "#e6ded4",
+        "stroke": "#fdf9f6",
         "strokeWidth": 0.5,
         "clip": true
       }
@@ -92,7 +92,7 @@
       "mark": {
         "type": "circle",
         "opacity": 0.65,
-        "stroke": "#ffffff",
+        "stroke": "#fdf9f6",
         "strokeWidth": 0.5,
         "clip": true
       },
@@ -130,7 +130,7 @@
               5,
               6
             ],
-            "titleColor": "#555555",
+            "titleColor": "#6b6259",
             "columns": 4,
             "titleOrient": "left",
             "titleAnchor": "start",
@@ -149,16 +149,16 @@
               "Deep (over 300 km)"
             ],
             "range": [
-              "#c8102e",
-              "#f28e2b",
-              "#4e79a7"
+              "#d2371a",
+              "#ce8308",
+              "#0276cb"
             ]
           },
           "legend": {
             "orient": "bottom",
             "direction": "horizontal",
             "symbolOpacity": 0.8,
-            "titleColor": "#555555",
+            "titleColor": "#6b6259",
             "columns": {
               "expr": "width >= 560 ? 3 : 1"
             },

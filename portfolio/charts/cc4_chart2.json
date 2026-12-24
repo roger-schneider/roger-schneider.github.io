@@ -7,12 +7,12 @@
     "anchor": "start",
     "fontSize": 16,
     "subtitleFontSize": 12,
-    "color": "#1d1d1b",
-    "subtitleColor": "#555555"
+    "color": "#2a2520",
+    "subtitleColor": "#6b6259"
   },
   "width": 700,
   "height": 150,
-  "background": "#ffffff",
+  "background": "#fdf9f6",
   "view": {"stroke": null},
   "data": {
     "url": "https://raw.githubusercontent.com/roger-schneider/roger-schneider.github.io/refs/heads/main/portfolio/data/clean/cc4_farage.csv",
@@ -21,7 +21,7 @@
   "transform": [
     {"calculate": "datum.name === 'Other' ? 'All other parties' : datum.name", "as": "party"},
     {"calculate": "round(datum.poll * 100)", "as": "share"},
-    {"calculate": "datum.name === 'Reform UK' ? '#33bbd9' : datum.name === 'Labour' ? '#e4003b' : '#b5b5b5'", "as": "colour"},
+    {"calculate": "datum.name === 'Reform UK' ? '#33bbd9' : datum.name === 'Labour' ? '#e4003b' : '#b5ab9f'", "as": "colour"},
     {"calculate": "datum.share + '%'", "as": "label"}
   ],
   "encoding": {
@@ -40,7 +40,7 @@
         "labelExpr": "datum.value + '%'",
         "tickCount": 5,
         "grid": true,
-        "gridColor": "#eeeeee",
+        "gridColor": "#ece5dc",
         "domain": false,
         "ticks": false
       }
@@ -58,7 +58,7 @@
       }
     },
     {
-      "mark": {"type": "text", "align": "left", "dx": 4, "fontSize": 12, "fontWeight": "bold", "color": "#1d1d1b"},
+      "mark": {"type": "text", "align": "left", "dx": 4, "fontSize": 12, "fontWeight": "bold", "color": "#2a2520"},
       "encoding": {"text": {"field": "label", "type": "nominal"}}
     }
   ]

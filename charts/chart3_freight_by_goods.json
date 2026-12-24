@@ -219,13 +219,52 @@
           }
         },
         {
-          "description": "Invisible points on each area's top edge, for the tooltips",
+          "description": "Invisible bands covering each segment's full height, one year wide, so hovering anywhere inside an area shows its tooltip",
+          "transform": [
+            {
+              "stack": "million_tonnes",
+              "groupby": [
+                "year"
+              ],
+              "sort": [
+                {
+                  "field": "stack_order",
+                  "order": "ascending"
+                }
+              ],
+              "as": [
+                "y_low",
+                "y_high"
+              ]
+            },
+            {
+              "calculate": "max(toNumber(datum.year) - 0.5, 2014)",
+              "as": "year_low"
+            },
+            {
+              "calculate": "min(toNumber(datum.year) + 0.5, 2025)",
+              "as": "year_high"
+            }
+          ],
           "mark": {
-            "type": "circle",
-            "size": 400,
+            "type": "rect",
             "opacity": 0
           },
           "encoding": {
+            "x": {
+              "field": "year_low",
+              "type": "quantitative"
+            },
+            "x2": {
+              "field": "year_high"
+            },
+            "y": {
+              "field": "y_low",
+              "type": "quantitative"
+            },
+            "y2": {
+              "field": "y_high"
+            },
             "tooltip": [
               {
                 "field": "group",

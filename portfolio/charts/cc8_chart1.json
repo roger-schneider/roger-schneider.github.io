@@ -1,5 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "background": "#fdf9f6",
   "description": "CC8 chart 1: dumbbell plot of the median price of a pint in each London borough, 2017 (grey) against 2026 to July (red). AutoCPI menu prices, placed in boroughs by each pub's coordinates (portfolio.ipynb, CC8).",
   "title": {
     "text": "Pint price increases vary substantially across London",
@@ -7,7 +8,7 @@
     "anchor": "start",
     "fontSize": 14,
     "subtitleFontSize": 12,
-    "subtitleColor": "#555555"
+    "subtitleColor": "#6b6259"
   },
   "width": "container",
   "height": {"step": 18},
@@ -24,7 +25,7 @@
   "layer": [
     {
       "description": "The bar between the two prices: its length is the change",
-      "mark": {"type": "rule", "color": "#d6d6d6", "strokeWidth": 2.5},
+      "mark": {"type": "rule", "color": "#d9d0c5", "strokeWidth": 2.5},
       "encoding": {
         "x": {"field": "before", "type": "quantitative", "scale": {"domain": [2, 8], "nice": false, "zero": false}},
         "x2": {"field": "now"}
@@ -44,13 +45,13 @@
           "type": "quantitative",
           "title": "Median price of a pint (£)",
           "scale": {"domain": [2, 8], "nice": false, "zero": false},
-          "axis": {"format": ".2f", "tickCount": 6, "grid": true, "gridColor": "#eeeeee"}
+          "axis": {"format": ".2f", "tickCount": 6, "grid": true, "gridColor": "#ece5dc"}
         },
         "color": {
           "field": "period",
           "type": "nominal",
           "title": null,
-          "scale": {"domain": ["2017", "2026"], "range": ["#9e9e9e", "#c8102e"]},
+          "scale": {"domain": ["2017", "2026"], "range": ["#a39a90", "#d2371a"]},
           "legend": {"orient": "top", "direction": "horizontal", "offset": 4}
         },
         "tooltip": [

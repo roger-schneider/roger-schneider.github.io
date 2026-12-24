@@ -5,7 +5,7 @@
     "text": "Freight on German waterways drops when the Rhine runs low",
     "subtitle": [
       "Top: goods carried per month, million tonnes. Shading: low-water months at Kaub (darker = more low-water days).",
-      "Bottom: days per month with the daily mean at Kaub below the low-water mark (77 cm). Drag across it to zoom."
+      "Bottom: days per month with the daily mean at Kaub below the low-water mark (77 cm). Drag to zoom."
     ],
     "anchor": "start",
     "fontSize": 14,
@@ -54,10 +54,11 @@
           "axis": {
             "title": null,
             "grid": false,
-            "format": "%Y",
             "domainColor": "#b5ab9f",
             "tickColor": "#b5ab9f",
-            "labelColor": "#6b6259"
+            "labelColor": "#6b6259",
+            "labelExpr": "utcmonth(datum.value) === 0 ? utcFormat(datum.value, '%Y') : utcFormat(datum.value, '%b')",
+            "labelOverlap": true
           }
         }
       },

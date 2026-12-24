@@ -6,8 +6,8 @@
     "subtitle": "General government gross debt, % GDP",
     "fontSize": "14",
     "subtitleFontSize": "12",
-    "color": "#000000",
-    "subtitleColor": "#000000"
+    "color": "#2a2520",
+    "subtitleColor": "#2a2520"
   },
   "height": "250",
   "width": "container",
@@ -15,9 +15,9 @@
     "type": "fit",
     "contains": "padding"
   },
-  "background": "#ffffff",
+  "background": "#fdf9f6",
   "view": {
-    "fill": "#ffffff",
+    "fill": "#fdf9f6",
     "strokeOpacity": 0
   },
   "data": {
@@ -28,7 +28,7 @@
   },
   "mark": {
     "type": "line",
-    "color": "#ff0037",
+    "color": "#d2371a",
     "strokeWidth": "2"
   },
   "encoding": {
@@ -37,7 +37,7 @@
       "type": "temporal",
       "axis": {
         "title": "",
-        "titleColor": "#122B39",
+        "titleColor": "#2a2520",
         "grid": false
       }
     },
@@ -46,7 +46,7 @@
       "type": "quantitative",
       "axis": {
         "title": "",
-        "titleColor": "#122B39",
+        "titleColor": "#2a2520",
         "grid": false
       }
     }

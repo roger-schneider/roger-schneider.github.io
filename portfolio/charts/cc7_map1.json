@@ -1,5 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "background": "#fdf9f6",
   "description": "CC7 coordinates map: Metrolink tram stops (DfT NaPTAN) on the boundaries of Greater Manchester's ten boroughs (ONS Open Geography Portal).",
   "title": {
     "text": "Metrolink tram stops are centrally concentrated from the North to the South of Greater Manchester",
@@ -7,7 +8,7 @@
     "anchor": "start",
     "fontSize": 14,
     "subtitleFontSize": 12,
-    "subtitleColor": "#555555"
+    "subtitleColor": "#6b6259"
   },
   "width": "container",
   "height": 420,
@@ -25,8 +26,8 @@
       },
       "mark": {
         "type": "geoshape",
-        "fill": "#eeeeee",
-        "stroke": "#ffffff",
+        "fill": "#ece5dc",
+        "stroke": "#fdf9f6",
         "strokeWidth": 1.5
       },
       "encoding": {
@@ -46,8 +47,8 @@
       "mark": {
         "type": "circle",
         "size": 28,
-        "color": "#f2a900",
-        "stroke": "#5a4300",
+        "color": "#ce8308",
+        "stroke": "#7a4d05",
         "strokeWidth": 0.6,
         "opacity": 0.9
       },
